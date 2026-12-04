@@ -154,6 +154,8 @@ html.is-building body{overflow-x:hidden}
 #sw-hud button:focus-visible{outline:2px solid var(--accent,#ff4d5a);outline-offset:2px}
 #sw-hud button.pill{background:#2563eb;color:#fff}
 #sw-hud button.pill:hover{background:#3b73f0}
+#sw-hud button.skip-intro{background:var(--btn,#d92d20);color:#fff;font-weight:700;height:28px;padding:0 12px;border-radius:999px;letter-spacing:.02em}
+#sw-hud button.skip-intro:hover{background:#ef4444}
 #sw-hud button.ghost{border:1px solid rgba(255,255,255,.18)}
 #sw-hud button.on{color:#fff}
 #sw-hud .txt b{font-weight:700;color:#fff}

@@ -2,9 +2,13 @@
 (() => {
   'use strict';
 
-  let parallaxActive = false;
+  let parallaxWired = false;
+  let parallaxRunning = false;
+  let parallaxRaf = 0;
+  let heroVisible = true;
   let mouseParallaxX = 0, mouseParallaxY = 0;
   let targetParallaxX = 0, targetParallaxY = 0;
+  let lastScrollY = -1;
 
   const Hero = {
     init() {
@@ -49,60 +53,113 @@
     },
 
     afterIntro(how) {
-      if (document.documentElement.getAttribute('data-motion') === 'off') return;
       this.setupParallaxAndSpotlight();
     },
 
     setupParallaxAndSpotlight() {
-      if (parallaxActive) return;
-      parallaxActive = true;
+      if (parallaxWired) return;
+      parallaxWired = true;
 
+      const hero = document.getElementById('home');
       const giant = document.getElementById('giant');
       const photo = document.querySelector('.hero__photo');
+      const glow = document.querySelector('.hero__glow');
+      const isOff = () => document.documentElement.getAttribute('data-motion') === 'off' ||
+        (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-      // Mouse Parallax & Spotlight
-      window.addEventListener('mousemove', (e) => {
-        const cx = window.innerWidth / 2;
-        const cy = window.innerHeight / 2;
-        targetParallaxX = ((e.clientX - cx) / cx) * 26;
-        targetParallaxY = ((e.clientY - cy) / cy) * 14;
-      }, { passive: true });
+      const resetTransforms = () => {
+        if (giant) giant.style.transform = '';
+        if (photo) photo.style.transform = '';
+        if (glow) glow.style.transform = '';
+      };
 
-      const loop = () => {
-        if (!parallaxActive) return;
+      const stopLoop = () => {
+        parallaxRunning = false;
+        if (parallaxRaf) { cancelAnimationFrame(parallaxRaf); parallaxRaf = 0; }
+      };
+
+      const tick = () => {
+        parallaxRaf = 0;
+        if (!heroVisible || document.hidden || isOff() || document.documentElement.classList.contains('is-building')) {
+          parallaxRunning = false;
+          if (isOff()) resetTransforms();
+          return;
+        }
         mouseParallaxX += (targetParallaxX - mouseParallaxX) * 0.08;
         mouseParallaxY += (targetParallaxY - mouseParallaxY) * 0.08;
 
         const scrollY = window.scrollY;
         if (giant) {
-          giant.style.transform = `translate3d(${mouseParallaxX}px, ${mouseParallaxY + scrollY * 0.15}px, 0)`;
+          giant.style.transform = `translate3d(${mouseParallaxX.toFixed(2)}px, ${(mouseParallaxY + scrollY * 0.15).toFixed(2)}px, 0)`;
         }
         if (photo) {
-          const base = window.innerWidth <= 640 ? '0px' : '-50%'; /* centred on desktop, in-flow on phones */
-          photo.style.transform = `translate3d(calc(${base} + ${mouseParallaxX * 0.5}px), ${scrollY * 0.05}px, 0)`;
+          const base = window.innerWidth <= 960 ? '0px' : '-50%';
+          photo.style.transform = `translate3d(calc(${base} + ${(mouseParallaxX * 0.45).toFixed(2)}px), ${(scrollY * 0.05).toFixed(2)}px, 0)`;
+        }
+        if (glow) {
+          glow.style.transform = `translate(calc(-50% + ${(mouseParallaxX * 0.75).toFixed(2)}px), calc(-50% + ${(mouseParallaxY * 0.75).toFixed(2)}px))`;
         }
 
-        requestAnimationFrame(loop);
+        const settled = Math.abs(targetParallaxX - mouseParallaxX) < 0.05 &&
+          Math.abs(targetParallaxY - mouseParallaxY) < 0.05 &&
+          scrollY === lastScrollY;
+        lastScrollY = scrollY;
+        if (!settled) {
+          parallaxRaf = requestAnimationFrame(tick);
+        } else {
+          parallaxRunning = false;
+        }
       };
-      requestAnimationFrame(loop);
+
+      const kick = () => {
+        if (parallaxRunning || !heroVisible || document.hidden || isOff() || document.documentElement.classList.contains('is-building')) return;
+        parallaxRunning = true;
+        parallaxRaf = requestAnimationFrame(tick);
+      };
+
+      window.addEventListener('mousemove', (e) => {
+        if (!heroVisible || isOff()) return;
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        targetParallaxX = ((e.clientX - cx) / cx) * 24;
+        targetParallaxY = ((e.clientY - cy) / cy) * 12;
+        kick();
+      }, { passive: true });
+
+      window.addEventListener('scroll', kick, { passive: true });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stopLoop(); else kick(); });
+      window.addEventListener('portfolio:motion', () => { if (isOff()) { stopLoop(); resetTransforms(); } else kick(); });
+
+      if (hero && 'IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          heroVisible = entries.some(e => e.isIntersecting);
+          if (!heroVisible) stopLoop(); else kick();
+        }, { threshold: 0.01 }).observe(hero);
+      }
+
+      if (!isOff()) kick();
     },
 
     countUp(el, to) {
-      if (!el || el.dataset.counted) return;
+      if (!el) return;
+      if (to === undefined && el.dataset.counted) return;
       el.dataset.counted = 'true';
 
-      const raw = to !== undefined ? String(to) : (el.dataset.count || el.textContent || '0');
-      const targetNum = parseFloat(raw.replace(/[^\d.]/g, '')) || 0;
-      const suffix = raw.includes('+') ? '+' : (raw.includes('%') ? '%' : '');
+      const baseRaw = to !== undefined ? String(to) : (el.dataset.count || el.textContent || '0');
+      const dataSuffix = to !== undefined ? '' : (el.dataset.suffix || '');
+      const inlineSuffix = baseRaw.includes('+') ? '+' : (baseRaw.includes('%') ? '%' : '');
+      const suffix = inlineSuffix || dataSuffix;
+      const targetNum = parseFloat(baseRaw.replace(/[^\d.]/g, '')) || 0;
+      const isDecimal = baseRaw.includes('.');
+      const finalStr = (isDecimal ? targetNum.toFixed(1) : String(Math.round(targetNum))) + suffix;
 
       if (document.documentElement.getAttribute('data-motion') === 'off') {
-        el.textContent = targetNum + suffix;
+        el.textContent = finalStr;
         return;
       }
 
       const duration = 1400;
       const start = performance.now();
-      const isDecimal = raw.includes('.');
 
       function tick(now) {
         const p = Math.min(1, (now - start) / duration);
@@ -110,7 +167,7 @@
         const current = isDecimal ? (targetNum * ease).toFixed(1) : Math.round(targetNum * ease);
         el.textContent = current + suffix;
         if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = raw;
+        else el.textContent = finalStr;
       }
       requestAnimationFrame(tick);
     },

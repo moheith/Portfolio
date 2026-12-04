@@ -6,11 +6,30 @@ const Render = (() => {
   const $ = (sel, root = document) => root.querySelector(sel);
   const pad = (n) => String(n).padStart(2, '0');
 
-  /* simple-icons logo with a text-wordmark fallback (also used when slug is "") */
-  function iconHTML(label, slug, hex, cls) {
+  /* simple-icons logo with a CSP-safe text-wordmark fallback (also used when slug is "") */
+  function iconHTML(label, slug, hex, cls, eager = false) {
     if (!slug) return `<span class="${cls} ${cls}--word" style="color:#${hex}">${esc(label)}</span>`;
-    return `<img class="${cls}" src="assets/icons/tech/${slug}.svg" alt="" loading="lazy" decoding="async" width="28" height="28"
-      onerror="this.outerHTML='<span class=&quot;${cls} ${cls}--word&quot; style=&quot;color:#${hex}&quot;>${esc(label)}</span>'">`;
+    return `<img class="${cls}" src="assets/icons/tech/${slug}.svg" alt=""${eager ? '' : ' loading="lazy"'} decoding="async" width="28" height="28" data-fallback-label="${esc(label)}" data-fallback-hex="${esc(hex)}" data-fallback-cls="${esc(cls)}">`;
+  }
+
+  let errWired = false;
+  function wireImageFallbacks() {
+    if (errWired) return;
+    errWired = true;
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (!img || img.tagName !== 'IMG') return;
+      if (img.classList.contains('card__img')) { img.remove(); return; }
+      const label = img.getAttribute('data-fallback-label');
+      if (label) {
+        const span = document.createElement('span');
+        const cls = img.getAttribute('data-fallback-cls') || 'logo__ico';
+        span.className = `${cls} ${cls}--word`;
+        span.style.color = '#' + (img.getAttribute('data-fallback-hex') || 'ffffff');
+        span.textContent = label;
+        img.replaceWith(span);
+      }
+    }, true);
   }
 
   function initials(title) {
@@ -170,19 +189,19 @@ const Render = (() => {
   function cards(list = CONTENT.projects) {
     const host = $('#cards');
     host.innerHTML = list.map((p) => `
-      <div class="card" data-layer="card" data-slug="${p.slug}" tabindex="0" role="link">
+      <div class="card" data-layer="card" data-slug="${p.slug}" tabindex="0" role="button" aria-label="View project: ${esc(p.title)}">
         <div class="card__media" data-layer="image">
-          ${p.img ? `<img class="card__img" src="${p.img}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+          ${p.img ? `<img class="card__img" src="${p.img}" alt="" width="960" height="540" loading="lazy" decoding="async">` : ''}
           ${posterHTML(p)}
           <span class="card__tag" data-layer="chip">${esc(p.tag)}</span>
         </div>
         <div class="card__row">
-          <span class="card__n" data-layer="text">${p.n}</span>
+          <span class="card__n" data-layer="text" aria-hidden="true">${p.n}</span>
           <div class="card__txt">
             <h3 class="card__title" data-layer="text">${esc(p.title)}</h3>
             <p class="card__meta" data-layer="text">${esc(p.meta)}</p>
           </div>
-          <span class="card__arrow" data-layer="icon">↗</span>
+          <span class="card__arrow" data-layer="icon" aria-hidden="true">↗</span>
         </div>
       </div>`).join('');
     const c = $('#seeAllLabel'); if (c) c.textContent = `SEE ALL (${list.length}) •`;
@@ -190,7 +209,7 @@ const Render = (() => {
 
   function stack() {
     $('#stackRow').innerHTML = CONTENT.stack.map(([label, slug, hex]) => `
-      <li class="logo" data-layer="logo">${iconHTML(label, slug, hex, 'logo__ico')}<span class="logo__name">${esc(label)}</span></li>`).join('');
+      <li class="logo" data-layer="logo">${iconHTML(label, slug, hex, 'logo__ico', true)}<span class="logo__name">${esc(label)}</span></li>`).join('');
   }
 
   function highlights() {
@@ -248,11 +267,11 @@ const Render = (() => {
         <span class="ms__n" data-layer="text">${pad(i + 1)}</span>
         <span class="ms__t" data-layer="text">${esc(t)}</span>
         <span class="ms__y" data-layer="text">${esc(y)}</span>
-        <span class="ms__a" data-layer="icon">↗</span>
+        <span class="ms__a" data-layer="icon" aria-hidden="true">↗</span>
       </a></li>`).join('');
   }
 
-  function all() { cards(); stack(); highlights(); education(); toolkit(); process(); timeline(); milestones(); }
+  function all() { wireImageFallbacks(); cards(); stack(); highlights(); education(); toolkit(); process(); timeline(); milestones(); }
   return { all, cards, esc, posterHTML };
 })();
 if (typeof module !== 'undefined') module.exports = Render;

@@ -52,11 +52,25 @@
     },
 
     to(target, opts = {}) {
+      const reduced = document.documentElement.getAttribute('data-motion') === 'off' ||
+        (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (typeof target === 'number') {
+        const y = Math.max(0, target);
+        if (opts.immediate || reduced) {
+          window.scrollTo({ top: y, behavior: 'auto' });
+        } else if (lenisInstance && !isStopped) {
+          lenisInstance.scrollTo(y);
+        } else {
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+        return;
+      }
+
       const offset = opts.offset !== undefined ? opts.offset : -64;
       const el = typeof target === 'string' ? document.querySelector(target) : target;
       if (!el) return;
 
-      if (opts.immediate) {
+      if (opts.immediate || reduced) {
         const top = el.getBoundingClientRect().top + window.scrollY + offset;
         window.scrollTo({ top, behavior: 'auto' });
         return;
@@ -140,8 +154,14 @@
         }
       }
 
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update, { passive: true });
+      let spyRaf = 0;
+      const scheduleUpdate = () => {
+        if (spyRaf) return;
+        spyRaf = requestAnimationFrame(() => { spyRaf = 0; update(); });
+      };
+
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate, { passive: true });
       setTimeout(update, 200);
     },
 
@@ -168,26 +188,40 @@
 
       function openMenu() {
         burger.setAttribute('aria-expanded', 'true');
+        burger.setAttribute('aria-label', 'Close menu');
         menu.classList.add('is-open');
         menu.setAttribute('aria-hidden', 'false'); menu.removeAttribute('inert');
+        const firstLink = menu.querySelector('a');
+        if (firstLink) firstLink.focus({ preventScroll: true });
       }
-      function closeMenu() {
+      function closeMenu(restoreFocus = false) {
         burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Open menu');
         menu.classList.remove('is-open');
         menu.setAttribute('aria-hidden', 'true'); menu.setAttribute('inert', '');
+        if (restoreFocus && burger.focus) burger.focus({ preventScroll: true });
       }
 
       burger.addEventListener('click', () => {
         const isOpen = menu.classList.contains('is-open');
-        isOpen ? closeMenu() : openMenu();
+        isOpen ? closeMenu(true) : openMenu();
       });
 
       menu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', closeMenu);
+        link.addEventListener('click', () => closeMenu(false));
       });
 
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && menu.classList.contains('is-open')) closeMenu();
+        if (!menu.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeMenu(true);
+        } else if (e.key === 'Tab') {
+          const focusables = [burger, ...menu.querySelectorAll('a')];
+          const first = focusables[0], last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
       });
     }
   };
@@ -202,12 +236,16 @@
     },
 
     initQuiet() {
+      if (this._wired) return;
+      this._wired = true;
       // Wire spines and step nodes without hiding content
       const processSpine = document.querySelector('.process__spine');
       const journeySpine = document.querySelector('.tl__spine');
       const stepNodes = [...document.querySelectorAll('.step__node')];
+      let spineRaf = 0;
 
       function updateSpines() {
+        spineRaf = 0;
         if (processSpine) {
           const rect = processSpine.parentElement.getBoundingClientRect();
           const vh = window.innerHeight;
@@ -228,7 +266,7 @@
         });
       }
 
-      window.addEventListener('scroll', updateSpines, { passive: true });
+      window.addEventListener('scroll', () => { if (!spineRaf) spineRaf = requestAnimationFrame(updateSpines); }, { passive: true });
       updateSpines();
     }
   };

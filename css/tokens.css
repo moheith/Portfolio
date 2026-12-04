@@ -4,12 +4,12 @@
   --bg:#07070a; --bg-2:#0d0d11; --surface:#121216; --surface-2:#18181e;
   --line:rgba(255,255,255,.07); --line-strong:rgba(255,255,255,.16);
   /* text */
-  --text:#f5f5f7; --text-2:rgba(245,245,247,.78); --muted:#9a9aa6; --dim:#6b6b76;
+  --text:#f5f5f7; --text-2:rgba(245,245,247,.82); --muted:#a1a1ae; --dim:#8a8a98;
   /* brand reds (the accent switcher in the footer rewrites --red --accent --btn --guide at runtime) */
   --red:#ff3b30;           /* hero giant word (top), big stat numerals, spines, handles */
   --red-deep:#c8231f;      /* gradient middle */
   --accent:#ff4d5a;        /* coral accent word on the 2nd line of statement headings */
-  --btn:#ef4337;           /* CTA buttons */
+  --btn:#d92d20;           /* CTA buttons (WCAG AA >= 5.1:1 with #fff) */
   --maroon:#2a0a12;        /* proof panel glow */
   /* swarm / build-UI colours (only the overlay uses these) */
   --blue:#2f8cff; --blue-pill:#0d99ff; --blue-fill:rgba(70,95,130,.85);
@@ -20,7 +20,8 @@
   --f-display:'Anton','Bebas Neue',Impact,'Arial Narrow',sans-serif;
   --f-body:'Plus Jakarta Sans','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --f-ui:'Inter',system-ui,sans-serif;
-  --f-script:'Nothing You Could Do','Caveat',cursive;
+  --f-mono:ui-monospace,'Cascadia Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  --f-script:'Nothing You Could Do',cursive;
   /* layout */
   --nav-h:64px; --pad:clamp(20px,4vw,64px); --maxw:1440px;
   --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);

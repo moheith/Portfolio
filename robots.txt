@@ -19,6 +19,8 @@ Allow: /sitemap.xml
 Disallow: /404.html
 Disallow: /tests/
 Disallow: /tools/
+Disallow: /scratch/
+Disallow: /ss/
 Disallow: /package.json
 Disallow: /package-lock.json
 Disallow: /.git/
@@ -111,5 +113,5 @@ User-agent: Pinterestbot
 Allow: /
 
 # ==================== Host & Sitemaps ====================
-Host: https://moheith.tech
+Host: moheith.tech
 Sitemap: https://moheith.tech/sitemap.xml

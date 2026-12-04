@@ -14,13 +14,15 @@ const Polish = (() => {
   /* ---------------------------------------------------------------- 2. vCard */
   function vcard() {
     const m = M();
+    const phone = m.whatsapp ? '+' + String(m.whatsapp).replace(/^\+/, '') : (m.phoneDisplay || '+918660227877');
     const lines = [
       'BEGIN:VCARD', 'VERSION:3.0',
       'N:S Y;Mohieth Mayura;;;', 'FN:' + (m.name || 'Mohieth Mayura S Y'), 'NICKNAME:Mayura',
-      'TITLE:' + (m.role || 'Full Stack Developer & Designer'),
-      'EMAIL;TYPE=INTERNET:' + (m.email || ''), 'TEL;TYPE=CELL:' + (m.phone || '+918660227877'),
+      'TITLE:Full Stack Developer & Designer',
+      'EMAIL;TYPE=INTERNET:' + (m.email || ''), 'TEL;TYPE=CELL:' + phone,
       'ADR;TYPE=HOME:;;;Bengaluru;Karnataka;;India',
-      'URL:' + ((m.links && m.links.github) || ''),
+      'URL:' + (m.domain || (m.links && m.links.github) || ''),
+      'X-SOCIALPROFILE;TYPE=github:' + ((m.links && m.links.github) || ''),
       'X-SOCIALPROFILE;TYPE=instagram:' + ((m.links && m.links.instagram) || ''),
       'X-SOCIALPROFILE;TYPE=linkedin:' + ((m.links && m.links.linkedin) || ''),
       'END:VCARD'
@@ -49,7 +51,9 @@ const Polish = (() => {
       '<button type="button" class="modal__pstep" data-dir="1" aria-label="Next project">→</button>';
     nav.addEventListener('click', (e) => { const b = e.target.closest('[data-dir]'); if (b) step(+b.dataset.dir); });
     const actions = $('.modal__actions', box); (actions && actions.parentNode ? actions.parentNode : box).appendChild(nav);
-    const close = $('.modal__close', box); if (close) close.focus({ preventScroll: true });
+    if (!modal.contains(document.activeElement)) {
+      const close = $('.modal__close', box); if (close) close.focus({ preventScroll: true });
+    }
   }
   function modalKeys() {
     const modal = document.getElementById('modal'); if (!modal) return;

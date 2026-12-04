@@ -22,6 +22,10 @@ img, svg, video { max-width: 100%; }
 #playheadReadout {
   left: 7px; bottom: 22px; font-size: 9px; letter-spacing: .16em;
   writing-mode: vertical-rl; transform: rotate(180deg); opacity: .75; mix-blend-mode: normal;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 768px) {
+  #playheadReadout { display: none; }
 }
 
 /* ---------------------------------------------------------------- 3. compare slider: the 'final' / 'wire' UI used `img + .fakeui`, which broke once the (missing) <img> was removed */
@@ -54,7 +58,7 @@ img, svg, video { max-width: 100%; }
 @media (max-width: 1024px) {
   .about__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
   .about__head { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 36px; }
-  .about__text { max-width: 560px; font-size: 13px; }
+  .about__text { max-width: 560px; font-size: 14px; }
   .compare { aspect-ratio: 16 / 11; }
 }
 @media (max-width: 760px) {
@@ -66,8 +70,14 @@ img, svg, video { max-width: 100%; }
   .hl { column-gap: 10px; }
   .hl__title { font-size: 17px; line-height: 1.25; }
   .hl__val { font-size: 28px; }
-  .compare { aspect-ratio: 4 / 5; }
+  .compare { aspect-ratio: 4 / 3; }
   .compare .fakeui { font-size: 9px; }
+  .compare .fakeui__inner { grid-template-columns: 1fr; }
+  .compare .fakeui__side, .compare .fakeui__panel, .compare .fakeui__tabs, .compare .fakeui__url,
+  .compare .fakeui__toolbar .fakeui__toolgroup:last-child { display: none; }
+  .compare .fakeui__toolbar { white-space: nowrap; overflow: hidden; }
+  .compare .fakeui__editor { padding-bottom: 34px; }
+  .compare__lab { bottom: 8px; padding: 4px 8px; font-size: 10px; }
   .tl__item { grid-template-columns: 74px 1fr; }
   .tl__spine { left: 74px; }
   .brief { gap: 12px; }
@@ -143,9 +153,6 @@ html.is-building, html.is-building body { overflow-anchor: none; }
 .work__clear:hover { background: var(--red); transform: translateY(-1px); }
 
 /* ---------------------------------------------------------------- 9. contrast: the wireframe mock-up text */
-
-
-/* ---------------------------------------------------------------- 9. contrast: the wireframe mock-up text */
 .compare .fakeui { color: #a7b4c6; }
 .compare .fakeui--wire, .compare .fakeui--wire * { --wire-ink: #7dd3fc; }
 .compare .fakeui__rowlabel, .compare .fakeui__tab, .compare .fakeui__badge, .compare .fakeui__tool { color: #a7b4c6; }
@@ -186,13 +193,16 @@ html:not(.is-building):not([data-motion="off"]) #heroImg {
 .nav__sound, .nav__term {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-width: 32px;
+  min-height: 32px;
   background: none;
   border: 0;
   font: 500 11px/1 var(--f-ui, sans-serif);
-  color: var(--muted, #8e8e93);
+  color: var(--muted, #a1a1ae);
   cursor: pointer;
-  padding: 4px 6px;
+  padding: 6px 8px;
   border-radius: 4px;
   transition: color .2s ease, background .2s ease;
 }
@@ -550,8 +560,11 @@ html:not(.is-building):not([data-motion="off"]) #heroImg {
 .footer__replay, .footer__top, .footer__replay span, .footer__top span { font: 600 11px/1 var(--f-ui); letter-spacing: .1em; }
 .footer__replay, .footer__top { padding: 10px 0; }
 .footer__top { justify-self: end; }
-.accents { gap: 10px; }
-.accent-dot { width: 14px; height: 14px; }
+.accents { gap: 4px; }
+.accent-dot {
+  width: 24px; height: 24px; padding: 5px;
+  background-clip: content-box; border-width: 1.5px;
+}
 @media (max-width: 860px) {
   .footer__row, .footer__row--2 { grid-template-columns: 1fr; justify-items: center; gap: 18px; text-align: center; }
   .footer__row > :first-child, .footer__row > :last-child { justify-self: center; }

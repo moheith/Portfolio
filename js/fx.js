@@ -9,7 +9,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const fine = !(window.matchMedia && window.matchMedia('(hover: none)').matches);
+  const fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -35,6 +35,7 @@
 
   function mount() {
     dot = document.getElementById('cursorDot'); if (!dot || ready) return false;
+    dot.classList.add('is-away');
     tag = document.createElement('span'); tag.className = 'cur-tag'; tag.setAttribute('aria-hidden', 'true'); dot.appendChild(tag);
     const puck = document.createElement('span'); puck.className = 'cur-puck'; puck.setAttribute('aria-hidden', 'true'); puck.innerHTML = '<i>◂</i><i>▸</i>'; dot.appendChild(puck);
     ripple = document.createElement('div'); ripple.className = 'cur-ripple-layer'; ripple.setAttribute('aria-hidden', 'true'); document.body.appendChild(ripple);

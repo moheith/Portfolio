@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mohieth Mayura S Y (Mohieth) | Full Stack Developer &amp; Designer — Creator of Yulya</title>
 <meta name="description" content="Official portfolio of Mohieth Mayura S Y (Mohieth / Mohit / Mayura) — Full Stack Developer, Systems &amp; UI/UX Designer from Bengaluru, India. Creator and founder of Yulya, Yulya Studio, and Learnexa 2.0.">
-<meta name="keywords" content="Mohieth, Mohit, moheith, mohieth, Mayura, Mohieth Mayura, Mohieth Mayura S Y, Mayur, yulya, yulya studio, yulya creator, full stack developer, fullstack developer, designer, deziner, software engineer, creative engineer, Bengaluru developer, India, moheith.tech">
+<meta name="keywords" content="Mohieth, Mohit, moheith, mohieth, Mayura, Mohieth Mayura, Mohieth Mayura S Y, Mayur, yulya, yulya studio, yulya creator, full stack developer, fullstack developer, designer, software engineer, creative engineer, Bengaluru developer, India, moheith.tech">
 <meta name="author" content="Mohieth Mayura S Y (Mohieth)">
 <meta name="theme-color" content="#07070a">
 <link rel="canonical" href="https://moheith.tech/">
@@ -94,7 +94,7 @@
         "Yulya Studio Founder"
       ],
       "url": "https://moheith.tech/",
-      "image": "https://moheith.tech/assets/img/hero-cutout.png",
+      "image": "https://moheith.tech/assets/img/hero-cutout.webp",
       "jobTitle": [
         "Full Stack Developer",
         "Software Engineer",
@@ -239,6 +239,37 @@
           "applicationCategory": "DeveloperApplication",
           "url": "https://github.com/moheith/Yulya-API",
           "author": { "@id": "https://moheith.tech/#person" }
+        },
+        {
+          "@type": "WebApplication",
+          "position": 8,
+          "name": "Yulya Landing Page",
+          "description": "Interactive showcase landing page for the Yulya AI ecosystem.",
+          "url": "https://github.com/moheith/yulya-landing-page",
+          "author": { "@id": "https://moheith.tech/#person" }
+        },
+        {
+          "@type": "WebApplication",
+          "position": 9,
+          "name": "Mascot Website",
+          "description": "Interactive 3D mascot showcase and asset download site.",
+          "url": "https://github.com/moheith/Mascot-Website",
+          "author": { "@id": "https://moheith.tech/#person" }
+        },
+        {
+          "@type": "CreativeWork",
+          "position": 10,
+          "name": "Graphic Design — Selected Works",
+          "description": "Posters, logos and visual systems.",
+          "url": "https://instagram.com/moheith_mayura",
+          "author": { "@id": "https://moheith.tech/#person" }
+        },
+        {
+          "@type": "CreativeWork",
+          "position": 11,
+          "name": "Brand Identity",
+          "description": "Brand identity and design systems.",
+          "author": { "@id": "https://moheith.tech/#person" }
         }
       ]
     }
@@ -278,8 +309,8 @@
     <i class="nav__underline" aria-hidden="true"></i>
   </nav>
   <div class="nav__right">
-    <button class="nav__term" id="termToggle" type="button" aria-label="Open developer terminal" title="Terminal (~)"><span>~_</span></button>
-    <button class="nav__motion" id="motionToggle" type="button" aria-pressed="false"><span class="nav__tri" data-layer="icon" aria-hidden="true">▷</span><span data-layer="text">Motion off</span></button>
+    <button class="nav__term" id="termToggle" type="button" aria-label="Open developer terminal" title="Open developer terminal (~)"><span>~_</span></button>
+    <button class="nav__motion" id="motionToggle" type="button" aria-pressed="false" title="Toggle motion animations"><span class="nav__tri" data-layer="icon" aria-hidden="true">▷</span><span data-layer="text">Motion off</span></button>
     <a class="nav__talk" href="#contact"><span data-layer="text">Let's talk</span><span class="nav__chev" data-layer="icon" aria-hidden="true">›</span></a>
     <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </div>
@@ -292,7 +323,7 @@
 
 <!-- ===================== 1. HERO ===================== -->
 <section class="hero" id="home" data-swarm-section="hero" data-guide="left">
-  <h1 class="hero__giant" id="giant" data-layer="text" data-swarm="wipe" aria-label="Portfolio">PORTFOLIO</h1>
+  <div class="hero__giant" id="giant" data-layer="text" data-swarm="wipe" aria-hidden="true">PORTFOLIO</div>
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__photo" data-layer="image">
     <picture>
@@ -304,7 +335,7 @@
 
   <div class="hero__left">
     <p class="hero__hello" data-layer="text">Hello, I'm</p>
-    <h2 class="hero__name"><span data-layer="text">MOHIETH</span><i class="hero__period" aria-hidden="true"></i></h2>
+    <h1 class="hero__name"><span data-layer="text">MOHIETH</span><i class="hero__period" aria-hidden="true"></i></h1>
     <p class="hero__full" data-layer="text">MOHIETH MAYURA S Y</p>
     <p class="hero__role"><span class="line" data-layer="text">FULL STACK DEV</span> <span class="line" data-layer="text">&amp; DESIGNER</span></p>
     <p class="hero__intro" data-layer="text">I design it, I build it, I ship it. From pixel-perfect interfaces to the backends that power them, I turn ideas into products people actually use.</p>
@@ -321,7 +352,7 @@
   <div class="hero__right">
     <div class="hero__lead">
       <span class="hero__star" data-layer="icon" aria-hidden="true">✳</span>
-      <h3 class="hero__statement" data-layer="text">ENGINEERING DIGITAL REALITIES AT PRODUCTION SCALE</h3>
+      <h2 class="hero__statement" data-layer="text">ENGINEERING DIGITAL REALITIES AT PRODUCTION SCALE</h2>
       <p class="hero__subdesc" data-layer="text">Specializing in high-performance WebGL2 creative development, autonomous multi-agent networks, and resilient full-stack systems.</p>
     </div>
     <ul class="stats">
@@ -356,7 +387,7 @@
       <button class="tab" role="tab" aria-selected="false" data-filter="Open Source" type="button"><span data-layer="text">Open Source</span></button>
       <i class="tabs__underline" aria-hidden="true"></i>
     </div>
-    <label class="search" data-layer="input"><span class="search__ico" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search title or tech" autocomplete="off" aria-label="Search projects"></label>
+    <label class="search" data-layer="input"><span class="search__ico" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search title or tech…" autocomplete="off" aria-label="Search projects"></label>
   </div>
 
   <div class="slider" id="slider">
@@ -401,7 +432,7 @@
 <section class="proof" id="proof" data-swarm-section="proof" data-guide="left">
   <div class="proof__panel" data-layer="shape">
     <p class="eyebrow eyebrow--red" data-layer="text">PROOF OF WORK</p>
-    <h2 class="h-display"><span class="line" data-layer="text">THE CODE.</span><span class="line accent" data-layer="text">THE PROOF.</span></h2>
+    <h2 class="h-display"><span class="line" data-layer="text">THE CODE.</span> <span class="line accent" data-layer="text">THE PROOF.</span></h2>
     <div class="proof__big">
       <svg class="laurel laurel--l" data-layer="icon" viewBox="0 0 60 120" aria-hidden="true"><path d="M50 8 C20 30 12 70 30 112" fill="none" stroke="#ff3b30" stroke-width="3" stroke-linecap="round"/><path d="M40 22 q-16 2 -22 16 M34 40 q-16 2 -22 16 M30 60 q-16 2 -20 16 M30 80 q-14 2 -18 14" fill="none" stroke="#ff3b30" stroke-width="3" stroke-linecap="round"/></svg>
       <b class="proof__num" data-layer="text" data-count="10" data-suffix="+">10+</b>
@@ -421,7 +452,7 @@
 <section class="raw" id="raw" data-swarm-section="raw" data-guide="left">
   <div class="raw__left">
     <p class="eyebrow" data-layer="text">A LOOK UNDER THE SURFACE</p>
-    <h2 class="h-display"><span class="line" data-layer="text">FROM SKETCH.</span><span class="line accent" data-layer="text">TO SHIPPED.</span></h2>
+    <h2 class="h-display"><span class="line" data-layer="text">FROM SKETCH.</span> <span class="line accent" data-layer="text">TO SHIPPED.</span></h2>
     <p class="raw__text" data-layer="text">One product. Many layers. See how a rough wireframe turns into a living interface.</p>
     <p class="raw__meta"><span data-layer="text">YULYA STUDIO / 2026</span><span data-layer="text">UI / UX · FRONTEND · BACKEND</span></p>
   </div>
@@ -603,7 +634,7 @@
   <div class="about__head">
     <div>
       <p class="eyebrow" data-layer="text">02 / BEHIND THE CODE</p>
-      <h2 class="h-display"><span class="line" data-layer="text">NOT JUST PIXELS.</span><span class="line accent" data-layer="text">A WAY OF BUILDING.</span></h2>
+      <h2 class="h-display"><span class="line" data-layer="text">NOT JUST PIXELS.</span> <span class="line accent" data-layer="text">A WAY OF BUILDING.</span></h2>
     </div>
     <p class="about__text" data-layer="text">I'm Mohieth Mayura S Y, a full stack developer and designer from Bengaluru. I design the interface, build the backend behind it and ship the whole thing — AI companions, web apps and the art around them.</p>
   </div>
@@ -645,7 +676,7 @@
     <div class="tl"><i class="tl__spine" data-layer="line"></i><ol class="tl__list" id="timeline"></ol></div>
     <aside class="miles">
       <p class="eyebrow" data-layer="text">A FEW MILESTONES</p>
-      <h3 class="h-display h-display--sm"><span class="line" data-layer="text">LITTLE WINS.</span><span class="line accent" data-layer="text">BIG MEANING.</span></h3>
+      <h3 class="h-display h-display--sm"><span class="line" data-layer="text">LITTLE WINS.</span> <span class="line accent" data-layer="text">BIG MEANING.</span></h3>
       <ul class="ms-list" id="milestones"></ul>
     </aside>
   </div>
@@ -655,7 +686,7 @@
 <section class="contact" id="contact" data-swarm-section="contact" data-guide="left">
   <div class="contact__left">
     <p class="eyebrow" data-layer="text">04 / LET'S BUILD</p>
-    <h2 class="h-display h-display--xl"><span class="line" data-layer="text">LET'S WORK</span><span class="line"><span data-layer="text">TOGETHER</span><i class="contact__period" aria-hidden="true"></i></span></h2>
+    <h2 class="h-display h-display--xl"><span class="line" data-layer="text">LET'S WORK</span> <span class="line line--period"><span data-layer="text">TOGETHER</span><i class="contact__period" aria-hidden="true"></i></span></h2>
     <p class="contact__text" data-layer="text">Got an idea you want to bring to life? Let's design it, build it and ship it.</p>
     <a class="cta" id="waCta" href="https://wa.me/918660227877" target="_blank" rel="noopener"><span class="cta__ring" data-layer="icon" aria-hidden="true">↗</span><span class="cta__txt" data-layer="text">START A CONVERSATION</span></a>
   </div>
@@ -663,7 +694,7 @@
     <li><a class="crow" id="emailRow" href="mailto:mohiethmayura@gmail.com"><span class="crow__ico" data-layer="icon" aria-hidden="true">✉</span><span class="crow__txt"><small data-layer="text">EMAIL</small><b data-layer="text">mohiethmayura@gmail.com</b></span><span class="crow__a" data-layer="icon" aria-hidden="true">↗</span><i class="crow__line" data-layer="line"></i></a></li>
     <li><a class="crow" href="https://instagram.com/moheith_mayura" target="_blank" rel="noopener"><span class="crow__ico" data-layer="icon" aria-hidden="true">◎</span><span class="crow__txt"><small data-layer="text">INSTAGRAM</small><b data-layer="text">@moheith_mayura</b></span><span class="crow__a" data-layer="icon" aria-hidden="true">↗</span><i class="crow__line" data-layer="line"></i></a></li>
     <li><a class="crow" href="https://wa.me/918660227877" target="_blank" rel="noopener"><span class="crow__ico" data-layer="icon" aria-hidden="true">✆</span><span class="crow__txt"><small data-layer="text">PHONE / WHATSAPP</small><b data-layer="text">+91 86602 27877</b></span><span class="crow__a" data-layer="icon" aria-hidden="true">↗</span><i class="crow__line" data-layer="line"></i></a></li>
-    <li><div class="crow"><span class="crow__ico" data-layer="icon" aria-hidden="true">⌖</span><span class="crow__txt"><small data-layer="text">BASED IN</small><b data-layer="text">Bengaluru, India</b></span><span class="crow__a" data-layer="icon" aria-hidden="true">↗</span><i class="crow__line" data-layer="line"></i></div></li>
+    <li><div class="crow crow--static"><span class="crow__ico" data-layer="icon" aria-hidden="true">⌖</span><span class="crow__txt"><small data-layer="text">BASED IN</small><b data-layer="text">Bengaluru, India</b></span><i class="crow__line" data-layer="line"></i></div></li>
   </ul>
   <div class="poster" id="poster" data-layer="card">
     <div class="poster__header">
@@ -691,10 +722,8 @@
   </div>
   <form class="brief" id="brief" autocomplete="off">
     <i class="brief__line" data-layer="line"></i>
-    <label class="brief__field" data-layer="input"><span class="sr-only">Tell me about your project</span><input id="briefInput" type="text" placeholder="Tell me about your project"></label>
-    <span class="brief__ico" data-layer="icon" aria-hidden="true">⎘</span>
-    <span class="brief__ico" data-layer="icon" aria-hidden="true">◉</span>
-    <button class="brief__send" type="submit" aria-label="Send on WhatsApp" data-layer="icon">↗</button>
+    <label class="brief__field" data-layer="input"><span class="sr-only">Tell me about your project</span><input id="briefInput" type="text" placeholder="Tell me about your project…"></label>
+    <button class="brief__send" type="submit" aria-label="Send project brief on WhatsApp" title="Send via WhatsApp" data-layer="icon">↗</button>
   </form>
 </section>
 </main>
@@ -732,9 +761,9 @@
 
 <!-- ===================== OVERLAYS (not layers) ===================== -->
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project details"></div>
-<div id="palette" class="palette" aria-hidden="true" role="dialog" aria-label="Command palette"></div>
-<div id="cursorDot" class="cur-dot" aria-hidden="true"><svg class="cur-arrow" viewBox="0 0 28 28"><path class="cur-glass" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-tint" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-sheen" d="M 4 4.2 Q 12 7 21.2 14.8 C 14 11 8 8 4 4.2 Z"/><path class="cur-bounce" d="M 4 9 Q 8 13.5 13.3 15.8 Q 7.9 20.4 5.6 23.0 C 4.6 24.2 4 23.6 4 22.2 Z"/><path class="cur-tube" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-core" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/></svg></div>
+<div id="modal" class="modal" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Project details"></div>
+<div id="palette" class="palette" aria-hidden="true" inert role="dialog" aria-label="Command palette"></div>
+<div id="cursorDot" class="cur-dot is-away" aria-hidden="true"><svg class="cur-arrow" viewBox="0 0 28 28"><path class="cur-glass" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-tint" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-sheen" d="M 4 4.2 Q 12 7 21.2 14.8 C 14 11 8 8 4 4.2 Z"/><path class="cur-bounce" d="M 4 9 Q 8 13.5 13.3 15.8 Q 7.9 20.4 5.6 23.0 C 4.6 24.2 4 23.6 4 22.2 Z"/><path class="cur-tube" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-core" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/></svg></div>
 
 <!-- SWARM OVERLAY: everything the agents draw lives in here (aria-hidden, pointer-events:none) -->
 <div id="swarm-root" aria-hidden="true">

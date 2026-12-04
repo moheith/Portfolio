@@ -20,12 +20,13 @@
     if (!unlocked()) return `<button type="button" data-a="sound" class="spk is-off" aria-label="Turn sound on" title="Click to turn sound on">${ICON_OFF}<span class="spk__txt">Sound</span></button>`;
     return `<button type="button" data-a="sound" class="spk is-on" aria-pressed="false" aria-label="Sound is on. Mute" title="Sound on. Click to mute">${ICON_ON}<span class="spk__bars" aria-hidden="true"><i></i><i></i><i></i></span></button>`;
   };
-  const close = () => `<button type="button" data-a="close" aria-label="Skip the intro" title="Skip">${X}</button>`;
+  const skipBtn = () => `<button type="button" data-a="close" class="skip-intro" aria-label="Skip the intro and go to the portfolio" title="Skip intro (Esc)">Skip intro →</button>`;
+  const close = () => `<button type="button" data-a="close" aria-label="Close build bar" title="Close">${X}</button>`;
 
   function render(next) {
     if (next === mode) return; mode = next; hud.classList.add('on');
-    if (next === 'scan') hud.innerHTML = `<span class="txt">Scanning page…</span><span class="track indet"><i></i></span><button type="button" data-a="tour" class="ghost">Tour</button><button type="button" data-a="speed">${S.speed}x</button>${speaker()}${close()}`;
-    else if (next === 'build') hud.innerHTML = `${stack()}<span class="txt"><b id="hAg">${S.agents.length}</b> agents</span><span class="div"></span><span class="txt"><b id="hBu">0</b> / <span id="hTo">${S.total}</span> layers</span><span class="track"><i id="hBar"></i></span><button type="button" data-a="tour" id="hTour" class="${S.tour ? 'pill' : 'ghost'}">${S.tour ? 'Touring' : 'Tour'}</button><button type="button" data-a="speed" id="hSp">${S.speed}x</button>${speaker()}${close()}`;
+    if (next === 'scan') hud.innerHTML = `<span class="txt">Scanning page…</span><span class="track indet"><i></i></span><button type="button" data-a="tour" class="ghost">Tour</button><button type="button" data-a="speed">${S.speed}x</button>${speaker()}${skipBtn()}`;
+    else if (next === 'build') hud.innerHTML = `${stack()}<span class="txt"><b id="hAg">${S.agents.length}</b> agents</span><span class="div"></span><span class="txt"><b id="hBu">0</b> / <span id="hTo">${S.total}</span> layers</span><span class="track"><i id="hBar"></i></span><button type="button" data-a="tour" id="hTour" class="${S.tour ? 'pill' : 'ghost'}">${S.tour ? 'Touring' : 'Tour'}</button><button type="button" data-a="speed" id="hSp">${S.speed}x</button>${speaker()}${skipBtn()}`;
     else if (next === 'done') hud.innerHTML = `<span class="txt">Rebuilt by <b>${S.agents.length} agents</b> in <b>${S.doneSeconds.toFixed(1)}s</b></span><span class="track wide"><i style="width:100%"></i></span><button type="button" data-a="live" class="pill">Go live</button><button type="button" data-a="replay" class="ghost">Replay</button>${speaker()}${close()}`;
     refs = { ag: hud.querySelector('#hAg'), bu: hud.querySelector('#hBu'), to: hud.querySelector('#hTo'), bar: hud.querySelector('#hBar'), tour: hud.querySelector('#hTour'), sp: hud.querySelector('#hSp') };
     const first = hud.querySelector('button'); /* keep keyboard focus predictable */

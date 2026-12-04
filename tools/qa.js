@@ -79,10 +79,11 @@ const { chromium } = require('playwright');
   ok(await p.evaluate(() => document.documentElement.getAttribute('data-motion') === 'off' && localStorage.getItem('motion') === 'off'), 'motion-off toggle persists');
   await p.evaluate(() => document.querySelector('#motionToggle').click());
 
-  // 9. CV placeholder toast
-  await p.evaluate(() => { document.querySelector('#cvLink').click(); });
-  await p.waitForTimeout(300);
-  ok(await p.evaluate(() => document.querySelector('#toast').textContent === 'CV coming soon'), 'CV link triggers "CV coming soon" toast');
+  // 9. CV download link points to real PDF
+  ok(await p.evaluate(() => {
+    const cv = document.querySelector('#cvLink');
+    return !!cv && /Mayura-CV\.pdf$/.test(cv.getAttribute('href') || '') && cv.hasAttribute('download');
+  }), 'CV link points to assets/Mayura-CV.pdf with download attribute');
 
   // 10. WhatsApp CTA
   const ctaHref = await p.evaluate(() => document.querySelector('.cta').href || document.querySelector('.hero__cta').href);

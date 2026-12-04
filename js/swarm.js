@@ -750,7 +750,10 @@
 
   const onResize = () => { clearTimeout(S.rz); S.rz = setTimeout(() => { remeasureFree(); buildRulers(); }, 150); };
   const onUserScroll = () => { if (S.state === 'build' && S.tour) { S.userScrolled = true; S.tour = false; emit('tour', false); } };
-  const onKey = (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key) && S.state === 'build' && S.tour) onUserScroll(); };
+  const onKey = (e) => {
+    if (e.key === 'Escape' && (S.state === 'scan' || S.state === 'build' || S.state === 'finale')) { e.preventDefault(); S.abort(); return; }
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key) && S.state === 'build' && S.tour) onUserScroll();
+  };
   let remeasureTimer = 0;
 
   /* ---- reset every layer to its pre-build state (used by replay / abort) ---- */
@@ -776,12 +779,16 @@
 
   /* ---- public controls ---- */
   S.start = start;
-  S.abort = async () => {                                                  // the ✕ button: reveal everything instantly
-    if (S.state === 'live' || S.state === 'abort' || S.state === 'idle') return; const had = S.layers.length;
+  S.abort = async () => {                                                  // Skip intro: reveal everything instantly and return to top if touring
+    if (S.state === 'live' || S.state === 'abort' || S.state === 'idle') return;
+    const had = S.layers.length;
+    const wasAutoTour = S.tour && !S.userScrolled;
     if (S.finaleTimer) { clearTimeout(S.finaleTimer); S.finaleTimer = null; }
-    await teardown(false); if (had) restoreAll(true); document.documentElement.classList.remove('is-building'); setState('abort'); emit('end', 'abort');
+    await teardown(false); if (had) restoreAll(true); document.documentElement.classList.remove('is-building'); setState('abort');
+    if (wasAutoTour && window.scrollY > 100) window.scrollTo({ top: 0, behavior: 'smooth' });
+    emit('end', 'abort');
   };
-  S.goLive = async () => {                                                 // "Go live" after the finale
+  S.goLive = async () => {                                                 // "Go live" after the finale — smoothly return to Hero
     if (S.state !== 'finale') return; const run = S.run;
     if (S.finaleTimer) { clearTimeout(S.finaleTimer); S.finaleTimer = null; }
     S.orbit = null; S.tourOverride = null; S.tour = false; setState('live');
@@ -791,6 +798,10 @@
     await teardown(false); document.documentElement.classList.remove('is-building'); emit('end', 'live');
   };
   S.replay = async () => {
+    if (document.documentElement.getAttribute('data-motion') === 'off') {
+      if (window.Extras && Extras.toast) Extras.toast('Turn Motion on to replay the rebuild');
+      return;
+    }
     const wasLive = S.state === 'live' || S.state === 'abort' || S.state === 'idle';
     if (!wasLive) { await teardown(true); restoreAll(false); } else { restoreAll(false); }
     document.documentElement.classList.add('is-building'); emit('replay'); await start({});

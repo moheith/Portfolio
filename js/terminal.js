@@ -255,21 +255,25 @@
   function getProjectDetail(slug) {
     if (!slug) return COMMANDS.projects.exec();
     const clean = slug.toLowerCase().trim();
-    const p = (window.CONTENT && CONTENT.projects) ? CONTENT.projects.find(x => x.slug === clean || x.title.toLowerCase().includes(clean)) : null;
+    const list = (typeof CONTENT !== 'undefined' && Array.isArray(CONTENT.projects)) ? CONTENT.projects : [];
+    const p = list.find(x => x.slug === clean || x.title.toLowerCase().includes(clean));
     if (!p) {
       return `<span class="term__err">Project '${esc(slug)}' not found. Type 'projects' for the full list.</span>`;
     }
+    const cats = Array.isArray(p.cats) && p.cats.length ? p.cats.join(', ') : (p.tag || '');
+    const liveHref = p.url || '';
+    const repoHref = p.repo || '';
     return `
 <div class="term__box">
-  <div class="term__title">${p.title}</div>
-  <div class="term__meta">Category: ${p.category} | Year: ${p.year}</div>
-  <p><strong>Stack:</strong> ${p.stack}</p>
-  <p><strong>Overview:</strong> ${p.summary || p.subtitle || ''}</p>
-  <p><strong>Description:</strong> ${p.desc || ''}</p>
-  <div class="term__links">
-    ${p.href ? `<a href="${p.href}" target="_blank" rel="noopener" class="term__link">Live URL ↗</a>` : ''}
-    ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener" class="term__link">GitHub Repo ↗</a>` : ''}
-  </div>
+  <div class="term__title">${esc(p.title)}</div>
+  <div class="term__meta">${esc(p.meta || '')}${cats ? ' · ' + esc(cats) : ''}</div>
+  <p><strong>Stack:</strong> ${esc(p.stack || '')}</p>
+  <p><strong>Overview:</strong> ${esc(p.desc || '')}</p>
+  ${(liveHref || repoHref) ? `<div class="term__links">
+    ${liveHref ? `<a href="${esc(liveHref)}" target="_blank" rel="noopener" class="term__link">Live URL ↗</a>` : ''}
+    ${liveHref && repoHref ? ' &middot; ' : ''}
+    ${repoHref ? `<a href="${esc(repoHref)}" target="_blank" rel="noopener" class="term__link">GitHub Repo ↗</a>` : ''}
+  </div>` : ''}
 </div>`;
   }
 
@@ -482,10 +486,19 @@
             }
           } else if (e.key === 'Tab') {
             e.preventDefault();
-            // Autocomplete commands
-            const current = input.value.trim().toLowerCase();
+            // Autocomplete commands & project slugs
+            const rawVal = input.value;
+            const current = rawVal.trim().toLowerCase();
             if (!current) return;
-            const match = Object.keys(COMMANDS).find(c => c.startsWith(current));
+            if (current.startsWith('project ')) {
+              const part = current.slice(8).trim();
+              const list = (typeof CONTENT !== 'undefined' && Array.isArray(CONTENT.projects)) ? CONTENT.projects : [];
+              const pm = list.find(x => x.slug.startsWith(part));
+              if (pm) input.value = 'project ' + pm.slug;
+              return;
+            }
+            const names = [...Object.keys(COMMANDS), 'project'];
+            const match = names.find(c => c.startsWith(current));
             if (match) {
               input.value = match + (match === 'project' ? ' ' : '');
             }

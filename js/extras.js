@@ -4,10 +4,10 @@
 
   let toastTimer = null;
   const ACCENT_PRESETS = {
-    crimson: { red: '#ff3b30', redDeep: '#c8231f', accent: '#ff4d5a', btn: '#ef4337', guide: '#ff4d2d' },
+    crimson: { red: '#ff3b30', redDeep: '#c8231f', accent: '#ff4d5a', btn: '#d92d20', guide: '#ff4d2d' },
     blue:    { red: '#3b82ff', redDeep: '#2563eb', accent: '#60a5fa', btn: '#2563eb', guide: '#38bdf8' },
     violet:  { red: '#8b5cf6', redDeep: '#7c3aed', accent: '#a78bfa', btn: '#7c3aed', guide: '#c084fc' },
-    amber:   { red: '#f59e0b', redDeep: '#d97706', accent: '#fbbf24', btn: '#d97706', guide: '#fcd34d' }
+    amber:   { red: '#f59e0b', redDeep: '#d97706', accent: '#fbbf24', btn: '#b45309', guide: '#fcd34d' }
   };
 
   const Extras = {
@@ -65,17 +65,21 @@
       btn.addEventListener('click', () => {
         const isOff = document.documentElement.getAttribute('data-motion') === 'off';
         if (isOff) {
-          document.documentElement.removeAttribute('data-motion');
+          document.documentElement.setAttribute('data-motion', 'on');
           localStorage.setItem('motion', 'on');
           updateUI(false);
+          if (window.SiteCursor && SiteCursor.enable) SiteCursor.enable();
+          window.dispatchEvent(new CustomEvent('portfolio:motion', { detail: { off: false } }));
           this.toast('Motion on — reload to replay the intro');
         } else {
           document.documentElement.setAttribute('data-motion', 'off');
           localStorage.setItem('motion', 'off');
           updateUI(true);
-          if (window.Swarm && window.Swarm.state !== 'live') {
+          if (window.SiteCursor && SiteCursor.disable) SiteCursor.disable();
+          if (window.Swarm && window.Swarm.state !== 'live' && window.Swarm.state !== 'idle' && window.Swarm.state !== 'abort') {
             window.Swarm.abort();
           }
+          window.dispatchEvent(new CustomEvent('portfolio:motion', { detail: { off: true } }));
           this.toast('Motion off');
         }
       });
@@ -125,27 +129,21 @@
     },
 
     setupQuickBrief() {
-      const form = document.getElementById('briefForm') || document.querySelector('.brief');
+      const form = document.getElementById('brief') || document.querySelector('.brief');
       const input = document.getElementById('briefInput') || document.querySelector('.brief input');
-      const sendBtn = document.getElementById('briefSend') || document.querySelector('.brief__send');
 
       const submit = () => {
         const val = input ? input.value.trim() : '';
-        const msg = encodeURIComponent(`${CONTENT.meta.waMessage}${val}`);
+        const text = val
+          ? `${CONTENT.meta.waMessage}${val}`
+          : CONTENT.meta.waMessage.replace(/:\s*$/, '.');
+        const msg = encodeURIComponent(text);
         const url = `https://wa.me/${CONTENT.meta.whatsapp}?text=${msg}`;
         window.open(url, '_blank', 'noopener');
       };
 
-      if (input) {
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            submit();
-          }
-        });
-      }
-      if (sendBtn) {
-        sendBtn.addEventListener('click', (e) => {
+      if (form) {
+        form.addEventListener('submit', (e) => {
           e.preventDefault();
           submit();
         });
@@ -156,7 +154,7 @@
         posterBtn.addEventListener('click', (e) => {
           e.preventDefault();
           const brief = document.getElementById('brief');
-          if (brief) brief.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (brief) brief.scrollIntoView({ behavior: document.documentElement.getAttribute('data-motion') === 'off' ? 'auto' : 'smooth', block: 'center' });
           if (input) setTimeout(() => input.focus(), 350);
         });
       }
@@ -206,11 +204,12 @@
       const palette = document.getElementById('palette');
       if (!palette) return;
 
+      palette.setAttribute('inert', '');
       palette.innerHTML = `
         <div class="palette__box" role="dialog" aria-modal="true" aria-label="Command palette">
           <div class="palette__header">
             <span class="palette__prompt">&gt;</span>
-            <input class="palette__input" type="text" placeholder="Type a command or jump to..." autofocus autocomplete="off">
+            <input class="palette__input" type="text" placeholder="Type a command or jump to…" autocomplete="off" aria-label="Search commands">
           </div>
           <ul class="palette__list" data-lenis-prevent role="listbox"></ul>
           <div class="palette__footer">
@@ -244,7 +243,15 @@
         { label: 'Open X (Twitter)', sub: 'Link', run: () => window.open(CONTENT.meta.links.x, '_blank', 'noopener') },
         { label: 'Copy Email Address', sub: 'Action', run: () => { navigator.clipboard.writeText(CONTENT.meta.email); Extras.toast('Email copied ✓'); } },
         { label: 'Save Contact (.vcf)', sub: 'Action', run: () => window.Polish && Polish.vcard() },
-        { label: 'Download CV', sub: 'Action', run: () => Extras.toast('CV coming soon') },
+        { label: 'Download CV', sub: 'Action', run: () => {
+          const link = document.getElementById('cvLink');
+          if (link) { link.click(); Extras.toast('Downloading CV…'); return; }
+          const a = document.createElement('a');
+          a.href = CONTENT.meta.cv || 'assets/Mayura-CV.pdf';
+          a.download = 'Mohieth-Mayura-S-Y-CV.pdf';
+          document.body.appendChild(a); a.click(); a.remove();
+          Extras.toast('Downloading CV…');
+        } },
         { label: 'Replay Agent Swarm Rebuild', sub: 'Action', run: () => window.PortfolioBoot && PortfolioBoot.replay() },
         { label: 'Switch Accent: Crimson', sub: 'Theme', run: () => this.switchAccent('crimson') },
         { label: 'Switch Accent: Electric Blue', sub: 'Theme', run: () => this.switchAccent('blue') },
@@ -297,6 +304,7 @@
       let prevFocus = null;
       const open = () => {
         prevFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+        palette.removeAttribute('inert');
         palette.classList.add('is-open');
         palette.setAttribute('aria-hidden', 'false');
         input.value = '';
@@ -310,6 +318,7 @@
         if (!palette.classList.contains('is-open')) return;
         palette.classList.remove('is-open');
         palette.setAttribute('aria-hidden', 'true');
+        palette.setAttribute('inert', '');
         input.blur();
         const termIn = document.getElementById('termInput');
         const back = (window.Terminal && Terminal.isOpen && termIn) ? termIn : prevFocus;
@@ -374,8 +383,10 @@
 
     setupKeyboardShortcuts() {
       window.addEventListener('keydown', (e) => {
-        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-        if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey) {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
+        if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+          const overlayOpen = document.querySelector('#modal.is-open, #palette.is-open, #lightbox.is-open, #menu.is-open, #terminalDrawer.is-open');
+          if (overlayOpen) return;
           if (window.PortfolioBoot) PortfolioBoot.replay();
         }
       });
@@ -407,6 +418,7 @@
       const sel = '.h-display .line, .h-bold, .poster__title .line, .hero__role .line, .link-all span:first-child';
       const sync = () => {
         document.querySelectorAll(sel).forEach(el => {
+          if (el.children.length) return; // never flatten nested elements like TOGETHER + .contact__period
           const txt = el.textContent.trim();
           if (txt && el.getAttribute('data-text') !== txt) {
             el.setAttribute('data-text', txt);
@@ -414,11 +426,13 @@
         });
       };
       sync();
-      document.addEventListener('swarm:done', sync);
+      if (this._rolodexWired) return;
+      this._rolodexWired = true;
+      window.addEventListener('portfolio:ready', sync);
       window.addEventListener('load', sync);
       document.addEventListener('mouseover', (e) => {
         const target = e.target.closest(sel);
-        if (target && !target.getAttribute('data-text')) {
+        if (target && !target.children.length && !target.getAttribute('data-text')) {
           target.setAttribute('data-text', target.textContent.trim());
         }
       });
@@ -431,12 +445,14 @@
     },
 
     fetchLiveStats() {
-      // Live GitHub public_repos
+      if (this._statsFetched) return;
+      this._statsFetched = true;
+      // Live GitHub public_repos — target ONLY the profile GitHub row (never Yulya Studio's repo row)
       fetch('https://api.github.com/users/moheith')
         .then(r => r.json())
         .then(data => {
           if (data && typeof data.public_repos === 'number') {
-            const el = document.querySelector('.hl[href*="github"] .hl__val');
+            const el = document.querySelector('.hl[href="https://github.com/moheith"] .hl__val');
             if (el && window.Hero) Hero.countUp(el, data.public_repos);
           }
         }).catch(() => {});
@@ -446,7 +462,7 @@
         .then(r => r.json())
         .then(models => {
           if (Array.isArray(models)) {
-            const el = document.querySelector('.hl[href*="huggingface"] .hl__val');
+            const el = document.querySelector('.hl[href="https://huggingface.co/moheith"] .hl__val');
             if (el && window.Hero) Hero.countUp(el, models.length);
           }
         }).catch(() => {});

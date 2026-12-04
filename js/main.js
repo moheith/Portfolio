@@ -10,6 +10,7 @@
     (!!location.hash && !['#', '#home'].includes(location.hash) && !q.has('swarmForce')) ||
     q.has('work') || q.has('project') || q.has('section');
   let introHow = null;
+  let swarmWired = false;
 
   /* runs exactly once when the intro is finished ('live'), aborted ('abort') or never ran ('skip') */
   function afterIntro(how) {
@@ -29,6 +30,8 @@
 
   /* small per-layer flourishes that fire the instant an agent finishes a layer */
   function wireSwarm() {
+    if (swarmWired || !window.Swarm) return;
+    swarmWired = true;
     Swarm.on('end', afterIntro);
     Swarm.on('layer', (el) => {
       if (el.matches('[data-count]')) call('Hero', 'countUp', el);                // 4+ / 10+ / 8 count up from 0 the moment they appear
@@ -53,16 +56,28 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => call('Hero', 'fit'));
     } catch (e) { console.error('[boot]', e); }
 
+    wireSwarm();
     if (skipIntro() || !window.Swarm) { afterIntro('skip'); return; }
     window.__swarmStarted = true;
     call('Scroll', 'stop');                                          // Lenis off; the swarm drives window.scrollTo itself
-    wireSwarm();
     await decodeHero();
     const cfg = { initial: CONTENT.meta.initial, speed: +q.get('swarmSpeed') || 1 };
     if (small()) Object.assign(cfg, { startAgents: 8, maxAgents: 12, joins: [[6, 9], [17, 10], [31, 11], [48, 12]] });
     try { await Swarm.start(cfg); } catch (e) { console.error('[swarm]', e); afterIntro('abort'); }
   }
 
-  window.PortfolioBoot = { afterIntro, replay: () => { introHow = null; call('Scroll', 'stop'); Swarm.replay(); } };
+  window.PortfolioBoot = {
+    afterIntro,
+    replay: () => {
+      if (html.getAttribute('data-motion') === 'off') {
+        call('Extras', 'toast', 'Turn Motion on to replay the rebuild');
+        return;
+      }
+      wireSwarm();
+      introHow = null;
+      call('Scroll', 'stop');
+      Swarm.replay();
+    }
+  };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
 })();

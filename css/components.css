@@ -116,10 +116,10 @@
   position: absolute;
   left: 10px;
   top: 10px;
-  font: 800 9px/1 var(--f-ui);
+  font: 800 11px/1 var(--f-ui);
   text-transform: uppercase;
-  padding: 4px 7px;
-  background: rgba(0, 0, 0, .6);
+  padding: 5px 8px;
+  background: rgba(0, 0, 0, .75);
   border-left: 2px solid var(--red);
   color: #fff;
   border-radius: 1px;
@@ -375,8 +375,7 @@
   transition: all .2s ease;
 }
 .poster__tab.is-active,
-.poster__tab.active,
-.active {
+.poster__tab.active {
   color: #38bdf8;
   background: rgba(56, 189, 248, .12);
   border-color: rgba(56, 189, 248, .35);
@@ -818,7 +817,7 @@
   font-weight: 900;
 }
 .card__meta {
-  font: 500 10px/1.2 var(--f-ui);
+  font: 500 11px/1.2 var(--f-ui);
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: .06em;
@@ -861,12 +860,13 @@
 
 .modal__box {
   position: relative;
-  width: min(1080px, 92vw);
-  max-height: 90vh;
+  width: min(1000px, 92vw);
+  max-height: 92vh;
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 4px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   z-index: 2;
@@ -876,6 +876,7 @@
 .modal__media {
   width: 100%;
   aspect-ratio: 16 / 9;
+  max-height: 44vh;
   background: #000;
   position: relative;
   overflow: hidden;
@@ -887,10 +888,10 @@
 }
 
 .modal__content {
-  padding: 32px;
+  padding: 24px 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 .modal__title {
   font-family: var(--f-display);
@@ -1012,9 +1013,13 @@
   gap: 12px;
   padding: 16px 20px;
   border-bottom: 1px solid var(--line);
+  transition: border-color .2s ease;
+}
+.palette__header:focus-within {
+  border-bottom-color: var(--red);
 }
 .palette__prompt {
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--f-mono);
   font-weight: 700;
   color: var(--red);
   font-size: 15px;
@@ -1024,8 +1029,11 @@
   background: transparent;
   border: none;
   color: #fff;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--f-mono);
   font-size: 14px;
+  outline: none;
+}
+.palette__input:focus-visible {
   outline: none;
 }
 .palette__input::placeholder {
@@ -1067,24 +1075,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--f-mono);
   font-size: 11px;
   color: var(--dim);
-}
-
-/* =======================================================================
-   7.13 IDLE COMPANIONS
-   ======================================================================= */
-.companion {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  pointer-events: none;
-  z-index: 10;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,.55));
-  transition: transform .1s linear;
-}
-.companion svg {
-  width: 22px;
-  height: 22px;
 }

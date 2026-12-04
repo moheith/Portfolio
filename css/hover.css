@@ -19,7 +19,7 @@ html.has-cursor *::after { cursor: none !important; }
 html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditable="true"] { cursor: text !important; }
 
 .cur-dot { transition: opacity .2s ease, filter .25s ease; }
-.cur-dot.is-away, .cur-dot.is-text { opacity: 0; }
+.cur-dot.is-away, .cur-dot.is-text { opacity: 0 !important; }
 .cur-dot .cur-arrow { transform-origin: 4px 3px; transition: transform .28s cubic-bezier(.3, 1.6, .5, 1), opacity .2s ease; }
 .cur-dot.is-hot .cur-arrow { transform: scale(1.16) rotate(-10deg); }
 .cur-dot.is-down .cur-arrow { transform: scale(.84) rotate(0deg); }
@@ -55,8 +55,10 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
 .cur-ripple { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 1.5px solid var(--red, #ff3b30); animation: curRipple .65s cubic-bezier(.2, .7, .2, 1) forwards; }
 @keyframes curRipple { from { transform: scale(.4); opacity: .95; } to { transform: scale(5); opacity: 0; } }
 
-/* idle companions are gone for good */
-.companion { display: none !important; }
+/* custom cursor only active on fine-pointer hover devices */
+@media (hover: none), (pointer: coarse) {
+  .cur-dot, .cur-ripple-layer { display: none !important; }
+}
 
 /* ============================================================ 2. HOVER PERSONALITIES */
 @media (hover: hover) and (pointer: fine) {
