@@ -447,23 +447,88 @@
     fetchLiveStats() {
       if (this._statsFetched) return;
       this._statsFetched = true;
-      // Live GitHub public_repos — target ONLY the profile GitHub row (never Yulya Studio's repo row)
+
+      const applyMetric = (selector, val, suffix = '') => {
+        if (typeof val !== 'number' || !Number.isFinite(val) || val <= 0) return;
+        const el = document.querySelector(selector);
+        if (!el) return;
+        const nextText = `${val}${suffix}`;
+        if (el.textContent.trim() === nextText) return;
+        el.dataset.metric = nextText;
+        if (window.Hero && typeof Hero.countUp === 'function') {
+          Hero.countUp(el, nextText);
+        } else {
+          el.textContent = nextText;
+        }
+      };
+
+      const applyStats = (s) => {
+        if (!s || typeof s !== 'object') return;
+        if (typeof s.githubRepos === 'number') applyMetric('.hl[href="https://github.com/moheith"] .hl__val', s.githubRepos);
+        if (typeof s.studioCommits === 'number') applyMetric('.hl[href="https://github.com/moheith/Studio"] .hl__val', s.studioCommits);
+        if (typeof s.hfModels === 'number') {
+          applyMetric('.hl[href="https://huggingface.co/moheith"] .hl__val', s.hfModels);
+          applyMetric('#statModels', s.hfModels);
+        }
+        if (typeof s.ollamaPulls === 'number') applyMetric('.hl[href="https://ollama.com/moheith"] .hl__val', s.ollamaPulls, '+');
+      };
+
+      // 1. Same-origin live snapshot refreshed every 6h by GitHub Actions (includes Ollama pulls without CORS issues)
+      fetch('assets/live-stats.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(applyStats)
+        .catch(() => {});
+
+      // 2. Real-time browser override for CORS-enabled APIs (cached 10 min in sessionStorage to respect rate limits)
+      const CACHE_KEY = 'portfolio_live_stats_v1';
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+        if (cached && Date.now() - cached.ts < 600000) {
+          applyStats(cached.data);
+          return;
+        }
+      } catch (e) {}
+
+      const live = {};
+      const saveCache = () => {
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: live })); } catch (e) {}
+      };
+
+      // Live GitHub public_repos
       fetch('https://api.github.com/users/moheith')
-        .then(r => r.json())
+        .then(r => (r.ok ? r.json() : null))
         .then(data => {
           if (data && typeof data.public_repos === 'number') {
-            const el = document.querySelector('.hl[href="https://github.com/moheith"] .hl__val');
-            if (el && window.Hero) Hero.countUp(el, data.public_repos);
+            live.githubRepos = data.public_repos;
+            applyStats({ githubRepos: data.public_repos });
+            saveCache();
           }
         }).catch(() => {});
 
-      // Live Hugging Face models
+      // Live Yulya Studio total commits via GitHub Link rel="last" header
+      fetch('https://api.github.com/repos/moheith/Studio/commits?per_page=1')
+        .then(r => {
+          if (!r.ok) return null;
+          const link = r.headers.get('link') || '';
+          const m = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
+          return m ? parseInt(m[1], 10) : r.json().then(a => (Array.isArray(a) ? a.length : null));
+        })
+        .then(commits => {
+          if (typeof commits === 'number' && commits > 0) {
+            live.studioCommits = commits;
+            applyStats({ studioCommits: commits });
+            saveCache();
+          }
+        }).catch(() => {});
+
+      // Live Hugging Face models count
       fetch('https://huggingface.co/api/models?author=moheith')
-        .then(r => r.json())
+        .then(r => (r.ok ? r.json() : null))
         .then(models => {
-          if (Array.isArray(models)) {
-            const el = document.querySelector('.hl[href="https://huggingface.co/moheith"] .hl__val');
-            if (el && window.Hero) Hero.countUp(el, models.length);
+          if (Array.isArray(models) && models.length > 0) {
+            live.hfModels = models.length;
+            applyStats({ hfModels: models.length });
+            saveCache();
           }
         }).catch(() => {});
     },

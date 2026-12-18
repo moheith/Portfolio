@@ -1,0 +1,114 @@
+name: Deploy Portfolio to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Refresh live GitHub, Hugging Face & Ollama stats in _site/assets/live-stats.json every 6 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Assemble clean static site artifact
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+
+          # Copy public root files explicitly (excludes tests/, tools/, package*.json, README.md, .git/)
+          for f in \
+            index.html \
+            404.html \
+            CNAME \
+            favicon.ico \
+            favicon.svg \
+            manifest.webmanifest \
+            sw.js \
+            robots.txt \
+            sitemap.xml \
+            index.html.md \
+            llms.txt \
+            llms-full.txt \
+            portfolio.json \
+            feed.xml \
+            ai.txt \
+            humans.txt; do
+            if [ -f "$f" ]; then
+              cp -a "$f" _site/
+            else
+              echo "ERROR: Required public file missing: $f" >&2
+              exit 1
+            fi
+          done
+
+          # Copy public asset & discovery directories (including dot-directory .well-known)
+          for d in css js assets .well-known; do
+            if [ -d "$d" ]; then
+              cp -a "$d" _site/
+            else
+              echo "ERROR: Required public directory missing: $d" >&2
+              exit 1
+            fi
+          done
+
+          # Disable Jekyll processing so .well-known/ and all static assets are served verbatim
+          touch _site/.nojekyll
+
+          # Refresh live GitHub, Hugging Face & Ollama metrics into the deployed artifact (falls back to committed snapshot on outage)
+          node tools/fetch-live-stats.js _site/assets/live-stats.json || true
+
+          # Sanity assertions: verify critical files exist and dev/test files are excluded
+          test -f _site/index.html
+          test -f _site/CNAME
+          test -f _site/.nojekyll
+          test -f _site/.well-known/security.txt
+          test -f _site/sitemap.xml
+          test -f _site/robots.txt
+          test -f _site/assets/Mayura-CV.pdf
+          test -f _site/assets/live-stats.json
+          test ! -e _site/tests
+          test ! -e _site/tools
+          test ! -e _site/package.json
+          test ! -e _site/package-lock.json
+          echo "Clean _site artifact verified ($(find _site -type f | wc -l) files)."
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

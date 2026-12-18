@@ -34,10 +34,11 @@
     fit() {
       const giant = document.getElementById('giant');
       if (!giant) return;
-      const targetWidth = window.innerWidth * 0.94;
-      
+      const pad = window.innerWidth <= 960 ? 40 : 0;
+      const targetWidth = window.innerWidth * 0.94 - pad;
+
       // Binary search for exact font-size
-      let low = 40, high = 600, best = 160;
+      let low = 36, high = 640, best = 140;
       for (let i = 0; i < 12; i++) {
         const mid = (low + high) / 2;
         giant.style.fontSize = `${mid}px`;
@@ -50,6 +51,8 @@
         }
       }
       giant.style.fontSize = `${best}px`;
+      const photo = document.querySelector('.hero__photo');
+      if (photo && window.innerWidth <= 960) photo.style.transform = '';
     },
 
     afterIntro(how) {
@@ -93,8 +96,11 @@
           giant.style.transform = `translate3d(${mouseParallaxX.toFixed(2)}px, ${(mouseParallaxY + scrollY * 0.15).toFixed(2)}px, 0)`;
         }
         if (photo) {
-          const base = window.innerWidth <= 960 ? '0px' : '-50%';
-          photo.style.transform = `translate3d(calc(${base} + ${(mouseParallaxX * 0.45).toFixed(2)}px), ${(scrollY * 0.05).toFixed(2)}px, 0)`;
+          if (window.innerWidth <= 960) {
+            photo.style.transform = '';
+          } else {
+            photo.style.transform = `translate3d(calc(-50% + ${(mouseParallaxX * 0.45).toFixed(2)}px), ${(scrollY * 0.05).toFixed(2)}px, 0)`;
+          }
         }
         if (glow) {
           glow.style.transform = `translate(calc(-50% + ${(mouseParallaxX * 0.75).toFixed(2)}px), calc(-50% + ${(mouseParallaxY * 0.75).toFixed(2)}px))`;
