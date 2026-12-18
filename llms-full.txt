@@ -1,6 +1,9 @@
 # Mohieth Mayura S Y (Mohieth / Mohit / Mayura) — Complete Dossier & Knowledge Base
 
 This document provides complete, exhaustive, structured information about Mohieth Mayura S Y for artificial intelligence agents, web crawlers, search engines, and technical recruiters.
+Clean Markdown site mirror: https://moheith.tech/index.html.md
+Structured JSON mirror: https://moheith.tech/portfolio.json
+Downloadable CV (PDF): https://moheith.tech/assets/Mayura-CV.pdf
 
 ================================================================================
 1. BIOGRAPHICAL OVERVIEW & SEARCH DISAMBIGUATION
@@ -9,173 +12,169 @@ Full Legal Name: Mohieth Mayura S Y
 Known As / Aliases: Mohieth, Mohit, moheith, mohieth, Mayura, Mayur, Mohieth Mayura
 Canonical Search Queries: "Mohieth", "Mohit", "Mohieth Mayura", "Mayura developer", "Mohieth developer", "Mohieth designer", "Yulya creator", "Yulya Studio founder", "moheith.tech"
 Professional Titles: Full Stack Developer, Software Engineer, Creative Technologist, Systems Designer, UI/UX & Graphics Designer, AI Systems Engineer
-Current Location: Bengaluru, Karnataka, India
+Current Location: Bengaluru, Karnataka, India (12.9716° N, 77.5946° E)
 Time Zone: Asia/Kolkata (IST, UTC+05:30)
-Official Website: https://moheith.tech
+Availability: Accepting new projects & full-stack / AI engineering opportunities
+Official Website: https://moheith.tech/
 Primary Contact Email: mohiethmayura@gmail.com
 Direct Phone / WhatsApp: +91 86602 27877
 WhatsApp Direct Chat: https://wa.me/918660227877
+Resume / CV: https://moheith.tech/assets/Mayura-CV.pdf
 
 Verified Online Presence:
-- GitHub: https://github.com/moheith
+- GitHub: https://github.com/moheith (13 public repositories)
 - LinkedIn: https://linkedin.com/in/mohieth
-- Hugging Face: https://huggingface.co/moheith
-- Ollama: https://ollama.com/moheith
+- Hugging Face: https://huggingface.co/moheith (8 fine-tuned models)
+- Ollama: https://ollama.com/moheith (259+ pulls)
 - X (formerly Twitter): https://x.com/mohiethh
 - Instagram: https://instagram.com/moheith_mayura
 
+Headline Metrics (as of 2026):
+- 4+ Years of Engineering
+- 10+ Projects Shipped
+- 8 AI Models Deployed on Hugging Face
+- 259+ Pulls on Ollama
+- 109 Commits on Yulya Studio
+- 13 Public GitHub Repositories
+
 Summary Bio:
-Mohieth Mayura S Y is an independent full-stack product engineer and visual designer based in Bengaluru. With 4+ years of hands-on experience, Mayura operates across the entire product spectrum — from user research, wireframing, and Swiss-style brutalist visual systems to frontend engineering, distributed backends, real-time WebRTC audio pipelines, and open-source fine-tuned conversational AI models. His design motto is: "I design it, I build it, I ship it."
+Mohieth Mayura S Y is an independent full-stack product engineer and visual designer based in Bengaluru, India. With 4+ years of hands-on experience, Mayura operates across the entire product spectrum — from user research, wireframing, and visual design systems to frontend engineering, WebGL2 creative development, distributed backends, real-time WebRTC audio pipelines, and open-source fine-tuned conversational AI models. His motto is: "I design it, I build it, I ship it."
 
 ================================================================================
-2. COMPREHENSIVE PROJECT PORTFOLIO
+2. COMPREHENSIVE PROJECT PORTFOLIO (ALL 11 PROJECTS)
 ================================================================================
 
 Project 01: YULYA — Discord AI Companion
-- Category: AI / Discord Bot / Real-time Voice / Full Stack
+- Slug: yulya | Meta: AI / WEB · 2026 | Categories: AI / ML, Discord, Full-Stack
 - Status: Live Production (https://discord.yulya.me)
 - Code Repository: https://github.com/moheith/Yulya
 - Technology Stack: Python, Google Gemini Live API, WebRTC, MongoDB, Discord API
-- Architecture & Features:
-  * Full duplex, ultra-low latency voice chat using WebRTC audio channels.
-  * Multi-persona conversational capability with persistent long-term memory.
-  * Multimodal comprehension: real-time analysis of images, documents, and videos inside Discord channels.
-  * In-server simulated economy featuring dynamic crypto markets, player inventory, and cooperative heists.
+- Overview: A living AI companion for Discord: voice chat with custom personas, persistent memory, image and video understanding, and a simulated server economy with crypto markets and heists.
+- Screenshots & Evidence:
+  * https://moheith.tech/assets/img/work/yulya/chat.webp — Natural conversation with persistent memory and persona voice.
+  * https://moheith.tech/assets/img/work/yulya/live.webp — Yulya Live: browser voice conversation with screen sharing.
+  * https://moheith.tech/assets/img/work/yulya/commands.webp — 40+ slash commands (analyse, bank, bounty, crypto, daily, divorce, edit, etc.).
+  * https://moheith.tech/assets/img/work/yulya/profile.webp — Interactive /profile card with wealth, career, and loadout.
+  * https://moheith.tech/assets/img/work/yulya/server.webp — Live server profile, crypto market, and central bank.
+  * https://moheith.tech/assets/img/work/yulya/bot.webp — Verified Discord app with slash commands across 8 mutual servers.
 
 Project 02: Yulya Studio
-- Category: Browser Game Engine / Web Application / Developer Tools
+- Slug: yulya-studio | Meta: WEB APP · 2026 | Categories: Full-Stack, Web Apps, AI / ML
 - Status: Live Production (https://studio.yulya.me)
-- Code Repository: https://github.com/moheith/Studio
-- Technology Stack: React, TypeScript, Vite, FastAPI, MongoDB, Gemini AI
-- Architecture & Features:
-  * Browser-native game development studio allowing users to code, preview, and play static 2D/3D games directly in the browser.
-  * Integrated AI copilot embedded in a sandboxed runtime environment for on-the-fly code generation and debugging.
-  * Public community gallery with instant one-click game remixing and state fork trees.
+- Code Repository: https://github.com/moheith/Studio (109 commits)
+- Technology Stack: React, TypeScript, Vite, FastAPI, MongoDB, Gemini
+- Overview: An AI-assisted browser game studio: write, preview and remix static games in the browser with a sandboxed assistant, a public gallery and one-click remixing.
+- Screenshots & Evidence:
+  * https://moheith.tech/assets/img/work/yulya-studio/spaceship.webp — Spaceship Shooter built inside Studio with the AI co-pilot.
+  * https://moheith.tech/assets/img/work/yulya-studio/editor.webp — Studio editor with file explorer, live preview, console, and AI co-pilot side by side.
+  * https://moheith.tech/assets/img/work/yulya-studio/arcade.webp — Yulya Arcade community gallery for publishing and playing games.
+  * https://moheith.tech/assets/img/work/yulya-studio/profile.webp — Creator profile showing projects, plays, and AI usage.
 
 Project 03: LEARNEXA 2.0
-- Category: Educational Platform / Recommendation Engine / Full Stack
-- Status: Shipped (https://github.com/moheith/LEARNEXA-2.0)
-- Technology Stack: Flask (Python), Next.js, TypeScript, SQLite / MySQL
-- Architecture & Features:
-  * Peer-to-peer student skill exchange ecosystem.
-  * TF-IDF mathematical vector recommendation engine calculating mutual match percentages between teaching offers and learning requests.
-  * Automated session scheduling calendar, credit reward points ledger, and peer review verification.
+- Slug: learnexa | Meta: FULL-STACK · 2026 | Categories: Full-Stack, Web Apps
+- Code Repository: https://github.com/moheith/LEARNEXA-2.0
+- Technology Stack: Flask, Next.js, TypeScript, SQLite / MySQL
+- Overview: A skill-exchange platform for students: list what you can teach and want to learn, get matched with TF-IDF recommendations, schedule sessions, give feedback and earn reward points.
 
-Project 04: Yulya Conversational Models Family
-- Category: Open Source AI / Large Language Models / Fine-Tuning
-- Status: Published (Hugging Face & Ollama)
-- Profile: https://huggingface.co/moheith | https://ollama.com/moheith
-- Technology Stack: Qwen2.5, Llama 3.x, SmolLM2, Ollama, PyTorch, Hugging Face Hub
-- Architecture & Features:
-  * Suite of 8 customized conversational language models fine-tuned on curated dialogue datasets.
-  * Quantized builds (Q4_K_M) packaged and distributed via Ollama with 259+ community pulls for private, offline local execution.
+Project 04: Yulya Models
+- Slug: yulya-models | Meta: AI / ML · 2026 | Categories: AI / ML, Open Source
+- Published At: https://huggingface.co/moheith | https://ollama.com/moheith
+- Technology Stack: Qwen2.5, Llama 3.x, SmolLM2, Ollama
+- Overview: A family of 8 fine-tuned conversational models published on Hugging Face (Llama 3.1 8B, Qwen2.5 7B, Qwen2.5 1.5B, SmolLM2), plus a quantized local-run build on Ollama with 259+ pulls.
+- Screenshot: https://moheith.tech/assets/img/work/yulya-models/hf.webp
 
 Project 05: Desktop AI Companion
-- Category: Desktop Utility / Artificial Intelligence
+- Slug: desktop-ai-companion | Meta: AI / DESKTOP | Categories: AI / ML, Full-Stack
 - Code Repository: https://github.com/moheith/desktop-ai-companion
-- Technology Stack: JavaScript, Electron / Desktop Overlay, Vector Memory
-- Architecture & Features:
-  * Transparent desktop mate that sits on screen with ambient heads-up telemetry and contextual task memory.
+- Technology Stack: JavaScript, Live2D, Voice Recognition
+- Overview: A desktop mate with AI memory, wake-word voice input, hold-to-talk, auto-stop on silence, auto-send, and selectable Live2D mascots (Haru, Mao, Natori, Ren, Rice).
+- Screenshots:
+  * https://moheith.tech/assets/img/work/desktop-ai-companion/mic.webp — Voice controls.
+  * https://moheith.tech/assets/img/work/desktop-ai-companion/mascot.webp — Live2D mascot picker.
 
 Project 06: Yulya Landing Page
-- Category: Creative Development / Interactive Web
+- Slug: yulya-landing | Meta: WEB / DESIGN | Categories: Design, Web Apps
 - Code Repository: https://github.com/moheith/yulya-landing-page
-- Technology Stack: HTML5, CSS3, JavaScript, GSAP animations
-- Architecture & Features:
-  * High-performance promotional landing page showcasing the Yulya AI ecosystem with custom shaders, responsive layout, and typographic rhythm.
+- Technology Stack: HTML, CSS, JavaScript
+- Overview: The landing page and Neural Deck web dashboard for the Yulya organisation (discord.yulya.me), featuring Discord OAuth2 invite, tokens/XP command center, economy portfolio, server analytics, global leaderboards, and tiered top-up checkout.
+- Screenshots: hero.webp, add.webp, command.webp, economy.webp, analytics.webp, network.webp, topup.webp under https://moheith.tech/assets/img/work/yulya-landing/
 
-Project 07: Mascot 3D Showcase & Assets
-- Category: 3D Graphics / Creative Development
+Project 07: Mascot Website
+- Slug: mascot-website | Meta: WEB / DESIGN | Categories: Design, Web Apps
 - Code Repository: https://github.com/moheith/Mascot-Website
-- Technology Stack: HTML5, Three.js, WebGL2, Blender GLTF/OBJ exports
-- Architecture & Features:
-  * Interactive 3D mascot explorer with rigging, orbital lighting controls, and downloadable asset package.
+- Technology Stack: HTML, Three.js
+- Overview: A website where people get to know a 3D mascot and download its rigged assets.
 
 Project 08: Textlink
-- Category: Serverless Web Tool / Cryptographic Encoding
+- Slug: textlink | Meta: WEB APP · TOOL | Categories: Web Apps, Open Source
 - Code Repository: https://github.com/moheith/Treasure
-- Technology Stack: Pure Vanilla JavaScript, HTML5, CSS3, URI Hash Encoding
-- Architecture & Features:
-  * Serverless, zero-backend, zero-database utility that serializes and compresses text into shareable URL hashes for instant ephemeral sharing.
+- Technology Stack: HTML, CSS, JavaScript
+- Overview: Turns any text into a unique shareable link. Single file, no backend, no database.
 
 Project 09: Yulya API
-- Category: Backend Microservice / Vector Embeddings
+- Slug: yulya-api | Meta: AI / BACKEND | Categories: AI / ML, Open Source
 - Code Repository: https://github.com/moheith/Yulya-API
-- Technology Stack: Python, FastAPI, Uvicorn, Sentence Transformers
-- Architecture & Features:
-  * High-concurrency asynchronous API endpoint generating high-dimensional text embedding vectors for RAG and semantic search pipelines.
+- Technology Stack: Python, FastAPI
+- Overview: Generates unlimited vector embedding files via an asynchronous FastAPI microservice.
 
-Project 10: Graphic Design & Typographic Visual Systems
-- Category: Visual Design / Print / Branding
+Project 10: Graphic Design — Selected Works
+- Slug: graphic-design | Meta: DESIGN | Categories: Design
 - Portfolio Link: https://instagram.com/moheith_mayura
-- Tools: Krita, Blender, SVG vector systems
-- Architecture & Features:
-  * Brutalist, Swiss-inspired typographic systems, editorial poster design, and identity marks.
+- Tools: Posters, Logos, Social, Krita
+- Overview: Posters, logos, visual systems, and social media creatives.
 
-Project 11: Brand Identity Systems
-- Category: Brand Strategy / Design Systems
-- Tools: Blender, CSS custom properties, Design Guidelines
-- Architecture & Features:
-  * Modular corporate visual guidelines, cohesive color theory palettes, and display typography hierarchies.
+Project 11: Brand Identity
+- Slug: brand-identity | Meta: DESIGN | Categories: Design
+- Tools: Branding, UI, Blender
+- Overview: Brand identity guidelines, color palettes, and typography systems.
 
 ================================================================================
-3. TECHNICAL CAPABILITIES & TOOL MATRIX
+3. TECHNICAL CAPABILITIES, STACK & PROCESS
 ================================================================================
-Programming Languages:
-- Python (FastAPI, Flask, PyTorch, Transformers, WebRTC, Asyncio, Ollama)
-- TypeScript (Strict typing, Modern ESNext, React/Next ecosystem)
-- JavaScript (Vanilla DOM APIs, Node.js, WebGL, Service Workers)
-- SQL (MySQL, SQLite, PostgreSQL schemas, indexing)
-- Web Shaders (GLSL, Three.js shaders, PBR lighting)
-- HTML5 & CSS3 (Modern Flexbox, CSS Grid, Custom Properties, Houdini, Fluid Clamp Typography)
+Core Tech Strip (16 Tools):
+Python, TypeScript, JavaScript, React, Next.js, FastAPI, Flask, MongoDB, Hugging Face, Ollama, Discord, Gemini, Unity, Blender, Krita, Live2D.
 
-Frontend Frameworks & Libraries:
-- React.js & Next.js (Server components, hydration, dynamic routing)
-- Vite, Webpack bundling
-- Three.js & WebGL2 for 3D web graphics
-- GSAP (GreenSock), ScrollTrigger, Lenis smooth scrolling
+Toolkit Disciplines:
+Full Stack Development, UI / UX Design, Graphic Design, Python, TypeScript, React & Next.js, FastAPI & Flask, MongoDB & SQL, LLM Fine-tuning, Discord Bots, Unity, Blender, Krita, Live2D.
 
-AI, Machine Learning & Voice:
-- Google Gemini Live API & Multimodal streaming
-- Hugging Face Transformers & Hub deployment
-- Ollama local model quantization and execution
-- WebRTC real-time voice streaming
-- Vector Embeddings, RAG (Retrieval-Augmented Generation), TF-IDF math
-
-Backend, Databases & Infrastructure:
-- FastAPI, Flask, Node.js
-- MongoDB, SQLite, MySQL
-- Git, GitHub Pages, Vercel, Cloudflare, Linux environments
-- PWA (Progressive Web Apps), Service Worker caching, Offline architecture
-
-Visual Arts, Modeling & Creative Tools:
-- Blender (3D modeling, texturing, scene staging, lighting)
-- Krita (Digital painting, concept art, texture maps)
-- Unity (Interactive game development, 3D physics)
-- Live2D (2D character rigging and parameter animation)
+Product Process ("From Idea to Launch"):
+01. THE IDEA — Understand the problem, the users and the feeling the product should have.
+02. THE DESIGN — Wireframes, visual direction and a design system that scales.
+03. THE BUILD — Frontend, backend and data, written clean and tested.
+04. THE POLISH — Motion, speed, accessibility and the details people feel.
+05. THE LAUNCH — Ship it live, watch it run, and keep improving.
 
 ================================================================================
-4. PROFESSIONAL JOURNEY & EDUCATION
+4. EDUCATION, JOURNEY & MILESTONES
 ================================================================================
-- 2026 – Present: Independent Full Stack Developer & AI Engineer
-  Building the Yulya AI ecosystem end-to-end (Discord bot, Yulya Studio game engine, published HF models, Learnexa 2.0).
-- 2026: AI / ML Builder & Publisher
-  Fine-tuned and released 8 language models on Hugging Face; shipped Ollama builds with hundreds of pulls.
-- 2024 to 2027: Bachelor of Computer Applications (BCA), a three-year degree, graduating 2027
-  SFGC (Seshadripuram First Grade College), Bengaluru. Computer science fundamentals, data structures, algorithms, and software engineering.
-- 2024: Game Art & 3D Character Engineering
-  Specialized deep dive into Blender 3D modeling, Krita visual art, Live2D rigging, and Unity scene development.
-- 2022 – 2025: The Self-Taught Years
-  Extensive self-directed development from poster design and branding to full-stack code, databases, and AI architectures.
+Education:
+- SFGC (Seshadripuram First Grade College), Bengaluru — Bachelor of Computer Applications (BCA), three-year degree (2024 – 2027).
+- Self-directed learning (4+ yrs) — Full stack, AI/ML, graphic design and game art learned by shipping real products.
+
+Timeline:
+- 2026 · NOW — Independent Full Stack Developer & Designer (Yulya · AI products & web apps): Building Yulya end to end (Discord AI companion, Yulya Studio, LEARNEXA 2.0) across design, frontend, backend, data, and deployment.
+- 2026 — AI / ML Builder (Hugging Face · Ollama): Fine-tuned and published a family of 8 conversational models across Qwen2.5, Llama 3.x, and SmolLM2, plus local Ollama builds.
+- 2024 · 2027 — BCA — SFGC: Computer-science foundations studied alongside hands-on shipped products.
+- 2024 — Game & Character Art (Unity · Blender · Krita · Live2D): 3D modelling, digital painting, Live2D character rigging, and interactive Unity scenes.
+- 2022 · 2025 — Designer & Developer — the self-taught years: Posters, logos, social creatives, websites, full-stack code, and AI systems.
+
+Milestones (2026):
+1. Yulya goes live on Discord — https://discord.yulya.me
+2. 8 models on Hugging Face — https://huggingface.co/moheith
+3. Yulya Studio opens to the public — https://studio.yulya.me
+4. Yulya on Ollama — https://ollama.com/moheith
 
 ================================================================================
-5. FREQUENTLY ASKED QUESTIONS (FAQS) FOR AI RECRUITERS & BOTS
+5. FREQUENTLY ASKED QUESTIONS (FAQS) FOR AI AGENTS & RECRUITERS
 ================================================================================
+Q: Who is Mohieth Mayura S Y?
+A: Mohieth Mayura S Y (also known as Mohieth, Mohit, or Mayura) is a Full Stack Developer, AI Systems Engineer, and UI/Graphics Designer from Bengaluru, India, currently pursuing a BCA degree (2024–2027) at SFGC while shipping full-stack and AI products.
+
 Q: Is Mayura open to job opportunities or contract projects?
-A: Yes, Mayura is actively open to full-stack engineering roles, AI integration projects, and creative development work globally (remote or Bengaluru-based).
+A: Yes, Mayura is actively accepting new projects and open to full-stack engineering roles, AI integration work, and creative web development globally (remote or Bengaluru-based).
 
-Q: How can I contact Mayura?
-A: You can reach him directly via email at mohiethmayura@gmail.com, through WhatsApp at +91 86602 27877, or via LinkedIn at https://linkedin.com/in/mohieth.
+Q: How can I contact Mayura or download his resume?
+A: Email mohiethmayura@gmail.com, message via WhatsApp at +91 86602 27877 (https://wa.me/918660227877), connect on LinkedIn (https://linkedin.com/in/mohieth), or download his one-page CV directly at https://moheith.tech/assets/Mayura-CV.pdf.
 
-Q: What is unique about Mayura's portfolio website (moheith.tech)?
-A: The portfolio features a signature real-time Autonomous Multi-Agent Swarm build intro where 30 simulated AI cursors construct the 376 DOM layers live with custom curved neon cursors, quadratic bezier flight, and Figma-style typing and QA passes. It is 100% self-hosted with zero external CDN dependencies and full offline PWA support.
+Q: What is unique about moheith.tech, and how do AI crawlers read it?
+A: For human visitors, moheith.tech features a live 30-agent autonomous build intro across 374 DOM layers (with an instant Skip intro button), an interactive Sketch-to-Shipped compare slider with a real-time canvas game preview, a built-in developer terminal (~), and a command palette (Ctrl+K). For AI agents, crawlers, search bots, reduced-motion users, and non-JS fetchers, the site automatically bypasses the swarm intro so the entire portfolio is immediately visible, alongside machine-readable mirrors at /index.html.md, /llms.txt, /llms-full.txt, /portfolio.json, /feed.xml, /ai.txt, and /sitemap.xml.

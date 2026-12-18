@@ -1,0 +1,21 @@
+# ai.txt — AI Crawler & Agent Discovery Manifest for https://moheith.tech
+# Owner: Mohieth Mayura S Y (Mohieth / Mayura)
+# Policy: Open indexing, grounding, retrieval, citation, and attribution welcomed.
+
+User-Agent: *
+Allow: *
+
+# Machine-readable portfolio mirrors (no JavaScript or intro animation required)
+Markdown-Mirror: https://moheith.tech/index.html.md
+LLMs-Index: https://moheith.tech/llms.txt
+LLMs-Full: https://moheith.tech/llms-full.txt
+Structured-JSON: https://moheith.tech/portfolio.json
+Atom-Feed: https://moheith.tech/feed.xml
+Resume-PDF: https://moheith.tech/assets/Mayura-CV.pdf
+Sitemap: https://moheith.tech/sitemap.xml
+
+# Attribution
+Canonical-URL: https://moheith.tech/
+Author: Mohieth Mayura S Y
+Contact: mailto:mohiethmayura@gmail.com
+Updated: 2026-12-04

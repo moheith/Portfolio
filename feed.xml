@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Mohieth Mayura S Y (Mohieth) — Shipped Projects &amp; Milestones</title>
+  <subtitle>Full Stack Developer, AI Systems Engineer &amp; UI/Graphics Designer in Bengaluru, India. Creator of Yulya, Yulya Studio, and LEARNEXA 2.0.</subtitle>
+  <id>https://moheith.tech/</id>
+  <link href="https://moheith.tech/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://moheith.tech/" rel="alternate" type="text/html"/>
+  <link href="https://moheith.tech/index.html.md" rel="alternate" type="text/markdown"/>
+  <updated>2026-12-04T00:00:00Z</updated>
+  <author>
+    <name>Mohieth Mayura S Y</name>
+    <email>mohiethmayura@gmail.com</email>
+    <uri>https://moheith.tech/</uri>
+  </author>
+
+  <entry>
+    <title>YULYA — Discord AI Companion</title>
+    <id>https://moheith.tech/#work/yulya</id>
+    <link href="https://discord.yulya.me" rel="alternate"/>
+    <link href="https://github.com/moheith/Yulya" rel="related"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>A living AI companion for Discord: voice chat with custom personas via Gemini Live and WebRTC, persistent MongoDB memory, image and video understanding, and a simulated server economy with crypto markets and heists.</summary>
+  </entry>
+
+  <entry>
+    <title>Yulya Studio — AI-Assisted Browser Game Studio</title>
+    <id>https://moheith.tech/#work/yulya-studio</id>
+    <link href="https://studio.yulya.me" rel="alternate"/>
+    <link href="https://github.com/moheith/Studio" rel="related"/>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <summary>Write, preview and remix static games in the browser with a sandboxed Gemini AI co-pilot, live preview console, and public Yulya Arcade remix gallery. Built with React, TypeScript, Vite, FastAPI, and MongoDB.</summary>
+  </entry>
+
+  <entry>
+    <title>LEARNEXA 2.0 — Student Skill-Exchange Platform</title>
+    <id>https://moheith.tech/#work/learnexa</id>
+    <link href="https://github.com/moheith/LEARNEXA-2.0" rel="alternate"/>
+    <updated>2026-11-10T00:00:00Z</updated>
+    <summary>Skill-exchange web platform for students using TF-IDF vector recommendations, session scheduling, peer feedback, and reward points. Built with Flask, Next.js, TypeScript, and SQLite/MySQL.</summary>
+  </entry>
+
+  <entry>
+    <title>Yulya Models — 8 Fine-Tuned Conversational LLMs</title>
+    <id>https://moheith.tech/#work/yulya-models</id>
+    <link href="https://huggingface.co/moheith" rel="alternate"/>
+    <link href="https://ollama.com/moheith" rel="related"/>
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>Family of 8 fine-tuned conversational language models across Qwen2.5, Llama 3.x, and SmolLM2 published on Hugging Face, plus quantized local-run builds on Ollama with 259+ pulls.</summary>
+  </entry>
+
+  <entry>
+    <title>Desktop AI Companion</title>
+    <id>https://moheith.tech/#work/desktop-ai-companion</id>
+    <link href="https://github.com/moheith/desktop-ai-companion" rel="alternate"/>
+    <updated>2026-10-15T00:00:00Z</updated>
+    <summary>Desktop mate with AI memory, wake-word and hold-to-talk voice controls, and selectable Live2D mascots.</summary>
+  </entry>
+
+  <entry>
+    <title>Yulya Landing Page &amp; Neural Deck</title>
+    <id>https://moheith.tech/#work/yulya-landing</id>
+    <link href="https://github.com/moheith/yulya-landing-page" rel="alternate"/>
+    <updated>2026-10-01T00:00:00Z</updated>
+    <summary>Showcase landing page and Neural Deck web dashboard for the Yulya ecosystem with Discord OAuth2, economy analytics, and global server leaderboards.</summary>
+  </entry>
+
+  <entry>
+    <title>Mascot Website — 3D Showcase &amp; Downloads</title>
+    <id>https://moheith.tech/#work/mascot-website</id>
+    <link href="https://github.com/moheith/Mascot-Website" rel="alternate"/>
+    <updated>2026-09-15T00:00:00Z</updated>
+    <summary>Interactive 3D mascot showcase and asset download site built with HTML and Three.js.</summary>
+  </entry>
+
+  <entry>
+    <title>Textlink — Serverless Ephemeral Text Sharing</title>
+    <id>https://moheith.tech/#work/textlink</id>
+    <link href="https://github.com/moheith/Treasure" rel="alternate"/>
+    <updated>2026-09-01T00:00:00Z</updated>
+    <summary>Turns any text into a unique shareable link in a single file with zero backend and zero database.</summary>
+  </entry>
+
+  <entry>
+    <title>Yulya API — FastAPI Embeddings Microservice</title>
+    <id>https://moheith.tech/#work/yulya-api</id>
+    <link href="https://github.com/moheith/Yulya-API" rel="alternate"/>
+    <updated>2026-08-15T00:00:00Z</updated>
+    <summary>High-concurrency Python FastAPI microservice generating unlimited vector embedding files.</summary>
+  </entry>
+</feed>

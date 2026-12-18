@@ -2,42 +2,255 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
-  <!-- Canonical Homepage (single canonical URL matching <link rel="canonical">) -->
+  <!-- Canonical Homepage with Complete Image Sitemap (33 verified assets) -->
   <url>
     <loc>https://moheith.tech/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+
+    <!-- Hero & Open Graph -->
     <image:image>
       <image:loc>https://moheith.tech/assets/img/hero-cutout.webp</image:loc>
       <image:title>Mohieth Mayura S Y — Full Stack Developer &amp; Designer</image:title>
-      <image:caption>Portrait of Mohieth Mayura S Y, Full Stack Developer, AI Companion creator and UI/Graphics Designer from Bengaluru, India.</image:caption>
+      <image:caption>Portrait of Mohieth Mayura S Y (Mohieth / Mayura), Full Stack Developer, AI Companion creator and UI/Graphics Designer from Bengaluru, India.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://moheith.tech/assets/img/og.jpg</image:loc>
-      <image:title>Mohieth Mayura S Y — Portfolio Preview</image:title>
-      <image:caption>Preview card for Mohieth Mayura S Y personal portfolio website.</image:caption>
+      <image:title>Mohieth Mayura S Y — Portfolio Social Preview</image:title>
+      <image:caption>Open Graph preview card for the official portfolio of Mohieth Mayura S Y at moheith.tech.</image:caption>
+    </image:image>
+
+    <!-- Project 01: Yulya — Discord AI Companion -->
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya/card.webp</image:loc>
+      <image:title>Yulya — Discord AI Companion Cover</image:title>
+      <image:caption>Yulya Discord AI Companion featuring Gemini Live voice chat, persistent memory, multimodal vision, and server economy.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya/chat.webp</image:loc>
+      <image:title>Yulya — Natural Discord Conversation</image:title>
+      <image:caption>Natural conversation: Yulya remembers who you are and answers in her own voice.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya/live.webp</image:loc>
+      <image:title>Yulya Live — Browser Voice &amp; Screen Sharing</image:title>
+      <image:caption>Yulya Live: talk to Yulya by voice from any browser, with screen sharing.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya/commands.webp</image:loc>
+      <image:title>Yulya — 40+ Discord Slash Commands</image:title>
+      <image:caption>Slash commands: analyse, bank, bounty, crypto, daily, divorce, edit and more.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya/profile.webp</image:loc>
+      <image:title>Yulya — Interactive Profile Card</image:title>
+      <image:caption>/profile — an interactive card with wealth, career and loadout.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya/server.webp</image:loc>
+      <image:title>Yulya — Live Server Economy &amp; Central Bank</image:title>
+      <image:caption>Server profile, crypto market and the central bank — all live and refreshable in Discord.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya/bot.webp</image:loc>
+      <image:title>Yulya — Verified Discord Application</image:title>
+      <image:caption>Yulya on Discord: verified app with slash commands and persistent memory.</image:caption>
+    </image:image>
+
+    <!-- Project 02: Yulya Studio -->
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-studio/card.webp</image:loc>
+      <image:title>Yulya Studio — AI Browser Game Studio</image:title>
+      <image:caption>AI-assisted browser game studio built with React, TypeScript, Vite, FastAPI, MongoDB, and Gemini.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-studio/spaceship.webp</image:loc>
+      <image:title>Yulya Studio — Spaceship Shooter Game</image:title>
+      <image:caption>Spaceship Shooter — a full browser game made inside Yulya Studio with the AI co-pilot.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-studio/editor.webp</image:loc>
+      <image:title>Yulya Studio — Integrated Code Editor &amp; Live Preview</image:title>
+      <image:caption>The Studio editor: file explorer, live preview, console and the AI co-pilot side by side.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-studio/arcade.webp</image:loc>
+      <image:title>Yulya Arcade — Community Game Gallery</image:title>
+      <image:caption>Yulya Arcade — every game made in Studio can be published, played, and remixed by anyone.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-studio/profile.webp</image:loc>
+      <image:title>Yulya Studio — Creator Profile</image:title>
+      <image:caption>Creator profile showing published games, play counts, and AI usage.</image:caption>
+    </image:image>
+
+    <!-- Project 03: LEARNEXA 2.0 -->
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/learnexa/card.webp</image:loc>
+      <image:title>LEARNEXA 2.0 — Student Skill-Exchange Platform</image:title>
+      <image:caption>Full-stack skill-exchange platform with TF-IDF matching built with Flask, Next.js, TypeScript, and SQLite/MySQL.</image:caption>
+    </image:image>
+
+    <!-- Project 04: Yulya Models -->
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-models/card.webp</image:loc>
+      <image:title>Yulya Models — Fine-Tuned LLM Family</image:title>
+      <image:caption>Family of 8 fine-tuned conversational language models on Hugging Face and Ollama.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-models/hf.webp</image:loc>
+      <image:title>Yulya Models — Hugging Face Collection</image:title>
+      <image:caption>Hugging Face collection: Llama 3.1 8B, Qwen2.5 7B and Qwen2.5 1.5B fine-tunes.</image:caption>
+    </image:image>
+
+    <!-- Project 05: Desktop AI Companion -->
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/desktop-ai-companion/card.webp</image:loc>
+      <image:title>Desktop AI Companion — Cover</image:title>
+      <image:caption>Desktop AI mate with conversational memory, voice wake word, and Live2D mascots.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/desktop-ai-companion/mic.webp</image:loc>
+      <image:title>Desktop AI Companion — Voice Controls</image:title>
+      <image:caption>Voice interface with wake word, hold-to-talk, auto-stop on silence and auto-send.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/desktop-ai-companion/mascot.webp</image:loc>
+      <image:title>Desktop AI Companion — Live2D Mascot Selector</image:title>
+      <image:caption>Pick any Live2D mascot — Haru, Mao, Natori, Ren, Rice and more.</image:caption>
+    </image:image>
+
+    <!-- Project 06: Yulya Landing Page -->
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-landing/card.webp</image:loc>
+      <image:title>Yulya Landing Page — Cover</image:title>
+      <image:caption>Showcase landing page and web dashboard for the Yulya AI ecosystem.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-landing/hero.webp</image:loc>
+      <image:title>Yulya Landing Page — Neural Network Hero</image:title>
+      <image:caption>discord.yulya.me — the living neural network landing page.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-landing/add.webp</image:loc>
+      <image:title>Yulya Landing Page — One-Click Discord OAuth2 Invite</image:title>
+      <image:caption>Add Yulya to your server: one click, secured by Discord OAuth2.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-landing/command.webp</image:loc>
+      <image:title>Yulya Landing Page — Neural Deck Command Center</image:title>
+      <image:caption>The Neural Deck command center: tokens, XP, economy and companions.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-landing/economy.webp</image:loc>
+      <image:title>Yulya Landing Page — Server Economy Portfolio</image:title>
+      <image:caption>Economy portfolio: live market activity and price history per server.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-landing/analytics.webp</image:loc>
+      <image:title>Yulya Landing Page — Server Analytics Dashboard</image:title>
+      <image:caption>Server analytics: wealth, share price, population and AI usage.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-landing/network.webp</image:loc>
+      <image:title>Yulya Landing Page — Global Network Leaderboards</image:title>
+      <image:caption>Global network leaderboards across every server Yulya is in.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-landing/topup.webp</image:loc>
+      <image:title>Yulya Landing Page — Tiered Top-Up Checkout</image:title>
+      <image:caption>Top-up page: three tiers, instant delivery, secure checkout.</image:caption>
+    </image:image>
+
+    <!-- Projects 07–11 Covers -->
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/mascot-website/card.webp</image:loc>
+      <image:title>Mascot Website — Interactive 3D Showcase</image:title>
+      <image:caption>Interactive 3D mascot showcase and downloadable asset site.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/textlink/card.webp</image:loc>
+      <image:title>Textlink — Serverless Ephemeral Text Sharing</image:title>
+      <image:caption>Turns any text into a unique shareable link in a single file with no backend or database.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/yulya-api/card.webp</image:loc>
+      <image:title>Yulya API — FastAPI Embeddings Microservice</image:title>
+      <image:caption>Python FastAPI microservice for generating unlimited vector embedding files.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/graphic-design/card.webp</image:loc>
+      <image:title>Graphic Design — Selected Works</image:title>
+      <image:caption>Posters, logos and visual design systems by Mohieth Mayura S Y.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://moheith.tech/assets/img/work/brand-identity/card.webp</image:loc>
+      <image:title>Brand Identity — Design Systems</image:title>
+      <image:caption>Brand identity systems, typography hierarchies and color palettes.</image:caption>
     </image:image>
   </url>
 
-  <!-- AI & Developer Knowledge Endpoints -->
+  <!-- Direct Markdown Site Mirror (llmstxt.org v2 convention) -->
+  <url>
+    <loc>https://moheith.tech/index.html.md</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- AI & LLM Knowledge Endpoints -->
   <url>
     <loc>https://moheith.tech/llms.txt</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://moheith.tech/llms-full.txt</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://moheith.tech/portfolio.json</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://moheith.tech/feed.xml</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://moheith.tech/ai.txt</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Resume / CV Document -->
+  <url>
+    <loc>https://moheith.tech/assets/Mayura-CV.pdf</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Attribution & Security Metadata -->
   <url>
     <loc>https://moheith.tech/humans.txt</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://moheith.tech/.well-known/security.txt</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 
 </urlset>

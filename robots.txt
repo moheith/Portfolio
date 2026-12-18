@@ -1,18 +1,31 @@
 # robots.txt for https://moheith.tech
-# Optimized for Google Search Console, AI Crawlers, Search Engines & Semantic Bots
-# Full LLM & AI Knowledge Base available at: https://moheith.tech/llms.txt and https://moheith.tech/llms-full.txt
+# RFC 9309 compliant — welcomes all search engines, AI/LLM crawlers, AI agents, and social preview bots.
+# Machine-readable endpoints for AI & LLMs:
+#   Markdown site mirror:  https://moheith.tech/index.html.md
+#   LLM index:             https://moheith.tech/llms.txt
+#   Exhaustive AI dossier: https://moheith.tech/llms-full.txt
+#   Structured JSON data:  https://moheith.tech/portfolio.json
+#   AI manifest:           https://moheith.tech/ai.txt
+#   Atom feed:             https://moheith.tech/feed.xml
+#   XML & Image sitemap:   https://moheith.tech/sitemap.xml
 
 # ==================== Default Universal Policy ====================
 User-agent: *
 Allow: /
 Allow: /index.html
+Allow: /index.html.md
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /ai.txt
+Allow: /portfolio.json
+Allow: /feed.xml
 Allow: /humans.txt
+Allow: /.well-known/security.txt
 Allow: /assets/
+Allow: /assets/Mayura-CV.pdf
 Allow: /css/
 Allow: /js/
-Allow: /favicon.svg
+Allow: /favicon.ico
 Allow: /manifest.webmanifest
 Allow: /robots.txt
 Allow: /sitemap.xml
@@ -25,41 +38,43 @@ Disallow: /package.json
 Disallow: /package-lock.json
 Disallow: /.git/
 
-# ==================== AI, LLM & Semantic Search Crawlers ====================
+# ==================== OpenAI Crawlers & Search ====================
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: OAI-AdsBot
+Allow: /
+
+# ==================== Anthropic (Claude) ====================
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: Claude-Web
 Allow: /
 
+User-agent: anthropic-ai
+Allow: /
+
+# ==================== Perplexity ====================
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Google-Extended
+User-agent: Perplexity-User
 Allow: /
 
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-User-agent: Diffbot
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-# ==================== Major Search Engines ====================
+# ==================== Google Search, Gemini & Agents ====================
 User-agent: Googlebot
 Allow: /
 Allow: /assets/
@@ -71,11 +86,132 @@ Allow: /assets/icons/
 User-agent: Googlebot-Mobile
 Allow: /
 
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: GoogleOther-Image
+Allow: /assets/img/
+
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: Google-Agent
+Allow: /
+
+User-agent: Gemini-Deep-Research
+Allow: /
+
+# ==================== Meta AI & Social ====================
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# ==================== Apple ====================
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# ==================== Mistral, DeepSeek, Amazon, Cohere, xAI & AI Agents ====================
+User-agent: MistralAI-Training
+Allow: /
+
+User-agent: MistralAI-Index
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: NovaAct
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: cohere-training-data-crawler
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: AI2Bot
+Allow: /
+
+User-agent: Ai2Bot-Dolma
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: TikTokSpider
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: FirecrawlAgent
+Allow: /
+
+User-agent: Jina
+Allow: /
+
+User-agent: ExaBot
+Allow: /
+
+User-agent: Kagibot
+Allow: /
+
+User-agent: PhindBot
+Allow: /
+
+User-agent: Timpibot
+Allow: /
+
+User-agent: ImagesiftBot
+Allow: /
+
+User-agent: Omgilibot
+Allow: /
+
+User-agent: BraveBot
+Allow: /
+
+# ==================== Global Search Engines & Archives ====================
 User-agent: Bingbot
 Allow: /
 Allow: /assets/
 
-User-agent: Applebot
+User-agent: BingPreview
 Allow: /
 
 User-agent: DuckDuckBot
@@ -90,11 +226,26 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-# ==================== Social Media Unfurlers & Preview Crawlers ====================
-User-agent: Twitterbot
+User-agent: Yeti
 Allow: /
 
-User-agent: facebookexternalhit
+User-agent: SeznamBot
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: Qwantify
+Allow: /
+
+User-agent: PetalBot
+Allow: /
+
+User-agent: ia_archiver
+Allow: /
+
+# ==================== Social Media & Messaging Unfurlers ====================
+User-agent: Twitterbot
 Allow: /
 
 User-agent: LinkedInBot
@@ -109,7 +260,16 @@ Allow: /
 User-agent: TelegramBot
 Allow: /
 
+User-agent: Slackbot
+Allow: /
+
 User-agent: Pinterestbot
+Allow: /
+
+User-agent: Redditbot
+Allow: /
+
+User-agent: SkypeUriPreview
 Allow: /
 
 # ==================== Host & Sitemaps ====================

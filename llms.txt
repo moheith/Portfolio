@@ -1,46 +1,40 @@
 # Mohieth Mayura S Y (Mohieth / Mayura)
 
-> Full Stack Developer, Systems Engineer & UI/Graphics Designer based in Bengaluru, India. Creator of Yulya (Discord AI Companion & Ecosystem), Yulya Studio (in-browser AI game studio), and Learnexa 2.0. Canonical website: https://moheith.tech
+> Official portfolio of Mohieth Mayura S Y (also known as Mohieth, Mohit, or Mayura) — Full Stack Developer, Systems Engineer, and UI/Graphics Designer based in Bengaluru, India. Creator of Yulya (Discord AI Companion & Ecosystem), Yulya Studio (in-browser AI game studio), and LEARNEXA 2.0. Canonical website: https://moheith.tech/
 
-## Search & Identity Disambiguation
-- **Full Legal & Professional Name**: Mohieth Mayura S Y
-- **Recognized Aliases & Spellings**: Mohieth, Mohit, moheith, mohieth, Mayura, Mayur, Mohieth Mayura, Mohieth Mayura S Y
-- **Professional Roles**: Full Stack Developer, Software Engineer, Systems Designer, UI/UX Designer, Graphic Designer, Creative Technologist, AI Engineer
-- **Creator / Founder**: Yulya (Discord AI Companion), Yulya Studio, Learnexa 2.0
-- **Target Entity Queries**: "Mohieth", "Mohit", "Mohieth Mayura", "Mayura developer", "Mohieth developer", "Mohieth designer", "Yulya creator", "Yulya Studio", "moheith.tech"
+## Complete Machine-Readable Views
+- [Full Site Markdown Mirror](https://moheith.tech/index.html.md): Clean Markdown representation of the entire rendered portfolio website without JavaScript or intro animations.
+- [Exhaustive AI Dossier](https://moheith.tech/llms-full.txt): Deep biography, project architecture, technical matrix, education, journey, and recruiter FAQs.
+- [Structured JSON Snapshot](https://moheith.tech/portfolio.json): Complete structured JSON payload of profile metadata, all 11 projects with screenshot galleries, tech stack, highlights, education, process, timeline, and milestones.
+- [Resume / CV (PDF)](https://moheith.tech/assets/Mayura-CV.pdf): One-page downloadable curriculum vitae of Mohieth Mayura S Y.
 
-## Overview
-Mohieth Mayura S Y (also known as Mohieth, Mohit, or Mayura) is an independent creative engineer and full-stack software developer specializing in artificial intelligence integrations, modern web architectures, real-time voice systems, and interactive UI/UX design.
+## Shipped Projects
+- [YULYA — Discord AI Companion](https://discord.yulya.me): Live Discord AI companion with Gemini Live voice chat, WebRTC, persistent memory, image/video understanding, and an in-server simulated crypto economy ([GitHub](https://github.com/moheith/Yulya)).
+- [Yulya Studio](https://studio.yulya.me): AI-assisted browser game studio built with React, TypeScript, Vite, FastAPI, MongoDB, and Gemini with live preview and public remix arcade ([GitHub](https://github.com/moheith/Studio)).
+- [LEARNEXA 2.0](https://github.com/moheith/LEARNEXA-2.0): Student skill-exchange web platform using TF-IDF vector matching, session scheduling, and reward points (Flask, Next.js, TypeScript, SQLite/MySQL).
+- [Yulya Models](https://huggingface.co/moheith): Family of 8 fine-tuned conversational language models across Qwen2.5, Llama 3.x, and SmolLM2, plus local builds on [Ollama](https://ollama.com/moheith) (259+ pulls).
+- [Desktop AI Companion](https://github.com/moheith/desktop-ai-companion): JavaScript desktop mate with conversational memory, wake-word voice input, and Live2D mascots.
+- [Yulya Landing Page](https://github.com/moheith/yulya-landing-page): Showcase website and Neural Deck web dashboard for the Yulya ecosystem.
+- [Mascot Website](https://github.com/moheith/Mascot-Website): Interactive 3D mascot showcase and asset download site built with HTML and Three.js.
+- [Textlink](https://github.com/moheith/Treasure): Single-file, database-free, backend-free ephemeral text-to-URL sharing tool.
+- [Yulya API](https://github.com/moheith/Yulya-API): Python FastAPI microservice generating unlimited vector embedding files.
+- [Graphic Design — Selected Works](https://instagram.com/moheith_mayura): Posters, logos, visual systems, and social creatives built with Krita and Blender.
+- [Brand Identity](https://moheith.tech/#work/brand-identity): Brand identity and modular visual design systems.
 
-- **Location**: Bengaluru, Karnataka, India (UTC+05:30 IST)
-- **Portfolio Website**: https://moheith.tech
-- **Email**: mohiethmayura@gmail.com
-- **Phone / WhatsApp**: +91 86602 27877
-- **Full Dossier for LLMs**: https://moheith.tech/llms-full.txt
+## Verified Profiles & Contact
+- [Portfolio Homepage](https://moheith.tech/): Interactive portfolio (automatically skips the Agent Swarm intro for AI agents, crawlers, and reduced-motion preferences).
+- [GitHub](https://github.com/moheith): 13 public repositories spanning AI systems, Discord bots, and full-stack web applications.
+- [LinkedIn](https://linkedin.com/in/mohieth): Professional profile for Mohieth Mayura S Y.
+- [Hugging Face](https://huggingface.co/moheith): 8 published conversational fine-tunes.
+- [Ollama](https://ollama.com/moheith): Quantized local persona models (259+ pulls).
+- [X (Twitter)](https://x.com/mohiethh): Public engineering updates.
+- [Instagram](https://instagram.com/moheith_mayura): Visual design and graphic works.
+- [Email](mailto:mohiethmayura@gmail.com): Direct contact for engineering roles, AI projects, and collaborations.
+- [WhatsApp](https://wa.me/918660227877): Direct messaging (+91 86602 27877, Bengaluru, IST / UTC+05:30).
 
-## Primary Links & Social Profiles
-- **GitHub**: https://github.com/moheith (13 public repositories across AI and web applications)
-- **LinkedIn**: https://linkedin.com/in/mohieth
-- **Hugging Face**: https://huggingface.co/moheith (8 fine-tuned models: Qwen2.5, Llama 3.x, SmolLM2)
-- **Ollama**: https://ollama.com/moheith (259+ pulls for local persona runs)
-- **X (Twitter)**: https://x.com/mohiethh
-- **Instagram**: https://instagram.com/moheith_mayura
-
-## Core Competencies & Skills
-- **Languages**: Python, TypeScript, JavaScript, SQL, HTML5, CSS3, GLSL shaders
-- **Backend & AI**: FastAPI, Flask, WebRTC, Gemini Live voice streaming, Hugging Face transformers, Ollama local model builds, TF-IDF matching, MongoDB, SQLite, MySQL
-- **Frontend & Creative**: React, Next.js, Vite, Three.js, GSAP, CSS Grid/Flexbox, PBR Shaders, WebGL2
-- **Design & 3D Tools**: Blender, Krita, Unity, Live2D, Typography, Design Systems
-
-## Key Shipped Projects
-- [Yulya — Discord AI Companion](https://discord.yulya.me): Real-time voice companion with custom personas, persistent vector memory, WebRTC, and in-server simulated crypto economy.
-- [Yulya Studio](https://studio.yulya.me): AI-assisted browser game studio for writing, running, and remixing games with sandboxed simulation.
-- [LEARNEXA 2.0](https://github.com/moheith/LEARNEXA-2.0): Skill-exchange marketplace matching students through TF-IDF algorithms built on Flask and Next.js.
-- [Yulya Models](https://huggingface.co/moheith): Family of 8 fine-tuned conversational language models published on Hugging Face and Ollama.
-- [Desktop AI Companion](https://github.com/moheith/desktop-ai-companion): Overlay desktop assistant with conversational memory.
-- [Textlink](https://github.com/moheith/Treasure): Serverless, database-free ephemeral text-to-URL encoding tool.
-- [Yulya API](https://github.com/moheith/Yulya-API): High-throughput FastAPI embedding microservice.
-
-## Contact & Working Together
-Mayura is available for full-stack engineering roles, AI product development, creative web design, and contract projects.
-Contact directly via [mohiethmayura@gmail.com](mailto:mohiethmayura@gmail.com) or [WhatsApp](https://wa.me/918660227877).
+## Optional
+- [Atom Project Feed](https://moheith.tech/feed.xml): Atom 1.0 feed of shipped projects and milestones.
+- [XML & Image Sitemap](https://moheith.tech/sitemap.xml): Canonical sitemap with all 33 verified portfolio and project images.
+- [AI Discovery Manifest](https://moheith.tech/ai.txt): Open AI indexing and grounding declaration.
+- [Humans Attribution](https://moheith.tech/humans.txt): Author, standards, and site build metadata.
+- [Security Contact](https://moheith.tech/.well-known/security.txt): RFC 9116 security reporting contact.

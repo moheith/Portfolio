@@ -5,22 +5,31 @@
   const q = new URLSearchParams(location.search);
   const call = (obj, fn, ...args) => { try { const o = window[obj]; if (o && typeof o[fn] === 'function') return o[fn](...args); } catch (e) { console.error(`[${obj}.${fn}]`, e); } };
   const small = () => matchMedia('(max-width: 640px)').matches;
-  /* deep links (#proof, #work/yulya, ?work=yulya, ?section=about …) skip the intro so a shared link lands on content; ?swarm=off also skips; ?swarmForce keeps it */
-  const skipIntro = () => html.getAttribute('data-motion') === 'off' || q.get('swarm') === 'off' ||
+  /* deep links (#proof, #work/yulya, ?work=yulya, ?section=about …), AI/search crawlers, and headless browsers skip the intro so visitors and AIs land straight on full content; ?swarm=off also skips; ?swarmForce or ?swarmSpeed forces it */
+  const forceSwarm = () => (q.has('swarmForce') || q.has('swarmSpeed')) && q.get('swarm') !== 'off';
+  const isBotOrAI = () => !forceSwarm() && (
+    window.__isBotOrAI === true ||
+    html.getAttribute('data-bot') === 'true' ||
+    navigator.webdriver === true ||
+    /bot|crawl|spider|slurp|mediapartners|adsbot|lighthouse|pagespeed|chrome-lighthouse|gtmetrix|pingdom|headless|phantomjs|puppeteer|playwright|selenium|webdriver|gptbot|chatgpt|oai-searchbot|oai-adsbot|claudebot|claude-user|claude-searchbot|claude-web|anthropic|perplexity|google-extended|googleother|google-cloudvertexbot|google-inspectiontool|google-agent|gemini|applebot|amazonbot|novaact|meta-external|meta-webindexer|facebookexternalhit|facebookbot|twitterbot|linkedinbot|discordbot|whatsapp|telegrambot|slackbot|pinterestbot|redditbot|bytespider|tiktokspider|cohere|diffbot|ccbot|youbot|duckassist|duckduckbot|mistralai|deepseek|firecrawl|jina|exabot|ai2bot|petalbot|yandex|baidu|bingpreview|bingbot|sogou|seznam|yeti|qwantify|ia_archiver|archive\.org|kagibot|phindbot|timpibot|semrush|ahrefs|mj12bot|dotbot|rogerbot|scrapy|apify|browserbase|stagehand|operator|comet|curl|wget|python-requests|httpx|node-fetch|undici|go-http-client/i.test(navigator.userAgent || '')
+  );
+  const skipIntro = () => isBotOrAI() || html.getAttribute('data-motion') === 'off' || q.get('swarm') === 'off' ||
     (!!location.hash && !['#', '#home'].includes(location.hash) && !q.has('swarmForce')) ||
     q.has('work') || q.has('project') || q.has('section');
   let introHow = null;
   let swarmWired = false;
 
-  /* runs exactly once when the intro is finished ('live'), aborted ('abort') or never ran ('skip') */
+  /* runs exactly once when the intro is finished ('live'), aborted ('abort'), skipped ('skip') or bypassed for AI/bots ('bot') */
   function afterIntro(how) {
     if (introHow) return; introHow = how;
     html.classList.remove('is-building'); html.classList.add('is-ready');
-    call('Scroll', 'start');                       // Lenis start (it was stopped during the intro)
-    call('SiteCursor', 'enable');                  // custom red cursor + magnetic buttons
+    if (how !== 'bot') {
+      call('Scroll', 'start');                     // Lenis start (it was stopped during the intro)
+      call('SiteCursor', 'enable');                // custom red cursor + magnetic buttons
+    }
     call('Hero', 'afterIntro', how);               // mouse parallax + spotlight
     call('Marquee', 'init');                       // clones the logo row ONLY now, then starts the infinite scroll
-    call('Reveals', how === 'live' ? 'initQuiet' : 'init');          // 'live': everything was already seen, so nothing is re-hidden
+    call('Reveals', (how === 'live' || how === 'bot') ? 'initQuiet' : 'init');  // never hide content from live finishers or AI/crawlers
     call('Extras', 'afterIntro', how);             // live stats, idle companions, clock, command palette hint
     window.dispatchEvent(new CustomEvent('portfolio:ready', { detail: { how } }));
     const sec = q.get('section');
@@ -57,6 +66,7 @@
     } catch (e) { console.error('[boot]', e); }
 
     wireSwarm();
+    if (isBotOrAI()) { afterIntro('bot'); return; }
     if (skipIntro() || !window.Swarm) { afterIntro('skip'); return; }
     window.__swarmStarted = true;
     call('Scroll', 'stop');                                          // Lenis off; the swarm drives window.scrollTo itself

@@ -12,10 +12,22 @@ LinkedIn: https://linkedin.com/in/mohieth
 Hugging Face: https://huggingface.co/moheith
 Ollama: https://ollama.com/moheith
 X (Twitter): https://x.com/mohiethh
+Instagram: https://instagram.com/moheith_mayura
+
+/* DISCOVERY ENDPOINTS */
+Markdown Mirror: https://moheith.tech/index.html.md
+LLMs Index: https://moheith.tech/llms.txt
+LLMs Full Dossier: https://moheith.tech/llms-full.txt
+Structured JSON: https://moheith.tech/portfolio.json
+AI Manifest: https://moheith.tech/ai.txt
+Atom Feed: https://moheith.tech/feed.xml
+XML & Image Sitemap: https://moheith.tech/sitemap.xml
+Resume PDF: https://moheith.tech/assets/Mayura-CV.pdf
+Security: https://moheith.tech/.well-known/security.txt
 
 /* SITE */
-Last update: 2026/11/07
-Standards: HTML5, CSS3, JavaScript ESNext, WebGL2, PWA, Service Worker, Schema.org JSON-LD
-Architecture: V3 God-Level 30-Agent Autonomous Swarm
+Last update: 2026/12/04
+Standards: HTML5, CSS3, JavaScript ESNext, WebGL2, PWA, Service Worker, Schema.org JSON-LD, RFC 9309, RFC 9116, Atom 1.0, llmstxt.org v2
+Architecture: V3 30-Agent Autonomous Swarm (auto-bypassed for AI crawlers, search bots, reduced motion, and non-JS agents)
 Components: Self-hosted local WOFF2 typography, self-hosted tech icons, zero CDN latency
 Hosting: GitHub Pages edge CDN with custom domain SSL

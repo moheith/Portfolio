@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "1.0",
+  "updated": "2026-12-04",
+  "canonicalUrl": "https://moheith.tech/",
+  "endpoints": {
+    "html": "https://moheith.tech/",
+    "markdown": "https://moheith.tech/index.html.md",
+    "llms": "https://moheith.tech/llms.txt",
+    "llmsFull": "https://moheith.tech/llms-full.txt",
+    "json": "https://moheith.tech/portfolio.json",
+    "atomFeed": "https://moheith.tech/feed.xml",
+    "sitemap": "https://moheith.tech/sitemap.xml",
+    "robots": "https://moheith.tech/robots.txt",
+    "aiManifest": "https://moheith.tech/ai.txt",
+    "humans": "https://moheith.tech/humans.txt",
+    "security": "https://moheith.tech/.well-known/security.txt",
+    "resumePdf": "https://moheith.tech/assets/Mayura-CV.pdf"
+  },
+  "profile": {
+    "name": "Mohieth Mayura S Y",
+    "shortName": "Mohieth",
+    "handle": "Mayura",
+    "aliases": ["Mohieth", "Mohit", "moheith", "mohieth", "Mayura", "Mayur", "Mohieth Mayura", "Mohieth Mayura S Y"],
+    "roles": ["Full Stack Developer", "Software Engineer", "Systems Designer", "UI/UX Designer", "Graphic Designer", "AI Systems Engineer", "Creative Technologist"],
+    "tagline": "I design it, I build it, I ship it. From pixel-perfect interfaces to the backends that power them, I turn ideas into products people actually use.",
+    "statement": "Engineering digital realities at production scale — specializing in high-performance WebGL2 creative development, autonomous multi-agent networks, and resilient full-stack systems.",
+    "availability": "Accepting new projects",
+    "location": {
+      "city": "Bengaluru",
+      "region": "Karnataka",
+      "country": "India",
+      "coordinates": { "lat": 12.9716, "lng": 77.5946 },
+      "timezone": "Asia/Kolkata",
+      "utcOffset": "+05:30"
+    },
+    "contact": {
+      "email": "mohiethmayura@gmail.com",
+      "phone": "+91 86602 27877",
+      "whatsapp": "https://wa.me/918660227877",
+      "instagram": "@moheith_mayura"
+    },
+    "links": {
+      "github": "https://github.com/moheith",
+      "linkedin": "https://linkedin.com/in/mohieth",
+      "huggingface": "https://huggingface.co/moheith",
+      "ollama": "https://ollama.com/moheith",
+      "x": "https://x.com/mohiethh",
+      "instagram": "https://instagram.com/moheith_mayura"
+    },
+    "stats": {
+      "yearsOfEngineering": "4+",
+      "projectsShipped": "10+",
+      "aiModelsDeployed": 8,
+      "githubPublicRepos": 13,
+      "ollamaPulls": "259+",
+      "yulyaStudioCommits": 109
+    }
+  },
+  "projects": [
+    {
+      "number": "01",
+      "slug": "yulya",
+      "title": "YULYA — DISCORD AI COMPANION",
+      "meta": "AI / WEB · 2026",
+      "categories": ["AI / ML", "Discord", "Full-Stack"],
+      "stack": ["Python", "Gemini Live", "WebRTC", "MongoDB"],
+      "description": "A living AI companion for Discord: voice chat with custom personas, persistent memory, image and video understanding, and a simulated server economy with crypto markets and heists.",
+      "liveUrl": "https://discord.yulya.me",
+      "repoUrl": "https://github.com/moheith/Yulya",
+      "coverImage": "https://moheith.tech/assets/img/work/yulya/card.webp",
+      "gallery": [
+        { "url": "https://moheith.tech/assets/img/work/yulya/chat.webp", "caption": "Natural conversation: Yulya remembers who you are and answers in her own voice." },
+        { "url": "https://moheith.tech/assets/img/work/yulya/live.webp", "caption": "Yulya Live: talk to Yulya by voice from any browser, with screen sharing." },
+        { "url": "https://moheith.tech/assets/img/work/yulya/commands.webp", "caption": "Slash commands: analyse, bank, bounty, crypto, daily, divorce, edit… 40+ of them." },
+        { "url": "https://moheith.tech/assets/img/work/yulya/profile.webp", "caption": "/profile — an interactive card with wealth, career and loadout." },
+        { "url": "https://moheith.tech/assets/img/work/yulya/server.webp", "caption": "Server profile, crypto market and the central bank — all live, all refreshable in Discord." },
+        { "url": "https://moheith.tech/assets/img/work/yulya/bot.webp", "caption": "Yulya on Discord: verified app, slash commands, 8 mutual servers." }
+      ]
+    },
+    {
+      "number": "02",
+      "slug": "yulya-studio",
+      "title": "YULYA STUDIO",
+      "meta": "WEB APP · 2026",
+      "categories": ["Full-Stack", "Web Apps", "AI / ML"],
+      "stack": ["React", "TypeScript", "Vite", "FastAPI", "MongoDB", "Gemini"],
+      "description": "An AI-assisted browser game studio: write, preview and remix static games in the browser with a sandboxed assistant, a public gallery and one-click remixing.",
+      "liveUrl": "https://studio.yulya.me",
+      "repoUrl": "https://github.com/moheith/Studio",
+      "coverImage": "https://moheith.tech/assets/img/work/yulya-studio/card.webp",
+      "gallery": [
+        { "url": "https://moheith.tech/assets/img/work/yulya-studio/spaceship.webp", "caption": "Spaceship Shooter — a full game made inside Studio with the AI co-pilot." },
+        { "url": "https://moheith.tech/assets/img/work/yulya-studio/editor.webp", "caption": "The Studio editor: file explorer, live preview, console and the AI co-pilot side by side." },
+        { "url": "https://moheith.tech/assets/img/work/yulya-studio/arcade.webp", "caption": "Yulya Arcade — every game made in Studio can be published and played by anyone." },
+        { "url": "https://moheith.tech/assets/img/work/yulya-studio/profile.webp", "caption": "Creator profile: projects, plays and AI usage." }
+      ]
+    },
+    {
+      "number": "03",
+      "slug": "learnexa",
+      "title": "LEARNEXA 2.0",
+      "meta": "FULL-STACK · 2026",
+      "categories": ["Full-Stack", "Web Apps"],
+      "stack": ["Flask", "Next.js", "TypeScript", "SQLite", "MySQL"],
+      "description": "A skill-exchange platform for students: list what you can teach and want to learn, get matched with TF-IDF recommendations, schedule sessions, give feedback and earn reward points.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/moheith/LEARNEXA-2.0",
+      "coverImage": "https://moheith.tech/assets/img/work/learnexa/card.webp",
+      "gallery": []
+    },
+    {
+      "number": "04",
+      "slug": "yulya-models",
+      "title": "YULYA MODELS",
+      "meta": "AI / ML · 2026",
+      "categories": ["AI / ML", "Open Source"],
+      "stack": ["Qwen2.5", "Llama 3.x", "SmolLM2", "Ollama"],
+      "description": "A family of 8 fine-tuned conversational models published on Hugging Face, plus a local-run build on Ollama.",
+      "liveUrl": "https://huggingface.co/moheith",
+      "repoUrl": "https://ollama.com/moheith",
+      "coverImage": "https://moheith.tech/assets/img/work/yulya-models/card.webp",
+      "gallery": [
+        { "url": "https://moheith.tech/assets/img/work/yulya-models/hf.webp", "caption": "Hugging Face collection: Llama 3.1 8B, Qwen2.5 7B and Qwen2.5 1.5B fine-tunes." }
+      ]
+    },
+    {
+      "number": "05",
+      "slug": "desktop-ai-companion",
+      "title": "DESKTOP AI COMPANION",
+      "meta": "AI / DESKTOP",
+      "categories": ["AI / ML", "Full-Stack"],
+      "stack": ["JavaScript", "Live2D"],
+      "description": "A desktop mate with AI memory, wake-word / hold-to-talk voice controls, and selectable Live2D mascots.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/moheith/desktop-ai-companion",
+      "coverImage": "https://moheith.tech/assets/img/work/desktop-ai-companion/card.webp",
+      "gallery": [
+        { "url": "https://moheith.tech/assets/img/work/desktop-ai-companion/mic.webp", "caption": "Voice: wake word, hold-to-talk, auto-stop on silence and auto-send." },
+        { "url": "https://moheith.tech/assets/img/work/desktop-ai-companion/mascot.webp", "caption": "Pick any Live2D mascot — Haru, Mao, Natori, Ren, Rice and more." }
+      ]
+    },
+    {
+      "number": "06",
+      "slug": "yulya-landing",
+      "title": "YULYA LANDING PAGE",
+      "meta": "WEB / DESIGN",
+      "categories": ["Design", "Web Apps"],
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "description": "The landing page and Neural Deck web dashboard for the Yulya organisation.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/moheith/yulya-landing-page",
+      "coverImage": "https://moheith.tech/assets/img/work/yulya-landing/card.webp",
+      "gallery": [
+        { "url": "https://moheith.tech/assets/img/work/yulya-landing/hero.webp", "caption": "discord.yulya.me — the living neural network landing page." },
+        { "url": "https://moheith.tech/assets/img/work/yulya-landing/add.webp", "caption": "Add Yulya to your server: one click, secured by Discord OAuth2." },
+        { "url": "https://moheith.tech/assets/img/work/yulya-landing/command.webp", "caption": "The Neural Deck command center: tokens, XP, economy and companions." },
+        { "url": "https://moheith.tech/assets/img/work/yulya-landing/economy.webp", "caption": "Economy portfolio: live market activity and price history per server." },
+        { "url": "https://moheith.tech/assets/img/work/yulya-landing/analytics.webp", "caption": "Server analytics: wealth, share price, population and AI usage." },
+        { "url": "https://moheith.tech/assets/img/work/yulya-landing/network.webp", "caption": "Global network leaderboards across every server Yulya is in." },
+        { "url": "https://moheith.tech/assets/img/work/yulya-landing/topup.webp", "caption": "Top-up page: three tiers, instant delivery, secure checkout." }
+      ]
+    },
+    {
+      "number": "07",
+      "slug": "mascot-website",
+      "title": "MASCOT WEBSITE",
+      "meta": "WEB / DESIGN",
+      "categories": ["Design", "Web Apps"],
+      "stack": ["HTML", "Three.js"],
+      "description": "A website where people get to know a mascot and download it.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/moheith/Mascot-Website",
+      "coverImage": "https://moheith.tech/assets/img/work/mascot-website/card.webp",
+      "gallery": []
+    },
+    {
+      "number": "08",
+      "slug": "textlink",
+      "title": "TEXTLINK",
+      "meta": "WEB APP · TOOL",
+      "categories": ["Web Apps", "Open Source"],
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "description": "Turns any text into a unique shareable link. Single file, no backend, no database.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/moheith/Treasure",
+      "coverImage": "https://moheith.tech/assets/img/work/textlink/card.webp",
+      "gallery": []
+    },
+    {
+      "number": "09",
+      "slug": "yulya-api",
+      "title": "YULYA API",
+      "meta": "AI / BACKEND",
+      "categories": ["AI / ML", "Open Source"],
+      "stack": ["Python", "FastAPI"],
+      "description": "Generates unlimited embedding files.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/moheith/Yulya-API",
+      "coverImage": "https://moheith.tech/assets/img/work/yulya-api/card.webp",
+      "gallery": []
+    },
+    {
+      "number": "10",
+      "slug": "graphic-design",
+      "title": "GRAPHIC DESIGN — SELECTED WORKS",
+      "meta": "DESIGN",
+      "categories": ["Design"],
+      "stack": ["Posters", "Logos", "Social", "Krita"],
+      "description": "Posters, logos and social media creatives.",
+      "liveUrl": "https://instagram.com/moheith_mayura",
+      "repoUrl": null,
+      "coverImage": "https://moheith.tech/assets/img/work/graphic-design/card.webp",
+      "gallery": []
+    },
+    {
+      "number": "11",
+      "slug": "brand-identity",
+      "title": "BRAND IDENTITY — YOUR PROJECT",
+      "meta": "DESIGN",
+      "categories": ["Design"],
+      "stack": ["Branding", "UI", "Blender"],
+      "description": "Brand identity and modular visual design systems.",
+      "liveUrl": null,
+      "repoUrl": null,
+      "coverImage": "https://moheith.tech/assets/img/work/brand-identity/card.webp",
+      "gallery": []
+    }
+  ],
+  "stack": [
+    "Python", "TypeScript", "JavaScript", "React", "Next.js", "FastAPI",
+    "Flask", "MongoDB", "Hugging Face", "Ollama", "Discord", "Gemini",
+    "Unity", "Blender", "Krita", "Live2D"
+  ],
+  "highlights": [
+    { "title": "Yulya — Discord AI companion", "summary": "Live bot with voice chat, memory and an in-server economy", "metric": "LIVE", "unit": "online", "url": "https://discord.yulya.me" },
+    { "title": "Hugging Face models", "summary": "Yulya family fine-tuned on Qwen2.5, Llama 3.x and SmolLM2", "metric": "8", "unit": "models", "url": "https://huggingface.co/moheith" },
+    { "title": "Yulya on Ollama", "summary": "Run the persona locally on your own PC", "metric": "259+", "unit": "pulls", "url": "https://ollama.com/moheith" },
+    { "title": "Yulya Studio", "summary": "AI-assisted browser game studio — React, FastAPI, MongoDB", "metric": "109", "unit": "commits", "url": "https://github.com/moheith/Studio" },
+    { "title": "LEARNEXA 2.0", "summary": "Skill-exchange platform for students — Flask + Next.js", "metric": "2.0", "unit": "version", "url": "https://github.com/moheith/LEARNEXA-2.0" },
+    { "title": "GitHub", "summary": "Public repositories, from AI to web apps", "metric": "13", "unit": "repos", "url": "https://github.com/moheith" }
+  ],
+  "education": [
+    { "institution": "SFGC (Seshadripuram First Grade College)", "program": "Bachelor of Computer Applications (BCA)", "period": "2024 – 2027" },
+    { "institution": "Self-directed learning", "program": "Full stack, AI/ML, graphic design and game art — learned by shipping real projects", "period": "4+ yrs" }
+  ],
+  "toolkit": [
+    "Full Stack Development", "UI / UX Design", "Graphic Design", "Python", "TypeScript",
+    "React & Next.js", "FastAPI & Flask", "MongoDB & SQL", "LLM Fine-tuning", "Discord Bots",
+    "Unity", "Blender", "Krita", "Live2D"
+  ],
+  "process": [
+    { "step": "01", "title": "THE IDEA", "description": "Understand the problem, the users and the feeling the product should have." },
+    { "step": "02", "title": "THE DESIGN", "description": "Wireframes, visual direction and a design system that scales." },
+    { "step": "03", "title": "THE BUILD", "description": "Frontend, backend and data, written clean and tested." },
+    { "step": "04", "title": "THE POLISH", "description": "Motion, speed, accessibility and the details people feel." },
+    { "step": "05", "title": "THE LAUNCH", "description": "Ship it live, watch it run, and keep improving." }
+  ],
+  "timeline": [
+    {
+      "period": "2026 · NOW",
+      "role": "Independent Full Stack Developer & Designer",
+      "subtitle": "Yulya · AI products & web apps",
+      "description": "Building Yulya end to end: a live Discord AI companion with voice, memory and an in-server economy, plus Yulya Studio and LEARNEXA 2.0. Design, frontend, backend, data and deployment, all in one pair of hands."
+    },
+    {
+      "period": "2026",
+      "role": "AI / ML Builder",
+      "subtitle": "Hugging Face · Ollama",
+      "description": "Fine-tuned and published a family of 8 conversational models across Qwen2.5, Llama 3.x and SmolLM2, then shipped the persona to Ollama so anyone can run it locally."
+    },
+    {
+      "period": "2024 · 2027",
+      "role": "BCA — SFGC",
+      "subtitle": "Bachelor of Computer Applications · three-year degree, graduating 2027",
+      "description": "Formal computer-science foundations, studied alongside hands-on product work and a growing list of shipped projects."
+    },
+    {
+      "period": "2024",
+      "role": "Game & Character Art",
+      "subtitle": "Unity · Blender · Krita · Live2D",
+      "description": "Explored the creative side of tech: modelling in Blender, painting in Krita, rigging expressive Live2D characters and building interactive scenes in Unity. It shaped the visual taste behind everything I build."
+    },
+    {
+      "period": "2022 · 2025",
+      "role": "Designer & Developer — the self-taught years",
+      "subtitle": "Graphics, websites & first products",
+      "description": "It started with graphic design (posters, logos, social creatives), grew into websites, then full stack code and AI. Four years of learning in public and shipping small things until they stopped being small."
+    }
+  ],
+  "milestones": [
+    { "title": "Yulya goes live on Discord", "year": "2026", "url": "https://discord.yulya.me" },
+    { "title": "8 models on Hugging Face", "year": "2026", "url": "https://huggingface.co/moheith" },
+    { "title": "Yulya Studio opens to the public", "year": "2026", "url": "https://studio.yulya.me" },
+    { "title": "Yulya on Ollama", "year": "2026", "url": "https://ollama.com/moheith" }
+  ]
+}
