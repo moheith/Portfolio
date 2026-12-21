@@ -47,13 +47,25 @@ const snap = (p) => p.evaluate(() => ({
   await p.click('#sw-hud [data-a=close]'); await p.waitForTimeout(700); s = await snap(p);
   ok('✕ aborts: everything visible, overlay removed, no strays, no half-typed text', !s.building && s.unbuilt === 0 && s.strays === 0 && s.cursors === 0 && s.dirtyText === 0);
   ok('no page errors after replay/abort', p.errs.length === 0, p.errs.join(' | ')); await p.close();
-  /* 3. HUD controls + manual scroll pauses the tour (1x) */
+  /* 3. HUD controls + scroll/click isolation during build (1x) */
   p = await open({ width: 1440, height: 900 }, 'swarmSpeed=1');
-  await p.waitForFunction(() => Swarm.state === 'build', null, { timeout: 20000 }); await p.waitForTimeout(1500);
-  await p.mouse.move(700, 400); await p.mouse.wheel(0, 300); await p.waitForTimeout(300);
-  ok('manual scroll pauses the tour (HUD pill becomes "Tour")', await p.evaluate(() => !Swarm.tour && /^Tour$/.test(document.querySelector('[data-a=tour]').innerText.trim())));
+  await p.waitForFunction(() => Swarm.state === 'build', null, { timeout: 20000 });
+  const sym = await p.evaluate(() => {
+    const mid = window.innerWidth / 2;
+    const xs = Swarm.agents.map(a => a.x);
+    return { left: xs.filter(x => x < mid).length, right: xs.filter(x => x >= mid).length };
+  });
+  ok('initial agent scatter is symmetric left/right', Math.abs(sym.left - sym.right) <= 1 && sym.left >= 8, `(${sym.left}L / ${sym.right}R)`);
+  const builtBefore = await p.evaluate(() => Swarm.built);
+  await p.mouse.move(700, 400); await p.mouse.wheel(0, 600); await p.mouse.click(700, 400); await p.keyboard.press('PageDown');
+  await p.waitForFunction((b) => window.Swarm && Swarm.built > b, builtBefore, { timeout: 8000 }).catch(() => {});
+  const afterScroll = await p.evaluate(() => ({ tour: Swarm.tour, built: Swarm.built, scrollY: window.scrollY, modalOpen: document.querySelector('#modal.is-open') !== null }));
+  ok('scroll/click/key during build are blocked and build keeps progressing', afterScroll.tour && afterScroll.built > builtBefore && !afterScroll.modalOpen, `(built ${builtBefore} -> ${afterScroll.built})`);
+  await p.click('#sw-hud [data-a=pause]');
+  ok('Pause button pauses the build cleanly', await p.evaluate(() => Swarm.paused && /Resume/.test(document.querySelector('[data-a=pause]').innerText)));
+  await p.click('#sw-hud [data-a=pause]');
+  ok('Resume button resumes the build cleanly', await p.evaluate(() => !Swarm.paused && /Pause/.test(document.querySelector('[data-a=pause]').innerText)));
   await p.click('#sw-hud [data-a=speed]'); ok('1x button cycles to 2x', (await p.evaluate(() => Swarm.speed)) === 2);
-  await p.click('#sw-hud [data-a=tour]'); ok('Tour button re-enables the tour', await p.evaluate(() => Swarm.tour));
   await p.close();
   /* 4. skip paths */
   p = await open({ width: 1440, height: 900 }, 'swarm=off'); await p.waitForTimeout(800);

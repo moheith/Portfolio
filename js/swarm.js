@@ -39,12 +39,12 @@
       seed: 7, speed: 1,
       scanMs: 800, scatterMs: 420, previewMs: 700
     },
-    speed: 1, pace: 1, tour: true, sound: true,
+    speed: 1, pace: 1, tour: true, sound: true, paused: false,
     t: 0, real: 0,                                           // virtual ms (speed-scaled) and real ms (clamped), since the engine started
     state: 'idle',                                           // idle | scan | build | finale | live | abort
     agents: [], layers: [], sections: new Map(),
     built: 0, total: 0, run: 0, stop: false,
-    doneSeconds: 0, userScrolled: false
+    doneSeconds: 0, userScrolled: false, lockedY: 0
   };
 
   /* ---- tiny event emitter ---- */
@@ -79,6 +79,7 @@
   function frame(now) {
     rafId = requestAnimationFrame(frame);
     const dtReal = Math.min(100, now - (lastNow || now)); lastNow = now;
+    if (S.paused) return;
     S.real += dtReal;
     const dt = dtReal * S.speed; S.t += dt;
     for (const k of [...tasks]) if (k(dt)) tasks.delete(k);
@@ -641,8 +642,11 @@
       if (target < S.camMax) target = S.camMax; else S.camMax = target;
     }
     const max = document.documentElement.scrollHeight - innerHeight; target = clamp(target, 0, Math.max(0, max));
-    const d = target - scrollY; if (Math.abs(d) < 0.6) return;
-    const step = clamp(d * (1 - Math.exp(-dt / 360)), -1.9 * dt, 1.9 * dt); window.scrollTo(0, scrollY + step);
+    const curY = S.lockedY != null ? S.lockedY : scrollY;
+    const d = target - curY;
+    const nextY = Math.abs(d) < 0.6 ? target : curY + clamp(d * (1 - Math.exp(-dt / 360)), -1.9 * dt, 1.9 * dt);
+    S.lockedY = nextY;
+    if (Math.abs(scrollY - nextY) >= 0.5) window.scrollTo(0, nextY);
   }
 
   function orbitStep(dt) {
@@ -660,42 +664,103 @@
   /* ======================================================================= 11. LIFECYCLE */
   function spawn(fromEdge) {
     const id = S.agents.length; let x = R() * innerWidth, y = R() * innerHeight;
-    if (fromEdge) { const side = Math.floor(R() * 4); if (side === 0) { x = -20; } else if (side === 1) { x = innerWidth + 20; } else if (side === 2) { y = -20; } else { y = innerHeight + 20; } }
+    if (fromEdge) {
+      // Alternate cleanly between left and right edges for balanced visual symmetry
+      const left = id % 2 === 0;
+      x = left ? -24 : innerWidth + 24;
+      y = clamp(80 + R() * (innerHeight - 180), 72, Math.max(80, innerHeight - 100));
+    }
     const a = new Agent(id, x, y); a.flock = { x: 0.5, y: 0.5 }; a.cx = x; a.cy = y; S.agents.push(a); emit('agents', S.agents.length);
     if (S.state === 'build') loops.push(agentLoop(a)); return a;
   }
   function setState(s) { S.state = s; emit('state', s); }
 
+  /* Strictly isolate the build from page clicks, wheel/touch scrolling, middle-click autoscroll, and stray shortcuts.
+     ONLY controls inside #sw-hud remain interactive while the swarm is building. */
+  const inHud = (t) => !!(t && t.closest && t.closest('#sw-hud'));
+  const blockScrollEvent = (e) => {
+    if (S.state !== 'scan' && S.state !== 'build' && S.state !== 'finale') return;
+    if (e.cancelable) e.preventDefault();
+    e.stopPropagation();
+  };
+  const blockPagePointer = (e) => {
+    if (S.state !== 'scan' && S.state !== 'build' && S.state !== 'finale') return;
+    if (inHud(e.target)) return;
+    if (e.cancelable) e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+  const enforceScrollLock = () => {
+    if (S.state !== 'scan' && S.state !== 'build' && S.state !== 'finale') return;
+    if (S.lockedY != null && Math.abs(window.scrollY - S.lockedY) > 2) {
+      window.scrollTo(0, S.lockedY);
+    }
+  };
+
   async function start(opts = {}) {
     Object.assign(S.cfg, opts); await teardown(true);
     const root = $('#swarm-root'); const html = document.documentElement;
     if (!root) { console.error('[swarm] #swarm-root missing'); html.classList.remove('is-building'); return; }
-    window.__swarmStarted = true; html.classList.add('is-building'); S.stop = false; const run = ++S.run;
+    window.__swarmStarted = true; html.classList.add('is-building'); S.stop = false; S.paused = false; const run = ++S.run;
     R = mulberry(S.cfg.seed); S.speed = S.cfg.speed || 1; document.documentElement.style.setProperty('--sw-speed', S.speed);
-    S.camIdx = 0; S.camSec = -1; S.camMax = -1; S.pace = 1.8; S.t = 0; S.real = 0; S.userScrolled = false; S.tourOverride = null; S.orbit = null; S.tour = true; S.agents = []; loops = []; S.guideOwner = null; S.lastClaim = 0;
+    S.camIdx = 0; S.camSec = -1; S.camMax = -1; S.pace = 1.8; S.t = 0; S.real = 0; S.userScrolled = false; S.tourOverride = null; S.orbit = null; S.tour = true; S.lockedY = 0; S.agents = []; loops = []; S.guideOwner = null; S.lastClaim = 0;
     S.downWaiting = new Set(); S.downGateUntil = 0;
     try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]); } catch (e) { /* ignore */ }
     window.scrollTo(0, 0);
     collect(); buildRulers(); root.classList.add('on'); layerEl().innerHTML = ''; agentsEl().innerHTML = '';
     $('#sw-watermark').classList.remove('off'); const wm = $('#sw-watermark'); if (opts.initial) wm.textContent = opts.initial;
     startClock(); followers.add(mainFollower);
-    window.addEventListener('wheel', onUserScroll, { passive: true }); window.addEventListener('touchmove', onUserScroll, { passive: true }); window.addEventListener('keydown', onKey);
-    remeasureTimer = setInterval(() => { if (S.state === 'build') remeasureFree(); }, 900);
+    window.addEventListener('wheel', blockScrollEvent, { passive: false, capture: true });
+    window.addEventListener('touchmove', blockScrollEvent, { passive: false, capture: true });
+    window.addEventListener('mousedown', blockPagePointer, { capture: true });
+    window.addEventListener('pointerdown', blockPagePointer, { capture: true });
+    window.addEventListener('click', blockPagePointer, { capture: true });
+    window.addEventListener('auxclick', blockPagePointer, { capture: true });
+    window.addEventListener('scroll', enforceScrollLock, { passive: true, capture: true });
+    window.addEventListener('keydown', onKey, { capture: true });
+    remeasureTimer = setInterval(() => { if (S.state === 'build' && !S.paused) remeasureFree(); }, 900);
     window.addEventListener('resize', onResize);
 
-    /* ---- phase A: scan — two flocks drift around ---- */
+    /* ---- phase A: scan — symmetric twin wings converge around the watermark ---- */
     setState('scan'); emit('progress', 0, S.total);
-    for (let i = 0; i < S.cfg.startAgents; i++) { const A = i < Math.ceil(S.cfg.startAgents / 2); const a = new Agent(i, (A ? 0.35 : 0.65) * innerWidth + (R() - 0.5) * 160, (A ? 0.6 : 0.45) * innerHeight + (R() - 0.5) * 160); a.flock = A ? { x: 0.35, y: 0.6 } : { x: 0.65, y: 0.45 }; S.agents.push(a); }
+    const totalInit = S.cfg.startAgents;
+    const half = Math.ceil(totalInit / 2);
+    for (let i = 0; i < totalInit; i++) {
+      const isLeft = i % 2 === 0;
+      const rank = Math.floor(i / 2);
+      const countSide = isLeft ? half : (totalInit - half);
+      const frac = countSide > 1 ? rank / (countSide - 1) : 0.5;
+      const spreadY = 0.24 + frac * 0.52;
+      const jitterX = (R() - 0.5) * 44;
+      const jitterY = (R() - 0.5) * 24;
+      const sx = (isLeft ? 0.30 : 0.70) * innerWidth + jitterX;
+      const sy = spreadY * innerHeight + jitterY;
+      const a = new Agent(i, sx, sy);
+      a.flock = isLeft ? { x: 0.34, y: 0.5 } : { x: 0.66, y: 0.5 };
+      S.agents.push(a);
+    }
     emit('agents', S.agents.length);
     await sleep(S.cfg.scanMs); if (S.run !== run) return;
 
-    /* ---- phase B: scatter to the edges as crosshairs / I-beams, rulers + scan bars flash ---- */
+    /* ---- phase B: symmetric edge lock — exact mirror columns on LEFT & RIGHT edges ---- */
     scanFlash(); showRulers(2600, run);
     const n = S.agents.length; const ps = [];
+    const leftTotal = Math.ceil(n / 2), rightTotal = n - leftTotal;
+    const topY = 74, botY = Math.max(topY + 120, innerHeight - 108);
+    const leftX = innerWidth <= 640 ? 18 : 30;
+    const rightX = innerWidth - (innerWidth <= 640 ? 22 : 34);
     S.agents.forEach((a, i) => {
       a.flock = null; a.setMode(i % 2 ? 'ibeam' : 'cross'); a.idle = false;
-      const tx = i < 12 ? 16 : (i % 2 ? innerWidth - 22 : 40 + (i - 12) * 30), ty = i < 12 ? 70 + i * ((innerHeight - 160) / 12) : (i % 2 ? 70 + i * 24 : innerHeight - 90);
-      ps.push(a.flyTo(() => [tx, ty], S.cfg.scatterMs + R() * 160).then(() => { a.setMode(i % 2 ? 'ibeam' : 'cross'); }));
+      const isLeft = i % 2 === 0;
+      const slot = Math.floor(i / 2);
+      const slotsOnSide = isLeft ? leftTotal : rightTotal;
+      const frac = slotsOnSide > 1 ? slot / (slotsOnSide - 1) : 0.5;
+      const tx = isLeft ? leftX : rightX;
+      const ty = topY + frac * (botY - topY);
+      ps.push(a.flyTo(() => [tx, ty], S.cfg.scatterMs + (slot % 3) * 45).then(() => {
+        a.setMode(i % 2 ? 'ibeam' : 'cross');
+        a.rot = isLeft ? -8 : 8;
+        a.draw();
+      }));
     });
     await Promise.all(ps); if (S.run !== run) return;
 
@@ -745,14 +810,22 @@
       } else {
         await S.goLive();
       }
-    }, 4400 / Math.max(0.5, S.speed));
+    }, Math.max(2200, 4400 / Math.max(0.5, S.speed)));
   }
 
   const onResize = () => { clearTimeout(S.rz); S.rz = setTimeout(() => { remeasureFree(); buildRulers(); }, 150); };
-  const onUserScroll = () => { if (S.state === 'build' && S.tour) { S.userScrolled = true; S.tour = false; emit('tour', false); } };
   const onKey = (e) => {
-    if (e.key === 'Escape' && (S.state === 'scan' || S.state === 'build' || S.state === 'finale')) { e.preventDefault(); S.abort(); return; }
-    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key) && S.state === 'build' && S.tour) onUserScroll();
+    if (S.state !== 'scan' && S.state !== 'build' && S.state !== 'finale') return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); S.abort(); return; }
+    // Allow keyboard navigation and activation ONLY when focused inside the bottom HUD bar
+    if (inHud(document.activeElement) && ['Tab', 'Enter', ' ', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    // Block all page scroll keys and global shortcuts (~, /, r, Ctrl+K) while building
+    const isScrollKey = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key);
+    const isShortcut = e.key === '~' || e.key === '`' || e.key === '/' || e.key.toLowerCase() === 'r' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k');
+    if (isScrollKey || isShortcut) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
   };
   let remeasureTimer = 0;
 
@@ -767,31 +840,39 @@
 
   async function teardown(forRestart) {
     if (S.finaleTimer) { clearTimeout(S.finaleTimer); S.finaleTimer = null; }
+    S.paused = false;
     S.stop = true; S.run++; flush(); await new Promise((r) => setTimeout(r, 0));
     followers.clear(); tasks.clear(); pending.clear(); previews.clear(); clearInterval(remeasureTimer);
-    window.removeEventListener('wheel', onUserScroll); window.removeEventListener('touchmove', onUserScroll); window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize);
+    window.removeEventListener('wheel', blockScrollEvent, { capture: true });
+    window.removeEventListener('touchmove', blockScrollEvent, { capture: true });
+    window.removeEventListener('mousedown', blockPagePointer, { capture: true });
+    window.removeEventListener('pointerdown', blockPagePointer, { capture: true });
+    window.removeEventListener('click', blockPagePointer, { capture: true });
+    window.removeEventListener('auxclick', blockPagePointer, { capture: true });
+    window.removeEventListener('scroll', enforceScrollLock, { capture: true });
+    window.removeEventListener('keydown', onKey, { capture: true });
+    window.removeEventListener('resize', onResize);
     const l = layerEl(), g = agentsEl(); if (l) l.innerHTML = ''; if (g) g.innerHTML = '';
     ['#sw-ruler-top', '#sw-ruler-left'].forEach((s) => { const e = $(s); if (e) e.classList.remove('on'); });
     const gd = $('#sw-guide'); if (gd) gd.classList.remove('on');
-    S.agents = []; S.orbit = null; S.tourOverride = null; loops = []; S.downWaiting = null; S.downGateUntil = 0;
+    S.agents = []; S.orbit = null; S.tourOverride = null; S.lockedY = null; loops = []; S.downWaiting = null; S.downGateUntil = 0;
     if (!forRestart) { stopClock(); const root = $('#swarm-root'); if (root) root.classList.remove('on'); }
   }
 
   /* ---- public controls ---- */
   S.start = start;
-  S.abort = async () => {                                                  // Skip intro: reveal everything instantly and return to top if touring
+  S.abort = async () => {                                                  // Skip intro: reveal everything instantly and return to top
     if (S.state === 'live' || S.state === 'abort' || S.state === 'idle') return;
     const had = S.layers.length;
-    const wasAutoTour = S.tour && !S.userScrolled;
     if (S.finaleTimer) { clearTimeout(S.finaleTimer); S.finaleTimer = null; }
     await teardown(false); if (had) restoreAll(true); document.documentElement.classList.remove('is-building'); setState('abort');
-    if (wasAutoTour && window.scrollY > 100) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: 'smooth' });
     emit('end', 'abort');
   };
   S.goLive = async () => {                                                 // "Go live" after the finale — smoothly return to Hero
     if (S.state !== 'finale') return; const run = S.run;
     if (S.finaleTimer) { clearTimeout(S.finaleTimer); S.finaleTimer = null; }
-    S.orbit = null; S.tourOverride = null; S.tour = false; setState('live');
+    S.paused = false; S.orbit = null; S.tourOverride = null; S.tour = false; S.lockedY = null; setState('live');
     S.agents.forEach((a, i) => { sleep(i * 20).then(() => a.flyTo(() => [innerWidth + 70, -60 - (i % 3) * 20], 650 + (i % 4) * 60)); });
     window.scrollTo({ top: 0, behavior: 'smooth' }); await sleep(1200); if (S.run !== run) return;
     window.scrollTo(0, 0);
@@ -807,6 +888,11 @@
     document.documentElement.classList.add('is-building'); emit('replay'); await start({});
   };
   S.setSpeed = (v) => { S.speed = v; S.cfg.speed = v; document.documentElement.style.setProperty('--sw-speed', v); emit('speed', v); };
-  S.setTour = (on) => { S.tour = !!on; S.userScrolled = !on; emit('tour', S.tour); };
-  S.stats = () => ({ agents: S.agents.length, built: S.built, total: S.total, seconds: S.doneSeconds, state: S.state });
+  S.setPaused = (on) => {
+    if (S.state !== 'scan' && S.state !== 'build') return;
+    S.paused = !!on;
+    emit('pause', S.paused);
+  };
+  S.setTour = (on) => { S.tour = true; S.userScrolled = false; emit('tour', true); };
+  S.stats = () => ({ agents: S.agents.length, built: S.built, total: S.total, seconds: S.doneSeconds, state: S.state, paused: S.paused });
 })();
