@@ -3,7 +3,8 @@
 const Gallery = (() => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = (n) => String(n).padStart(2, '0');
-  let shots = [], idx = 0, lb = null, lbFocus = null;
+  const safeDecode = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
+  let shots = [], idx = 0, lb = null, lbFocus = null, reqSeq = 0;
 
   function html(p) {
     const s = p.shots; if (!s || !s.length) return '';
@@ -18,7 +19,7 @@ const Gallery = (() => {
 
   function current() {
     const m = location.hash.match(/^#work\/(.+)$/);
-    const p = m && typeof CONTENT !== 'undefined' ? CONTENT.projects.find((x) => x.slug === decodeURIComponent(m[1])) : null;
+    const p = m && typeof CONTENT !== 'undefined' ? CONTENT.projects.find((x) => x.slug === safeDecode(m[1])) : null;
     return p ? (p.shots || []) : [];
   }
 
@@ -45,9 +46,15 @@ const Gallery = (() => {
   }
   function lbRender(first) {
     const x = shots[idx]; if (!x) return;
+    const myReq = ++reqSeq;
     const img = lb.querySelector('.lb__img');
     if (!first) img.classList.add('is-swap');
-    const pre = new Image(); const done = () => { img.src = x.src; img.alt = x.cap; requestAnimationFrame(() => img.classList.remove('is-swap')); };
+    const pre = new Image();
+    const done = () => {
+      if (myReq !== reqSeq) return;
+      img.src = x.src; img.alt = x.cap;
+      requestAnimationFrame(() => { if (myReq === reqSeq) img.classList.remove('is-swap'); });
+    };
     pre.onload = done; pre.onerror = done; pre.src = x.src;
     lb.querySelector('.lb__cap').textContent = x.cap;
     lb.querySelector('.lb__count').textContent = `${pad(idx + 1)} / ${pad(shots.length)}`;

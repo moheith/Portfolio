@@ -495,10 +495,11 @@
           } else if (e.key === 'Tab' && !e.shiftKey) {
             // Autocomplete commands & project slugs; leave Tab free to cycle focus when input is empty or unmatched
             const rawVal = input.value;
-            const current = rawVal.trim().toLowerCase();
+            const lead = rawVal.trimStart().toLowerCase();
+            const current = lead.trimEnd();
             if (!current) return;
-            if (current.startsWith('project ')) {
-              const part = current.slice(8).trim();
+            if (lead.startsWith('project ')) {
+              const part = lead.slice(8).trim();
               const list = (typeof CONTENT !== 'undefined' && Array.isArray(CONTENT.projects)) ? CONTENT.projects : [];
               const pm = list.find(x => x.slug.startsWith(part));
               if (pm) { e.preventDefault(); input.value = 'project ' + pm.slug; }
@@ -539,6 +540,7 @@
           const pal = document.getElementById('palette');
           if (e.defaultPrevented || (pal && pal.classList.contains('is-open'))) return;
           e.preventDefault();
+          e.stopPropagation();
           this.close();
         } else if (e.key === 'Tab' && this.isOpen) {
           if (e.defaultPrevented) return;

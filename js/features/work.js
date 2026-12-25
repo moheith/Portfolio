@@ -544,7 +544,8 @@
           window.removeEventListener('keydown', onKeyDown);
           return;
         }
-        if (e.key === 'Escape') close();
+        if (e.defaultPrevented || document.querySelector('#palette.is-open, #terminalDrawer.is-open, #lightbox.is-open')) return;
+        if (e.key === 'Escape') { e.preventDefault(); close(); }
       };
       modal._onKeyDown = onKeyDown;
       window.addEventListener('keydown', onKeyDown);

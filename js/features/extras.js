@@ -273,6 +273,7 @@
           label: `Project: ${p.title}`,
           sub: p.stack,
           run: () => {
+            if (window.Terminal && Terminal.isOpen) Terminal.close();
             window.Scroll && Scroll.to('#work');
             setTimeout(() => window.Work && Work.open(p.slug), 100);
           }
@@ -373,10 +374,12 @@
 
       window.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
+          if (document.documentElement.classList.contains('is-building') || document.querySelector('#lightbox.is-open, #menu.is-open')) return;
           e.preventDefault(); e.stopPropagation();
           if (e.repeat) return;
           palette.classList.contains('is-open') ? close() : open();
         } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !isEditable(document.activeElement)) {
+          if (document.documentElement.classList.contains('is-building') || document.querySelector('#modal.is-open, #lightbox.is-open, #menu.is-open, #terminalDrawer.is-open')) return;
           e.preventDefault();
           open();
         }

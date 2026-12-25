@@ -157,11 +157,13 @@
       };
 
       const syncUnderline = (id) => {
-        if (!id || !navLinksContainer) return;
-        const m = linkMetrics.get(id);
+        if (!navLinksContainer) return;
+        const m = id ? linkMetrics.get(id) : null;
         if (m && m.w > 0) {
           navLinksContainer.style.setProperty('--ul-x', `${m.x}px`);
           navLinksContainer.style.setProperty('--ul-w', `${m.w}px`);
+        } else {
+          navLinksContainer.style.setProperty('--ul-w', '0px');
         }
       };
 
@@ -233,6 +235,7 @@
         document.fonts.ready.then(() => { measureAll(); update(true); });
       }
       measureAll();
+      update(true);
       setTimeout(() => { measureAll(); update(true); }, 200);
     },
 
@@ -289,7 +292,9 @@
       window.addEventListener('keydown', (e) => {
         if (!menu.classList.contains('is-open')) return;
         if (e.key === 'Escape') {
+          if (e.defaultPrevented || document.querySelector('#palette.is-open, #terminalDrawer.is-open')) return;
           e.preventDefault();
+          e.stopPropagation();
           closeMenu(true);
         } else if (e.key === 'Tab') {
           const focusables = [burger, ...menu.querySelectorAll('a')];

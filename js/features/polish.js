@@ -37,7 +37,11 @@ const Polish = (() => {
 
   /* ---------------------------------------------------------------- 1. modal navigation + focus trap */
   function slugs() { return (C() ? C().projects : []).map((p) => p.slug); }
-  function currentSlug() { const m = location.hash.match(/^#work\/(.+)$/); return m ? decodeURIComponent(m[1]) : null; }
+  function currentSlug() {
+    const m = location.hash.match(/^#work\/(.+)$/);
+    if (!m) return null;
+    try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+  }
   function step(dir) {
     const list = slugs(), i = list.indexOf(currentSlug()); if (i < 0 || typeof Work === 'undefined') return;
     Work.open(list[(i + dir + list.length) % list.length]);
