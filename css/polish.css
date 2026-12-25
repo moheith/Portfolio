@@ -23,6 +23,8 @@ img, svg, video { max-width: 100%; }
   left: 7px; bottom: 22px; font-size: 9px; letter-spacing: .16em;
   writing-mode: vertical-rl; transform: rotate(180deg); opacity: .75; mix-blend-mode: normal;
   font-variant-numeric: tabular-nums;
+  width: 14px; height: 140px; white-space: nowrap; overflow: hidden;
+  contain: strict;
 }
 @media (max-width: 768px) {
   #playheadReadout { display: none; }

@@ -152,6 +152,8 @@
 
       let x = 0;            // virtual scroll position (may overshoot 0..max while stretching)
       let max = 0;          // furthest scroll position
+      let sliderW = 0;      // cached viewport width of slider
+      let trackW = 0;       // cached total track width
       let snaps = [0];      // card start positions (clamped to max)
       let busy = false;     // JS owns the position (dragging or gliding)
       let raf = 0, vel = 0; // spring state (px / s)
@@ -159,7 +161,9 @@
       let suppress = false, interrupted = false, wasGliding = false;
 
       const measure = () => {
-        max = Math.max(0, track.offsetWidth - slider.clientWidth);
+        sliderW = slider.clientWidth;
+        trackW = track.offsetWidth;
+        max = Math.max(0, trackW - sliderW);
         const cards = [...track.querySelectorAll('.card')];
         const s = cards.map((c) => clamp(c.offsetLeft, 0, max));
         if (max > 0) s.push(max);
@@ -169,23 +173,25 @@
 
       // diminishing-returns stretch: approaches ~35% of the viewport however far you pull
       const rubber = (o) => {
-        const d = slider.clientWidth * 0.35;
+        const d = (sliderW || slider.clientWidth) * 0.35;
         return Math.sign(o) * d * (1 - 1 / (Math.abs(o) / d * 0.6 + 1));
       };
 
       const progress = () => {
         const p = max > 0 ? clamp(x / max, 0, 1) : 0;
         if (thumb) {
-          const ratio = track.offsetWidth > 0 ? clamp(slider.clientWidth / track.offsetWidth, 0.08, 1) : 1;
-          thumb.style.width = (ratio * 100).toFixed(2) + '%';
-          thumb.style.transform = `translate3d(${(p * (1 / ratio - 1) * 100).toFixed(2)}%,0,0)`;
+          const ratio = trackW > 0 ? clamp(sliderW / trackW, 0.08, 1) : 1;
+          const travel = (1 - ratio) * p * 100;
+          thumb.style.transform = `translate3d(${travel.toFixed(2)}%,0,0) scaleX(${ratio.toFixed(4)})`;
           if (prog) prog.classList.toggle('is-off', max <= 1);
         }
         const atStart = x <= 2, atEnd = x >= max - 2;
         [[prevBtn, atStart], [nextBtn, atEnd]].forEach(([b, off]) => {
           if (!b) return;
-          b.disabled = off;
-          b.setAttribute('aria-disabled', off ? 'true' : 'false');
+          if (b.disabled !== off) {
+            b.disabled = off;
+            b.setAttribute('aria-disabled', off ? 'true' : 'false');
+          }
         });
       };
 
@@ -373,25 +379,54 @@
     wireTilt() {
       const canHover = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (!canHover) return;
+      if (!this._tiltInvalidators) {
+        this._tiltInvalidators = [];
+        this._tiltResets = [];
+        const clearAll = () => { for (let i = 0; i < this._tiltInvalidators.length; i++) this._tiltInvalidators[i](); };
+        document.addEventListener('scroll', clearAll, { capture: true, passive: true });
+        window.addEventListener('resize', clearAll, { passive: true });
+        window.addEventListener('portfolio:motion', () => {
+          if (document.documentElement.getAttribute('data-motion') === 'off') {
+            for (let i = 0; i < this._tiltResets.length; i++) this._tiltResets[i]();
+          }
+        });
+      }
+      this._tiltInvalidators.length = 0;
+      this._tiltResets.length = 0;
       document.querySelectorAll('.card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          if (document.documentElement.classList.contains('is-building') || document.documentElement.getAttribute('data-motion') === 'off') return;
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
+        let rect = null, raf = 0, cx = 0, cy = 0;
+        const invalidate = () => { rect = null; };
+        const reset = () => {
+          if (raf) { cancelAnimationFrame(raf); raf = 0; }
+          rect = null;
+          card.classList.remove('is-tilting');
+          card.style.transform = '';
+        };
+        this._tiltInvalidators.push(invalidate);
+        this._tiltResets.push(reset);
+        const apply = () => {
+          raf = 0;
+          if (!rect || document.documentElement.classList.contains('is-building') || document.documentElement.getAttribute('data-motion') === 'off') return;
+          const x = cx - rect.left;
+          const y = cy - rect.top;
           const centerX = rect.width / 2;
           const centerY = rect.height / 2;
           const rotX = -((y - centerY) / centerY) * 5;
           const rotY = ((x - centerX) / centerX) * 5;
           card.style.transform = `perspective(800px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-8px) scale3d(1.015, 1.015, 1.015)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-          card.style.removeProperty('--mouse-x');
-          card.style.removeProperty('--mouse-y');
-        });
+        };
+        card.addEventListener('mouseenter', () => {
+          if (document.documentElement.classList.contains('is-building') || document.documentElement.getAttribute('data-motion') === 'off') return;
+          rect = card.getBoundingClientRect();
+          card.classList.add('is-tilting');
+        }, { passive: true });
+        card.addEventListener('mousemove', (e) => {
+          if (document.documentElement.classList.contains('is-building') || document.documentElement.getAttribute('data-motion') === 'off') return;
+          if (!rect) rect = card.getBoundingClientRect();
+          cx = e.clientX; cy = e.clientY;
+          if (!raf) raf = requestAnimationFrame(apply);
+        }, { passive: true });
+        card.addEventListener('mouseleave', reset, { passive: true });
       });
     },
 

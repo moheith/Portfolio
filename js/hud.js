@@ -69,7 +69,7 @@
           `<span class="txt"><b id="hAg">${S.agents.length}</b> agents</span>` +
           `<span class="div" aria-hidden="true"></span>` +
           `<span class="txt txt--num"><b id="hBu">${S.built}</b><span class="txt--dim"> / <span id="hTo">${S.total}</span></span></span>` +
-          `<span class="track"><i id="hBar" style="width:${pct}%"></i></span>` +
+          `<span class="track"><i id="hBar" style="transform:scaleX(${(pct / 100).toFixed(3)})"></i></span>` +
           `<span class="txt txt--pct" id="hPct">${pct}%</span>` +
         `</span>` +
         `<span class="div" aria-hidden="true"></span>` +
@@ -79,7 +79,7 @@
         `<span class="hud-group hud-group--info">` +
           `<span class="hud-dot is-done" aria-hidden="true"></span>` +
           `<span class="txt">Rebuilt by <b>${S.agents.length} agents</b> in <b>${S.doneSeconds.toFixed(1)}s</b></span>` +
-          `<span class="track wide"><i style="width:100%"></i></span>` +
+          `<span class="track wide"><i style="transform:scaleX(1)"></i></span>` +
         `</span>` +
         `<span class="div" aria-hidden="true"></span>` +
         `<span class="hud-group hud-group--actions">` +
@@ -105,7 +105,7 @@
     if (refs.bu) refs.bu.textContent = b;
     if (refs.to) refs.to.textContent = t;
     if (refs.pct) refs.pct.textContent = pct + '%';
-    if (refs.bar) refs.bar.style.width = pct + '%';
+    if (refs.bar) refs.bar.style.transform = `scaleX(${(pct / 100).toFixed(3)})`;
   });
 
   S.on('agents', (n) => { if (refs.ag) refs.ag.textContent = n; });

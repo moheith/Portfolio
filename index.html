@@ -39,9 +39,12 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="image" href="assets/img/hero-cutout.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/img/hero-cutout-640.webp" media="(max-width: 640px)" type="image/webp">
+<link rel="preload" as="image" href="assets/img/hero-cutout.webp" media="(min-width: 641px)" type="image/webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/nothing-you-could-do-latin-400-normal.woff2" crossorigin>
 <link rel="author" href="humans.txt">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
 <link rel="alternate" type="text/markdown" title="Full Site Markdown Mirror" href="index.html.md">
@@ -424,6 +427,7 @@
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__photo" data-layer="image">
     <picture>
+      <source media="(max-width: 640px)" srcset="assets/img/hero-cutout-640.webp" type="image/webp">
       <source srcset="assets/img/hero-cutout.webp" type="image/webp">
       <img id="heroImg" src="assets/img/hero-cutout.png" alt="Portrait of Mohieth Mayura S Y" width="1086" height="1448" fetchpriority="high" decoding="sync">
     </picture>
@@ -873,7 +877,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Project details"></div>
 <div id="palette" class="palette" aria-hidden="true" inert role="dialog" aria-label="Command palette"></div>
-<div id="cursorDot" class="cur-dot is-away" aria-hidden="true"><svg class="cur-arrow" viewBox="0 0 28 28"><path class="cur-glass" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-tint" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-sheen" d="M 4 4.2 Q 12 7 21.2 14.8 C 14 11 8 8 4 4.2 Z"/><path class="cur-bounce" d="M 4 9 Q 8 13.5 13.3 15.8 Q 7.9 20.4 5.6 23.0 C 4.6 24.2 4 23.6 4 22.2 Z"/><path class="cur-tube" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-core" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/></svg></div>
+<div id="cursorDot" class="cur-dot is-away" aria-hidden="true"><svg class="cur-arrow" viewBox="0 0 28 28"><path class="cur-halo-o" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-halo-i" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-glass" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-tint" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-sheen" d="M 4 4.2 Q 12 7 21.2 14.8 C 14 11 8 8 4 4.2 Z"/><path class="cur-bounce" d="M 4 9 Q 8 13.5 13.3 15.8 Q 7.9 20.4 5.6 23.0 C 4.6 24.2 4 23.6 4 22.2 Z"/><path class="cur-tube" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/><path class="cur-core" d="M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z"/></svg></div>
 
 <!-- SWARM OVERLAY: everything the agents draw lives in here (aria-hidden, pointer-events:none) -->
 <div id="swarm-root" aria-hidden="true">
@@ -886,8 +890,6 @@
 </div>
 <div id="sw-hud" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="js/content.js" defer></script>
 <script src="js/render.js" defer></script>

@@ -430,12 +430,6 @@
       this._rolodexWired = true;
       window.addEventListener('portfolio:ready', sync);
       window.addEventListener('load', sync);
-      document.addEventListener('mouseover', (e) => {
-        const target = e.target.closest(sel);
-        if (target && !target.children.length && !target.getAttribute('data-text')) {
-          target.setAttribute('data-text', target.textContent.trim());
-        }
-      });
     },
 
     afterIntro(how) {

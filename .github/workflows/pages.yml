@@ -74,6 +74,9 @@ jobs:
           # Disable Jekyll processing so .well-known/ and all static assets are served verbatim
           touch _site/.nojekyll
 
+          # Bundle & content-hash CSS/JS into _site/assets/dist/ (2 immutable bundles instead of 27 files)
+          node tools/build-site.js _site
+
           # Refresh live GitHub, Hugging Face & Ollama metrics into the deployed artifact (falls back to committed snapshot on outage)
           node tools/fetch-live-stats.js _site/assets/live-stats.json || true
 
@@ -86,6 +89,7 @@ jobs:
           test -f _site/robots.txt
           test -f _site/assets/Mayura-CV.pdf
           test -f _site/assets/live-stats.json
+          test -d _site/assets/dist
           test ! -e _site/tests
           test ! -e _site/tools
           test ! -e _site/package.json

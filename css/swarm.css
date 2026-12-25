@@ -12,7 +12,7 @@ html.is-building body{overflow-x:hidden;user-select:none;-webkit-user-select:non
 /* ---------- 2. OVERLAY ROOT (absorbs all page pointer/touch input while building; only #sw-hud above is interactive) ---------- */
 #swarm-root{position:fixed;inset:0;pointer-events:none;z-index:var(--z-swarm,9999);overflow:hidden;display:none}
 #swarm-root.on{display:block;pointer-events:auto;touch-action:none;cursor:default}
-#sw-layer,#sw-agents{position:absolute;inset:0;pointer-events:none}
+#sw-layer,#sw-agents{position:absolute;inset:0;pointer-events:none;contain:strict}
 #sw-watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 min(18vh,16vw)/1 var(--f-display,Anton,Impact,sans-serif);letter-spacing:0.06em;white-space:nowrap;color:#fff;opacity:.14;text-shadow:0 0 80px rgba(255,59,48,.18);transition:opacity .9s ease,transform .9s ease;user-select:none;pointer-events:none}
 #sw-watermark.off{opacity:0;transform:translate(-50%,-50%) scale(1.04)}
 
@@ -49,8 +49,6 @@ html.is-building body{overflow-x:hidden;user-select:none;-webkit-user-select:non
   width: 28px;
   height: 28px;
   will-change: transform;
-  filter: drop-shadow(0 0 1.5px var(--c, #00f0ff))
-          drop-shadow(0 0 4.5px var(--c, #00f0ff));
   margin: -3px 0 0 -4px;
   pointer-events: none;
 }
@@ -69,15 +67,16 @@ html.is-building body{overflow-x:hidden;user-select:none;-webkit-user-select:non
 .sw-cursor.is-click .g-arrow {
   transform: scale(0.85);
   transform-origin: 4px 3px;
-  filter: brightness(1.25) drop-shadow(0 0 6px var(--c, #00f0ff));
 }
+.sw-cursor.is-click .g-halo-o { stroke-opacity: 0.28; stroke-width: 10; }
+.sw-cursor.is-click .g-halo-i { stroke-opacity: 0.45; stroke-width: 5.8; }
 
 /* click ripple (double-click = two of them) */
 .sw-ripple{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border:1.5px solid var(--blue,#2f8cff);border-radius:50%;animation:swRipple calc(.45s / var(--sw-speed,1)) ease-out both}
 @keyframes swRipple{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}
 
 /* ---------- 4. GHOST BOXES (selection boxes) ---------- */
-.sw-box{position:absolute;left:0;top:0;box-sizing:border-box;border:1px solid var(--blue,#2f8cff);transform-origin:0 0;will-change:transform,width,height;transition:opacity .22s ease}
+.sw-box{position:absolute;left:0;top:0;box-sizing:border-box;border:1px solid var(--blue,#2f8cff);transform-origin:0 0;will-change:transform;contain:layout style;transition:opacity .22s ease}
 .sw-box i{position:absolute;width:6px;height:6px;background:#fff;border:1px solid var(--blue,#2f8cff);box-sizing:border-box}
 .sw-box i.tl{left:-4px;top:-4px}.sw-box i.tr{right:-4px;top:-4px}.sw-box i.bl{left:-4px;bottom:-4px}.sw-box i.br{right:-4px;bottom:-4px}
 .sw-box b{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);background:var(--blue-pill,#0d99ff);color:#fff;font:700 10px/1 Inter,system-ui,sans-serif;padding:3px 6px;border-radius:3px;white-space:nowrap}
@@ -92,9 +91,9 @@ html.is-building body{overflow-x:hidden;user-select:none;-webkit-user-select:non
   background:no-repeat center/contain url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22' fill='none' stroke='white' stroke-width='1.6'><rect x='1' y='1' width='24' height='20' rx='2'/><circle cx='8' cy='7.5' r='2.4'/><path d='M1.5 18 8 12l5 4.5 4-4 7.5 6'/></svg>")}
 .sw-box.is-filled{background:rgba(240,69,58,.9)}
 .sw-box.is-fillblue{background:rgba(47,140,255,.22)}
-.sw-box .prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--blue-pill,#0d99ff)}
+.sw-box .prog{position:absolute;left:0;right:0;bottom:0;height:3px;transform-origin:0 50%;transform:scaleX(0);background:var(--blue-pill,#0d99ff)}
 /* static wireframe previews of not-yet-built layers */
-.sw-pre{position:absolute;left:0;top:0;box-sizing:border-box;border:1px solid rgba(47,140,255,.55);opacity:0;transition:opacity .3s ease;will-change:transform}
+.sw-pre{position:absolute;left:0;top:0;box-sizing:border-box;border:1px solid rgba(47,140,255,.55);opacity:0;transition:opacity .3s ease;will-change:transform;contain:layout style}
 .sw-pre.in{opacity:1}
 .sw-pre.fill{background:rgba(70,95,130,.55)}
 .sw-pre b{position:absolute;left:50%;top:100%;transform:translate(-50%,4px);background:var(--blue-pill,#0d99ff);color:#fff;font:700 9px/1 Inter,system-ui,sans-serif;padding:2px 5px;border-radius:3px;white-space:nowrap}
@@ -171,10 +170,10 @@ html.is-building body{overflow-x:hidden;user-select:none;-webkit-user-select:non
 #sw-hud .txt--pct{min-width:30px;text-align:right;color:#fff;font-weight:700}
 
 #sw-hud .track{width:84px;height:4px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;position:relative;flex:0 0 auto}
-#sw-hud .track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ff3b30 0%,#ff6b57 100%);box-shadow:0 0 10px rgba(255,59,48,.7);transition:width .12s linear}
+#sw-hud .track i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#ff3b30 0%,#ff6b57 100%);box-shadow:0 0 10px rgba(255,59,48,.7);transform-origin:0 50%;transform:scaleX(0);transition:transform .12s linear}
 #sw-hud .track.wide{width:96px}
 #sw-hud .track.indet{width:96px}
-#sw-hud .track.indet i{position:absolute;width:38%;animation:swIndet 1.1s ease-in-out infinite}
+#sw-hud .track.indet i{position:absolute;width:38%;transform:none;animation:swIndet 1.1s ease-in-out infinite}
 @keyframes swIndet{from{left:-38%}to{left:100%}}
 
 #sw-hud button{

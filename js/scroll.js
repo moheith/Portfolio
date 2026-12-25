@@ -1,32 +1,48 @@
-/* js/scroll.js — Lenis + ScrollTrigger + spy + playhead + Reveals */
+/* js/scroll.js — Lenis + cached-offset spy + playhead + Reveals (zero layout thrash on scroll) */
 (() => {
   'use strict';
 
   let lenisInstance = null;
   let isStopped = false;
+  let lenisRaf = 0;
+  let lenisWakeUntil = 0;
+
+  function wakeLenis(ms = 1400) {
+    if (!lenisInstance || isStopped) return;
+    lenisWakeUntil = Math.max(lenisWakeUntil, performance.now() + ms);
+    if (!lenisRaf) {
+      const tick = (now) => {
+        if (!lenisInstance || isStopped) { lenisRaf = 0; return; }
+        lenisInstance.raf(now);
+        const moving = Math.abs((lenisInstance.targetScroll || 0) - (lenisInstance.animatedScroll || 0)) > 0.1 ||
+          Math.abs(lenisInstance.velocity || 0) > 0.05;
+        if (moving || now < lenisWakeUntil) {
+          lenisRaf = requestAnimationFrame(tick);
+        } else {
+          lenisRaf = 0;
+        }
+      };
+      lenisRaf = requestAnimationFrame(tick);
+    }
+  }
 
   const Scroll = {
     init() {
-      // 1. Initialize Lenis if available
+      // 1. Initialize Lenis on a lazy rAF loop (stops completely when idle/stopped)
       if (typeof window.Lenis !== 'undefined') {
         try {
           lenisInstance = new Lenis({
             lerp: 0.09,
             smoothWheel: true
           });
-          if (window.gsap && window.ScrollTrigger) {
-            lenisInstance.on('scroll', window.ScrollTrigger.update);
-            window.gsap.ticker.add((time) => {
-              lenisInstance.raf(time * 1000);
-            });
-            window.gsap.ticker.lagSmoothing(0);
-          } else {
-            function raf(time) {
-              lenisInstance.raf(time);
-              requestAnimationFrame(raf);
-            }
-            requestAnimationFrame(raf);
-          }
+          const wake = () => wakeLenis(1200);
+          window.addEventListener('wheel', wake, { passive: true });
+          window.addEventListener('touchstart', wake, { passive: true });
+          window.addEventListener('touchmove', wake, { passive: true });
+          window.addEventListener('keydown', wake, { passive: true });
+          window.addEventListener('resize', () => wakeLenis(600), { passive: true });
+          window.addEventListener('scroll', () => wakeLenis(600), { passive: true });
+          wakeLenis(400);
         } catch (e) {
           console.warn('[Scroll] Lenis init failed, using native:', e);
         }
@@ -40,12 +56,13 @@
     start() {
       isStopped = false;
       if (lenisInstance) {
-        try { lenisInstance.start(); } catch (e) {}
+        try { lenisInstance.start(); wakeLenis(600); } catch (e) {}
       }
     },
 
     stop() {
       isStopped = true;
+      if (lenisRaf) { cancelAnimationFrame(lenisRaf); lenisRaf = 0; }
       if (lenisInstance) {
         try { lenisInstance.stop(); } catch (e) {}
       }
@@ -60,6 +77,7 @@
           window.scrollTo({ top: y, behavior: 'auto' });
         } else if (lenisInstance && !isStopped) {
           lenisInstance.scrollTo(y);
+          wakeLenis(1800);
         } else {
           window.scrollTo({ top: y, behavior: 'smooth' });
         }
@@ -78,6 +96,7 @@
 
       if (lenisInstance && !isStopped) {
         lenisInstance.scrollTo(el, { offset });
+        wakeLenis(1800);
       } else {
         const top = el.getBoundingClientRect().top + window.scrollY + offset;
         window.scrollTo({ top, behavior: 'smooth' });
@@ -106,53 +125,79 @@
       const playheadFill = document.getElementById('playheadFill');
       const playheadReadout = document.getElementById('playheadReadout');
 
-      function updateUnderline(activeLink) {
-        if (!activeLink || !navUnderline || !navLinksContainer) return;
-        const cRect = navLinksContainer.getBoundingClientRect();
-        const lRect = activeLink.getBoundingClientRect();
-        const x = lRect.left - cRect.left;
-        const w = lRect.width;
-        navLinksContainer.style.setProperty('--ul-x', `${x}px`);
-        navLinksContainer.style.setProperty('--ul-w', `${w}px`);
-      }
+      // Cache geometry so scroll frames perform ZERO getBoundingClientRect() / layout reads
+      let vpH = window.innerHeight;
+      let maxDocScroll = 0;
+      let secBoxes = [];
+      const linkMetrics = new Map();
+      let lastReadout = '';
+      let lastActiveId = '';
 
-      function update() {
+      const measureAll = () => {
+        const sy = window.scrollY;
+        vpH = window.innerHeight;
+        maxDocScroll = Math.max(0, document.documentElement.scrollHeight - vpH);
+        secBoxes = sections.map(sec => {
+          const r = sec.getBoundingClientRect();
+          return { id: sec.id, top: r.top + sy, bottom: r.bottom + sy };
+        });
+        if (navUnderline && navLinksContainer) {
+          const cRect = navLinksContainer.getBoundingClientRect();
+          navLinks.forEach(link => {
+            const lRect = link.getBoundingClientRect();
+            linkMetrics.set(link.getAttribute('data-spy'), {
+              x: lRect.left - cRect.left,
+              w: lRect.width
+            });
+          });
+        }
+        if (window.Reveals && typeof window.Reveals._remeasure === 'function') {
+          window.Reveals._remeasure();
+        }
+      };
+
+      const update = () => {
         const scrollY = window.scrollY;
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docH > 0 ? Math.min(100, Math.max(0, (scrollY / docH) * 100)) : 0;
+        const progress = maxDocScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxDocScroll)) : 0;
 
         if (playheadFill) {
-          playheadFill.style.height = `${progress}%`;
+          playheadFill.style.transform = `scaleY(${progress.toFixed(4)})`;
         }
 
-        // Determine active section
-        let currentSec = sections[0];
-        const vpH = window.innerHeight;
-        for (const sec of sections) {
-          const rect = sec.getBoundingClientRect();
-          if (rect.top <= vpH * 0.45 && rect.bottom >= 0) {
-            currentSec = sec;
-          }
+        const triggerY = scrollY + vpH * 0.45;
+        let currentId = secBoxes.length ? secBoxes[0].id : '';
+        for (let i = 0; i < secBoxes.length; i++) {
+          const s = secBoxes[i];
+          if (s.top <= triggerY && s.bottom >= scrollY) currentId = s.id;
         }
 
-        if (currentSec) {
-          const id = currentSec.id;
-          const name = id.toUpperCase();
+        if (currentId) {
           if (playheadReadout) {
-            const pctStr = String(Math.round(progress)).padStart(3, '0');
-            playheadReadout.textContent = `${pctStr}% · ${name === 'HOME' ? 'HOME' : name}`;
+            const pctStr = String(Math.round(progress * 100)).padStart(3, '0');
+            const nextTxt = `${pctStr}% · ${currentId.toUpperCase()}`;
+            if (nextTxt !== lastReadout) {
+              lastReadout = nextTxt;
+              playheadReadout.textContent = nextTxt;
+            }
           }
 
-          // Active nav link
-          let activeLink = null;
-          navLinks.forEach(link => {
-            const match = link.getAttribute('data-spy') === id;
-            link.classList.toggle('is-active', match);
-            if (match) activeLink = link;
-          });
-          if (activeLink) updateUnderline(activeLink);
+          if (currentId !== lastActiveId) {
+            lastActiveId = currentId;
+            navLinks.forEach(link => {
+              link.classList.toggle('is-active', link.getAttribute('data-spy') === currentId);
+            });
+            const m = linkMetrics.get(currentId);
+            if (m && navLinksContainer) {
+              navLinksContainer.style.setProperty('--ul-x', `${m.x}px`);
+              navLinksContainer.style.setProperty('--ul-w', `${m.w}px`);
+            }
+          }
         }
-      }
+
+        if (window.Reveals && typeof window.Reveals._onScroll === 'function') {
+          window.Reveals._onScroll(scrollY, vpH);
+        }
+      };
 
       let spyRaf = 0;
       const scheduleUpdate = () => {
@@ -160,9 +205,28 @@
         spyRaf = requestAnimationFrame(() => { spyRaf = 0; update(); });
       };
 
+      let resizeTimer = 0;
+      const scheduleMeasure = () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { measureAll(); update(); }, 100);
+      };
+
       window.addEventListener('scroll', scheduleUpdate, { passive: true });
-      window.addEventListener('resize', scheduleUpdate, { passive: true });
-      setTimeout(update, 200);
+      window.addEventListener('resize', scheduleMeasure, { passive: true });
+      window.addEventListener('portfolio:ready', () => { measureAll(); update(); });
+      if ('ResizeObserver' in window) {
+        let roFirst = true;
+        new ResizeObserver(() => {
+          if (roFirst) { roFirst = false; return; }
+          if (document.documentElement.classList.contains('is-building')) return;
+          scheduleMeasure();
+        }).observe(document.body);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => { measureAll(); update(); });
+      }
+      measureAll();
+      setTimeout(() => { measureAll(); update(); }, 200);
     },
 
     setupAnchors() {
@@ -238,36 +302,47 @@
     initQuiet() {
       if (this._wired) return;
       this._wired = true;
-      // Wire spines and step nodes without hiding content
+      // Wire spines and step nodes using cached document offsets (piggybacks on Scroll's single rAF loop)
       const processSpine = document.querySelector('.process__spine');
       const journeySpine = document.querySelector('.tl__spine');
       const stepNodes = [...document.querySelectorAll('.step__node')];
-      let spineRaf = 0;
+      let pBox = null, jBox = null, nodeTops = [];
+      let lastP = -1, lastJ = -1;
 
-      function updateSpines() {
-        spineRaf = 0;
-        if (processSpine) {
-          const rect = processSpine.parentElement.getBoundingClientRect();
-          const vh = window.innerHeight;
-          const prog = Math.min(1, Math.max(0, (vh * 0.7 - rect.top) / rect.height));
-          processSpine.style.transform = `scaleY(${prog})`;
+      this._remeasure = () => {
+        const sy = window.scrollY;
+        if (processSpine && processSpine.parentElement) {
+          const r = processSpine.parentElement.getBoundingClientRect();
+          pBox = { top: r.top + sy, h: Math.max(1, r.height) };
         }
-        if (journeySpine) {
-          const rect = journeySpine.parentElement.getBoundingClientRect();
-          const vh = window.innerHeight;
-          const prog = Math.min(1, Math.max(0, (vh * 0.7 - rect.top) / rect.height));
-          journeySpine.style.transform = `scaleY(${prog})`;
+        if (journeySpine && journeySpine.parentElement) {
+          const r = journeySpine.parentElement.getBoundingClientRect();
+          jBox = { top: r.top + sy, h: Math.max(1, r.height) };
         }
-        stepNodes.forEach(node => {
-          const r = node.getBoundingClientRect();
-          if (r.top <= window.innerHeight * 0.75) {
-            node.classList.add('is-lit');
+        nodeTops = stepNodes.map(n => n.getBoundingClientRect().top + sy);
+      };
+
+      this._onScroll = (scrollY, vpH) => {
+        if (pBox && processSpine) {
+          const prog = Math.min(1, Math.max(0, (scrollY + vpH * 0.7 - pBox.top) / pBox.h));
+          const q = Math.round(prog * 1000) / 1000;
+          if (q !== lastP) { lastP = q; processSpine.style.transform = `scaleY(${q})`; }
+        }
+        if (jBox && journeySpine) {
+          const prog = Math.min(1, Math.max(0, (scrollY + vpH * 0.7 - jBox.top) / jBox.h));
+          const q = Math.round(prog * 1000) / 1000;
+          if (q !== lastJ) { lastJ = q; journeySpine.style.transform = `scaleY(${q})`; }
+        }
+        const limit = scrollY + vpH * 0.75;
+        for (let i = 0; i < stepNodes.length; i++) {
+          if (nodeTops[i] <= limit && !stepNodes[i].classList.contains('is-lit')) {
+            stepNodes[i].classList.add('is-lit');
           }
-        });
-      }
+        }
+      };
 
-      window.addEventListener('scroll', () => { if (!spineRaf) spineRaf = requestAnimationFrame(updateSpines); }, { passive: true });
-      updateSpines();
+      this._remeasure();
+      this._onScroll(window.scrollY, window.innerHeight);
     }
   };
 

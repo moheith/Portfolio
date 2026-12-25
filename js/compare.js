@@ -1,62 +1,97 @@
-/* js/compare.js — Before/After slider with pointer + keyboard + auto-demo */
+/* js/compare.js — Before/After slider with pointer + keyboard + auto-demo (compositor-only transforms) */
 (() => {
   'use strict';
 
   let touched = false;
   let demoPlayed = false;
+  let cachedRect = null;
+  let cmpEl = null, lineEl = null, handleEl = null;
+
+  const updateRect = () => {
+    if (cmpEl) cachedRect = cmpEl.getBoundingClientRect();
+  };
 
   const Compare = {
     init() {
-      const el = document.getElementById('compare');
-      if (!el) return;
+      cmpEl = document.getElementById('compare');
+      if (!cmpEl) return;
+      lineEl = document.getElementById('cmpLine');
+      handleEl = document.getElementById('cmpHandle');
 
+      updateRect();
       this.set(50);
-      el.setAttribute('tabindex', '0');
-      el.setAttribute('role', 'slider');
-      el.setAttribute('aria-valuemin', '0');
-      el.setAttribute('aria-valuemax', '100');
-      el.setAttribute('aria-valuenow', '50');
-      el.setAttribute('aria-label', 'Compare wireframe and final UI');
+      cmpEl.setAttribute('tabindex', '0');
+      cmpEl.setAttribute('role', 'slider');
+      cmpEl.setAttribute('aria-valuemin', '0');
+      cmpEl.setAttribute('aria-valuemax', '100');
+      cmpEl.setAttribute('aria-valuenow', '50');
+      cmpEl.setAttribute('aria-label', 'Compare wireframe and final UI');
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => {
+          updateRect();
+          const cur = parseFloat(cmpEl.getAttribute('aria-valuenow'));
+          this.set(Number.isFinite(cur) ? cur : 50);
+        }).observe(cmpEl);
+      } else {
+        window.addEventListener('resize', updateRect, { passive: true });
+      }
 
       let isDown = false;
+      let moveRaf = 0, lastClientX = 0;
+
+      const applyMove = () => {
+        moveRaf = 0;
+        if (!isDown) return;
+        const rect = cachedRect || cmpEl.getBoundingClientRect();
+        const x = Math.min(rect.width, Math.max(0, lastClientX - rect.left));
+        const pct = rect.width > 0 ? (x / rect.width) * 100 : 50;
+        this.set(pct);
+      };
 
       const onPointerMove = (e) => {
         if (!isDown) return;
-        const rect = el.getBoundingClientRect();
-        const x = Math.min(rect.width, Math.max(0, e.clientX - rect.left));
-        const pct = (x / rect.width) * 100;
-        this.set(pct);
+        lastClientX = e.clientX;
+        if (!moveRaf) moveRaf = requestAnimationFrame(applyMove);
       };
 
       const onPointerUp = (e) => {
         if (!isDown) return;
+        if (moveRaf) { cancelAnimationFrame(moveRaf); moveRaf = 0; applyMove(); }
         isDown = false;
-        try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+        try { cmpEl.releasePointerCapture(e.pointerId); } catch (err) {}
       };
 
-      el.addEventListener('pointerdown', (e) => {
+      cmpEl.addEventListener('pointerdown', (e) => {
         touched = true;
         isDown = true;
-        try { el.setPointerCapture(e.pointerId); } catch (err) {}
-        onPointerMove(e);
+        updateRect();
+        try { cmpEl.setPointerCapture(e.pointerId); } catch (err) {}
+        lastClientX = e.clientX;
+        applyMove();
       });
 
-      el.addEventListener('pointermove', onPointerMove);
-      el.addEventListener('pointerup', onPointerUp);
-      el.addEventListener('pointercancel', onPointerUp);
+      cmpEl.addEventListener('pointermove', onPointerMove);
+      cmpEl.addEventListener('pointerup', onPointerUp);
+      cmpEl.addEventListener('pointercancel', onPointerUp);
 
-      el.addEventListener('keydown', (e) => {
-        const cur = parseFloat(el.getAttribute('aria-valuenow')) || 50;
+      cmpEl.addEventListener('keydown', (e) => {
+        const raw = parseFloat(cmpEl.getAttribute('aria-valuenow'));
+        const cur = Number.isFinite(raw) ? raw : 50;
         if (e.key === 'ArrowLeft') {
+          e.preventDefault();
           touched = true;
           this.set(Math.max(0, cur - 5));
         } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
           touched = true;
           this.set(Math.min(100, cur + 5));
         } else if (e.key === 'Home') {
+          e.preventDefault();
           touched = true;
           this.set(0);
         } else if (e.key === 'End') {
+          e.preventDefault();
           touched = true;
           this.set(100);
         }
@@ -64,17 +99,25 @@
     },
 
     set(pct) {
-      const el = document.getElementById('compare');
-      if (!el) return;
+      if (!cmpEl) cmpEl = document.getElementById('compare');
+      if (!cmpEl) return;
       const clamped = Math.min(100, Math.max(0, pct));
-      el.style.setProperty('--pos', `${clamped}%`);
-      el.setAttribute('aria-valuenow', Math.round(clamped));
+      cmpEl.style.setProperty('--pos', `${clamped}%`);
+      const w = (cachedRect && cachedRect.width) || cmpEl.clientWidth;
+      if (w > 0) {
+        const tx = ((clamped / 100) * w).toFixed(2);
+        const tf = `translate3d(${tx}px, 0, 0)`;
+        if (lineEl) lineEl.style.transform = tf;
+        if (handleEl) handleEl.style.transform = tf;
+      }
+      cmpEl.setAttribute('aria-valuenow', Math.round(clamped));
     },
 
     demo() {
       if (demoPlayed || touched) return;
       if (document.documentElement.getAttribute('data-motion') === 'off') return;
       demoPlayed = true;
+      updateRect();
 
       const duration = 2400;
       const start = performance.now();
@@ -82,7 +125,6 @@
       const tick = (now) => {
         if (touched) return;
         const t = Math.min(1, (now - start) / duration);
-        // sinusoidal wave 50 -> 15 -> 85 -> 50
         const wave = Math.sin(t * Math.PI * 2);
         const val = 50 + wave * 35;
         this.set(val);

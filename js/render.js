@@ -19,7 +19,17 @@ const Render = (() => {
     document.addEventListener('error', (e) => {
       const img = e.target;
       if (!img || img.tagName !== 'IMG') return;
-      if (img.classList.contains('card__img')) { img.remove(); return; }
+      if (img.classList.contains('card__img')) {
+        const media = img.parentElement;
+        const card = img.closest('.card');
+        const slug = card && card.getAttribute('data-slug');
+        const proj = slug && typeof CONTENT !== 'undefined' ? CONTENT.projects.find((x) => x.slug === slug) : null;
+        if (media && proj && !media.querySelector('.card__poster')) {
+          img.insertAdjacentHTML('afterend', posterHTML(proj));
+        }
+        img.remove();
+        return;
+      }
       const label = img.getAttribute('data-fallback-label');
       if (label) {
         const span = document.createElement('span');
@@ -191,8 +201,7 @@ const Render = (() => {
     host.innerHTML = list.map((p) => `
       <div class="card" data-layer="card" data-slug="${p.slug}" tabindex="0" role="button" aria-label="View project: ${esc(p.title)}">
         <div class="card__media" data-layer="image">
-          ${p.img ? `<img class="card__img" src="${p.img}" alt="" width="960" height="540" loading="lazy" decoding="async">` : ''}
-          ${posterHTML(p)}
+          ${p.img ? `<img class="card__img" src="${p.img}" alt="" width="960" height="540" loading="lazy" decoding="async">` : posterHTML(p)}
           <span class="card__tag" data-layer="chip">${esc(p.tag)}</span>
         </div>
         <div class="card__row">

@@ -113,8 +113,10 @@
   };
   S.setSound = (on) => { S.sound = !!on; emit('sound', S.sound); };
 
-  /* ======================================================================= 4. DOM HELPERS */
-  const layerEl = () => $('#sw-layer'), agentsEl = () => $('#sw-agents');
+  /* ---- DOM helpers ---- */
+  const layerEl = () => _layerEl || (_layerEl = $('#sw-layer')), agentsEl = () => _agentsEl || (_agentsEl = $('#sw-agents'));
+  let _layerEl = null, _agentsEl = null, _rulerTopEl = null, _rulerLeftEl = null, _rulerLeftSpans = [], _rulerOn = false;
+  let _docScrollMax = 0, _secCache = new Map(), _finaleCenter = null;
   function mk(tag, cls, parent, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
   function ripple(x, y) { const r = mk('div', 'sw-ripple', layerEl()); r.style.left = x + 'px'; r.style.top = y + 'px'; setTimeout(() => r.remove(), 600); }
 
@@ -177,7 +179,20 @@
       s.total++;
     });
   }
-  const remeasureFree = () => { for (const L of S.layers) if (!L.claimed) measure(L); };
+  const remeasureFree = () => {
+    for (const L of S.layers) if (!L.claimed) measure(L);
+    _docScrollMax = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    _secCache.clear();
+    S.sections.forEach((s, name) => {
+      if (!s.el) return;
+      const r = s.el.getBoundingClientRect();
+      _secCache.set(name, { top: r.top + scrollY, h: r.height, bottom: r.bottom + scrollY });
+    });
+    if (S.orbit) {
+      const el = $(S.cfg.finaleTarget) || document.body, r = el.getBoundingClientRect();
+      _finaleCenter = { x: r.left + r.width / 2, y: r.top + r.height / 2 + scrollY };
+    }
+  };
 
   /* next layer for an agent: strictly build current section and visible viewport, never claiming offscreen layers */
   function claim(a) {
@@ -227,6 +242,8 @@
       const d = 'M 4.0 4.2 C 4.0 3.1, 4.7 2.6, 5.7 3.2 Q 13.6 9.0, 21.2 14.8 C 22.4 15.8, 22.0 17.0, 20.7 16.9 Q 16.5 16.0, 13.3 15.8 C 12.3 15.6, 11.6 16.2, 11.0 17.2 Q 7.9 20.4, 5.6 23.0 C 4.6 24.2, 4.0 23.6, 4.0 22.2 Z';
       el.innerHTML =
         `<svg class="g-arrow" viewBox="0 0 28 28">` +
+          `<path class="g-halo-o" d="${d}" fill="none" stroke="${this.color}" stroke-width="8" stroke-opacity="0.14" stroke-linejoin="round" stroke-linecap="round"/>` +
+          `<path class="g-halo-i" d="${d}" fill="none" stroke="${this.color}" stroke-width="4.6" stroke-opacity="0.28" stroke-linejoin="round" stroke-linecap="round"/>` +
           `<path class="g-glass" d="${d}" fill="rgba(10, 4, 6, 0.75)"/>` +
           `<path class="g-tint" d="${d}" fill="${this.color}" fill-opacity="0.32"/>` +
           `<path class="g-sheen" d="M 4 4.2 Q 12 7 21.2 14.8 C 14 11 8 8 4 4.2 Z" fill="rgba(255, 255, 255, 0.28)"/>` +
@@ -234,8 +251,8 @@
           `<path class="g-tube" d="${d}" fill="none" stroke="${this.color}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>` +
           `<path class="g-core" d="${d}" fill="none" stroke="#ffffff" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>` +
         `</svg>` +
-        `<svg class="g-cross" viewBox="0 0 28 28"><g transform="translate(-5 -4)"><circle cx="14" cy="14" r="3" fill="${this.color}" fill-opacity="0.35" stroke="#fff" stroke-width="0.8"/><path d="M14 4V9M14 19V24M4 14H9M19 14H24" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M14 4V9M14 19V24M4 14H9M19 14H24" stroke="${this.color}" stroke-width="0.8" stroke-linecap="round"/></g></svg>` +
-        `<svg class="g-ibeam" viewBox="0 0 28 28"><g transform="translate(-5 -4)"><path d="M10 5H18M10 23H18M14 5V23" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M10 5H18M10 23H18M14 5V23" stroke="${this.color}" stroke-width="0.8" stroke-linecap="round" fill="none"/><circle cx="14" cy="14" r="1.4" fill="${this.color}"/></g></svg>`;
+        `<svg class="g-cross" viewBox="0 0 28 28"><g transform="translate(-5 -4)"><path d="M14 4V9M14 19V24M4 14H9M19 14H24" stroke="${this.color}" stroke-opacity="0.28" stroke-width="4.8" stroke-linecap="round"/><circle cx="14" cy="14" r="3" fill="${this.color}" fill-opacity="0.35" stroke="#fff" stroke-width="0.8"/><path d="M14 4V9M14 19V24M4 14H9M19 14H24" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M14 4V9M14 19V24M4 14H9M19 14H24" stroke="${this.color}" stroke-width="0.8" stroke-linecap="round"/></g></svg>` +
+        `<svg class="g-ibeam" viewBox="0 0 28 28"><g transform="translate(-5 -4)"><path d="M10 5H18M10 23H18M14 5V23" stroke="${this.color}" stroke-opacity="0.28" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M10 5H18M10 23H18M14 5V23" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M10 5H18M10 23H18M14 5V23" stroke="${this.color}" stroke-width="0.8" stroke-linecap="round" fill="none"/><circle cx="14" cy="14" r="1.4" fill="${this.color}"/></g></svg>`;
       this.draw();
     }
     setMode(m) { this.mode = m; this.el.dataset.mode = m; }
@@ -268,15 +285,17 @@
   /* ======================================================================= 7. GHOST BOX */
   class Box {
     constructor(kind, L) {
-      this.L = L; this.gx = 0; this.gy = 0; this.ox = 0; this.oy = 0; this.kind = kind; this.lastPill = '';
+      this.L = L; this.gx = 0; this.gy = 0; this.ox = 0; this.oy = 0; this.kind = kind; this.lastPill = null; this.lastW = -1; this.lastH = -1; this.lastTf = '';
       const el = this.el = mk('div', `sw-box sw-box--${kind}`, layerEl(), '<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><b></b>');
       this.pill = el.querySelector('b'); this.f = () => this.update(); followers.add(this.f); this.update();
     }
     update() {
-      const r = vr(this.L); const w = Math.max(0, r.w * this.gx), h = Math.max(0, r.h * this.gy);
-      this.el.style.transform = `translate(${(r.x + this.ox).toFixed(1)}px,${(r.y + this.oy).toFixed(1)}px)`;
-      this.el.style.width = w.toFixed(1) + 'px'; this.el.style.height = h.toFixed(1) + 'px';
-      const p = w < 4 && h < 4 ? '' : `${Math.round(w)} × ${Math.round(h)}`; if (p !== this.lastPill) { this.pill.textContent = p; this.pill.style.display = p ? '' : 'none'; this.lastPill = p; }
+      const r = vr(this.L); const w = Math.max(0, Math.round(r.w * this.gx)), h = Math.max(0, Math.round(r.h * this.gy));
+      const tf = `translate3d(${Math.round(r.x + this.ox)}px,${Math.round(r.y + this.oy)}px,0)`;
+      if (tf !== this.lastTf) { this.el.style.transform = tf; this.lastTf = tf; }
+      if (w !== this.lastW) { this.el.style.width = w + 'px'; this.lastW = w; }
+      if (h !== this.lastH) { this.el.style.height = h + 'px'; this.lastH = h; }
+      const p = w < 4 && h < 4 ? '' : `${w} × ${h}`; if (p !== this.lastPill) { this.pill.textContent = p; this.pill.style.display = p ? '' : 'none'; this.lastPill = p; }
     }
     corner() { const r = vr(this.L); return { x: r.x + this.ox + r.w * this.gx, y: r.y + this.oy + r.h * this.gy }; }
     fade() { followers.delete(this.f); this.el.classList.add('is-out'); setTimeout(() => this.el.remove(), 280); }
@@ -296,14 +315,24 @@
   /* ======================================================================= 8. EFFECTS: rulers, scan, guide, sweep */
   let rulerTimer = 0;
   function buildRulers() {
-    const top = $('#sw-ruler-top'), left = $('#sw-ruler-left'); top.innerHTML = ''; left.innerHTML = '';
+    const top = _rulerTopEl = $('#sw-ruler-top'), left = _rulerLeftEl = $('#sw-ruler-left');
+    top.innerHTML = ''; left.innerHTML = ''; _rulerLeftSpans = [];
     for (let x = 100; x < innerWidth; x += 100) { const s = mk('span', '', top, String(x)); s.style.left = x + 'px'; }
-    for (let k = 1; k * 100 < innerHeight; k++) { const s = mk('span', '', left); s.style.top = k * 100 + 'px'; s.dataset.k = k; s.textContent = String(k * 100); }
+    for (let k = 1; k * 100 < innerHeight; k++) { const s = mk('span', '', left); s.style.top = k * 100 + 'px'; s.dataset.k = k; s.textContent = String(k * 100); _rulerLeftSpans.push({ el: s, k }); }
   }
-  function updateRulerLabels() { const base = Math.floor(scrollY / 100) * 100, off = scrollY - base; $('#sw-ruler-left').querySelectorAll('span').forEach((s) => { const k = +s.dataset.k; s.style.top = (k * 100 - off) + 'px'; s.textContent = String(base + k * 100); }); }
+  function updateRulerLabels() {
+    const base = Math.floor(scrollY / 100) * 100, off = scrollY - base;
+    for (let i = 0; i < _rulerLeftSpans.length; i++) {
+      const item = _rulerLeftSpans[i];
+      item.el.style.transform = `rotate(180deg) translateY(${(off - 3).toFixed(1)}px)`;
+      const lbl = String(base + item.k * 100);
+      if (item.last !== lbl) { item.last = lbl; item.el.textContent = lbl; }
+    }
+  }
   async function showRulers(ms, run) {
-    const t = $('#sw-ruler-top'), l = $('#sw-ruler-left'); t.classList.add('on'); l.classList.add('on'); updateRulerLabels();
-    const key = ++rulerTimer; await sleep(ms); if (key === rulerTimer && S.run === run) { t.classList.remove('on'); l.classList.remove('on'); }
+    const t = _rulerTopEl || $('#sw-ruler-top'), l = _rulerLeftEl || $('#sw-ruler-left');
+    t.classList.add('on'); l.classList.add('on'); _rulerOn = true; updateRulerLabels();
+    const key = ++rulerTimer; await sleep(ms); if (key === rulerTimer && S.run === run) { t.classList.remove('on'); l.classList.remove('on'); _rulerOn = false; }
   }
   function scanFlash() { const a = $('#sw-scan-top'), b = $('#sw-scan-left'); [a, b].forEach((e) => { e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); }); }
 
@@ -331,15 +360,39 @@
   /* ======================================================================= 9. THE BUILD CHOREOGRAPHY */
   function finish(L, anim, dur) {
     if (L.done) return; L.done = true; L.claimed = true; const el = L.el;
+    L._tn = null; L.caret = null;
     if (L.full != null && L.mode !== 'wipe') { el.textContent = L.full; el.style.minWidth = el.style.minHeight = ''; }
     el.classList.add('is-built'); if (anim) el.classList.add(anim);
     dropPreview(L); S.built++; emit('progress', S.built, S.total); emit('layer', el, L.type); sectionDone(L);
   }
 
-  /* ---- text engine: typed span + hidden rest span + inline caret (zero layout shift) ---- */
+  /* ---- text engine: persistent text nodes + inline caret (zero innerHTML churn, zero layout shift) ---- */
+  function ensureTextNodes(L) {
+    if (L._tn) return L._tn;
+    const pre = document.createElement('span');
+    const sel = document.createElement('span'); sel.className = 'sw-sel';
+    const after = document.createElement('span');
+    const caret = document.createElement('i'); caret.className = 'sw-caret';
+    const rest = document.createElement('span'); rest.className = 'sw-rest';
+    L.el.textContent = '';
+    L.el.append(pre, sel, after, caret, rest);
+    L.caret = caret;
+    L._tn = { pre, sel, after, caret, rest, lastPre: '', lastSel: '', lastAfter: '', lastRest: '' };
+    return L._tn;
+  }
   function paint(L, segs, rest) {
-    L.el.innerHTML = segs.map((s) => `<span${s.c ? ` class="${s.c}"` : ''}>${esc(s.t)}</span>`).join('') + '<i class="sw-caret"></i>' + `<span class="sw-rest">${esc(rest)}</span>`;
-    L.caret = L.el.querySelector('.sw-caret');
+    const tn = ensureTextNodes(L);
+    let preTxt = '', selTxt = '', afterTxt = '', seenSel = false;
+    for (let i = 0; i < segs.length; i++) {
+      const s = segs[i];
+      if (s.c === 'sw-sel') { selTxt += s.t; seenSel = true; }
+      else if (seenSel) afterTxt += s.t;
+      else preTxt += s.t;
+    }
+    if (preTxt !== tn.lastPre) { tn.pre.textContent = preTxt; tn.lastPre = preTxt; }
+    if (selTxt !== tn.lastSel) { tn.sel.textContent = selTxt; tn.lastSel = selTxt; }
+    if (afterTxt !== tn.lastAfter) { tn.after.textContent = afterTxt; tn.lastAfter = afterTxt; }
+    if (rest !== tn.lastRest) { tn.rest.textContent = rest; tn.lastRest = rest; }
   }
   function caretPos(L) {
     const c = L.caret; if (!c || !c.isConnected) return null; const r = c.getBoundingClientRect();
@@ -447,7 +500,7 @@
       if (L.type === 'image') {
         await drawBox(a, L, box, L.rnd() < S.cfg.resizeRate && big ? 'resize' : 'drag', chk);
         box.el.classList.add('is-placeholder'); const prog = mk('div', 'prog', box.el); a.setMode('arrow');
-        await W(tween(340, (t) => { prog.style.width = (t * 100) + '%'; }));
+        await W(tween(340, (t) => { prog.style.transform = `scaleX(${t.toFixed(3)})`; }));
         L.el.classList.add('is-built'); L.el.style.animationDuration = ''; finish(L, 'sw-in-blur'); await W(sleep(170)); box.fade();
       }
       /* ------------- text + chips ------------- */
@@ -574,20 +627,31 @@
     a.idle = true; a.track = null; a.setMode('arrow'); a.draw();
   }
 
-  /* one follower: agents tracking things, idle flocks, auto-scroll tour, orbit, pace controller, joins, HUD progress */
+  /* one follower: read ALL tracking positions first, then write ALL transforms (zero read-after-write reflows) */
   let ctlAcc = 0, loops = [];
   function mainFollower(dt) {
-    /* agents */
-    S.agents.forEach((a, i) => {
-      if (S.orbit) return;
-      if (a.track) { const p = a.track(); if (p) { a.x = p.x; a.y = p.y; } a.draw(); }
-      else if (a.idle && S.state !== 'scan' && S.state !== 'live') flockStep(a, dt, a.cx || innerWidth / 2, a.cy || innerHeight / 2, 0.0007);
-      else if (S.state === 'scan' && a.flock) flockStep(a, dt, a.flock.x * innerWidth, a.flock.y * innerHeight, 0.0007);
-    });
+    const pendingTrack = [];
+    if (!S.orbit) {
+      for (let i = 0; i < S.agents.length; i++) {
+        const a = S.agents[i];
+        if (a.track) pendingTrack.push([a, a.track()]);
+      }
+      for (let i = 0; i < pendingTrack.length; i++) {
+        const [a, p] = pendingTrack[i];
+        if (p) { a.x = p.x; a.y = p.y; }
+        a.draw();
+      }
+      for (let i = 0; i < S.agents.length; i++) {
+        const a = S.agents[i];
+        if (a.track) continue;
+        if (a.idle && S.state !== 'scan' && S.state !== 'live') flockStep(a, dt, a.cx || innerWidth / 2, a.cy || innerHeight / 2, 0.0007);
+        else if (S.state === 'scan' && a.flock) flockStep(a, dt, a.flock.x * innerWidth, a.flock.y * innerHeight, 0.0007);
+      }
+    }
     if (S.state === 'build' || S.state === 'finale') tourStep(dt);
     if (S.orbit) orbitStep(dt);
     if (S.state === 'build') controller(dt);
-    if ($('#sw-ruler-left') && $('#sw-ruler-left').classList.contains('on')) updateRulerLabels();
+    if (_rulerOn) updateRulerLabels();
   }
 
   function controller(dt) {
@@ -608,27 +672,27 @@
     else if (S.tour && !S.userScrolled) {
       const curSec = cameraSection();
       if (!curSec || !curSec.el) {
-        target = document.documentElement.scrollHeight - innerHeight;
+        target = _docScrollMax || (document.documentElement.scrollHeight - innerHeight);
       } else {
-        const r = curSec.el.getBoundingClientRect();
-        const secTop = r.top + scrollY;
-        const secH = curSec.el.offsetHeight || r.height;
-        const secBottom = secTop + secH;
+        let sc = _secCache.get(curSec.name);
+        if (!sc) {
+          const r = curSec.el.getBoundingClientRect();
+          sc = { top: r.top + scrollY, h: r.height, bottom: r.bottom + scrollY };
+          _secCache.set(curSec.name, sc);
+        }
         const isHero = curSec.name === 'hero';
-        const baseTarget = isHero ? 0 : Math.max(0, secTop - 64);
+        const baseTarget = isHero ? 0 : Math.max(0, sc.top - 64);
 
-        // If the section fits within viewport, frame it cleanly from its top
-        if (secH <= innerHeight - (isHero ? 0 : 50)) {
+        if (sc.h <= innerHeight - (isHero ? 0 : 50)) {
           target = baseTarget;
         } else {
-          // Tall section (e.g. mobile Hero, long section): track first unbuilt layer in this section
           let firstUnbuilt = null;
           for (let i = S.firstFree; i < S.layers.length; i++) {
             const l = S.layers[i];
             if (!l.done && !l.fixed && l.section === curSec.name) { firstUnbuilt = l; break; }
           }
           if (firstUnbuilt && firstUnbuilt.y > baseTarget + innerHeight * 0.70) {
-            const maxSecScroll = Math.max(baseTarget, secBottom - innerHeight + 24);
+            const maxSecScroll = Math.max(baseTarget, sc.bottom - innerHeight + 24);
             target = clamp(firstUnbuilt.y - innerHeight * 0.55, baseTarget, maxSecScroll);
           } else {
             target = baseTarget;
@@ -637,11 +701,11 @@
       }
     }
     if (target == null) return;
-    if (!S.tourOverride) {                                             // within one section the camera never backs up
+    if (!S.tourOverride) {
       if (S.camSec !== S.camIdx) { S.camSec = S.camIdx; S.camMax = -1; }
       if (target < S.camMax) target = S.camMax; else S.camMax = target;
     }
-    const max = document.documentElement.scrollHeight - innerHeight; target = clamp(target, 0, Math.max(0, max));
+    target = clamp(target, 0, Math.max(0, _docScrollMax));
     const curY = S.lockedY != null ? S.lockedY : scrollY;
     const d = target - curY;
     const nextY = Math.abs(d) < 0.6 ? target : curY + clamp(d * (1 - Math.exp(-dt / 360)), -1.9 * dt, 1.9 * dt);
@@ -650,7 +714,11 @@
   }
 
   function orbitStep(dt) {
-    const o = S.orbit, el = $(S.cfg.finaleTarget) || document.body, r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (!_finaleCenter) {
+      const el = $(S.cfg.finaleTarget) || document.body, r = el.getBoundingClientRect();
+      _finaleCenter = { x: r.left + r.width / 2, y: r.top + r.height / 2 + scrollY };
+    }
+    const cx = _finaleCenter.x, cy = _finaleCenter.y - scrollY;
     S.agents.forEach((a, i) => {
       if (a.peel) { return; }
       a.theta += (0.0018 + (i % 3) * 0.0005) * dt;
@@ -706,7 +774,7 @@
     S.downWaiting = new Set(); S.downGateUntil = 0;
     try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]); } catch (e) { /* ignore */ }
     window.scrollTo(0, 0);
-    collect(); buildRulers(); root.classList.add('on'); layerEl().innerHTML = ''; agentsEl().innerHTML = '';
+    collect(); remeasureFree(); buildRulers(); root.classList.add('on'); layerEl().innerHTML = ''; agentsEl().innerHTML = '';
     $('#sw-watermark').classList.remove('off'); const wm = $('#sw-watermark'); if (opts.initial) wm.textContent = opts.initial;
     startClock(); followers.add(mainFollower);
     window.addEventListener('wheel', blockScrollEvent, { passive: false, capture: true });
@@ -717,7 +785,7 @@
     window.addEventListener('auxclick', blockPagePointer, { capture: true });
     window.addEventListener('scroll', enforceScrollLock, { passive: true, capture: true });
     window.addEventListener('keydown', onKey, { capture: true });
-    remeasureTimer = setInterval(() => { if (S.state === 'build' && !S.paused) remeasureFree(); }, 900);
+    remeasureTimer = setInterval(() => { if (S.state === 'build' && !S.paused) remeasureFree(); }, 2500);
     window.addEventListener('resize', onResize);
 
     /* ---- phase A: scan — symmetric twin wings converge around the watermark ---- */
@@ -784,6 +852,7 @@
     S.tourOverride = () => { const el = $(S.cfg.finaleTarget); if (!el) return null; const r = el.getBoundingClientRect(); return scrollY + r.top - (innerHeight - r.height) / 2; };
     setState('finale'); Sound.chime();
     const r0 = ($(S.cfg.finaleTarget) || document.body).getBoundingClientRect(); const cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
+    _finaleCenter = { x: cx, y: cy + scrollY };
     S.agents.forEach((a, i) => { a.theta = Math.atan2(a.y - cy, a.x - cx); a.radius = 110 + (i % 3) * 32; a.peel = false; a.track = null; a.idle = false; });
     S.orbit = { t0: S.t };
 

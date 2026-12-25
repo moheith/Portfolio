@@ -3,7 +3,7 @@
    • The system cursor is hidden EVERYWHERE the custom one is active (no more hand / grab icon under the arrow).
    • Context tags next to the arrow: VIEW on project cards, DRAG puck on sliders, OPEN ↗ on external links, EMAIL, CHAT, TOP…
    • Click ripple, press-scale, hides over text fields and when the mouse leaves the window.
-   • Pointer-tracking CSS variables (--mx / --my / --px / --py) for spotlight, liquid-fill and tilt hovers (css/hover.css).
+   • Pointer-tracking CSS variables (--mx / --my) for spotlight, liquid-fill and tilt hovers (css/hover.css).
    • Tooltips for the tech tiles (data-tip), staggered entrance index (--i) for chips / tiles.
    Public: window.FX { enabled }                                                                                       */
 (() => {
@@ -86,20 +86,28 @@
     document.documentElement.addEventListener('mouseenter', () => ready && dot.classList.remove('is-away'));
   }
 
-  /* -------------------------------------------------- pointer variables for hover effects */
+  /* -------------------------------------------------- pointer variables for hover effects (cached rect, no unused --px/--py) */
   function bindPointerVars() {
     if (!fine) return;
-    let raf = 0, ev = null;
+    let raf = 0, ev = null, cachedEl = null, cachedRect = null;
     const SEL = '.btn, .hero__live, .hero__cv, .cta, .poster, .poster__btn, .brief__send, .crow, .hl, .quote, .step, .tl__item, .stat, .chip, .tile, .card, .footer__social a, .tab, .compare';
+    const clearCache = () => { cachedRect = null; };
+    document.addEventListener('scroll', clearCache, { capture: true, passive: true });
+    window.addEventListener('resize', clearCache, { passive: true });
     const apply = () => {
       raf = 0; if (!ev) return;
-      const el = ev.target.closest && ev.target.closest(SEL); if (!el) return;
-      const r = el.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
-      el.style.setProperty('--mx', x + 'px'); el.style.setProperty('--my', y + 'px');
-      el.style.setProperty('--px', (x / r.width).toFixed(3)); el.style.setProperty('--py', (y / r.height).toFixed(3));
+      const el = ev.target && ev.target.closest ? ev.target.closest(SEL) : null;
+      if (!el) { cachedEl = null; cachedRect = null; return; }
+      if (el !== cachedEl || !cachedRect) { cachedEl = el; cachedRect = el.getBoundingClientRect(); }
+      const x = ev.clientX - cachedRect.left, y = ev.clientY - cachedRect.top;
+      el.style.setProperty('--mx', x.toFixed(1) + 'px');
+      el.style.setProperty('--my', y.toFixed(1) + 'px');
     };
     document.addEventListener('pointermove', (e) => { ev = e; if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
-    document.addEventListener('pointerenter', (e) => { ev = e; apply(); }, { capture: true, passive: true });
+    document.addEventListener('pointerenter', (e) => {
+      const el = e.target && e.target.closest ? e.target.closest(SEL) : null;
+      if (el) { cachedEl = el; cachedRect = el.getBoundingClientRect(); ev = e; apply(); }
+    }, { capture: true, passive: true });
   }
 
   /* -------------------------------------------------- small content helpers */

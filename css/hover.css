@@ -18,12 +18,13 @@ html.has-cursor *::before,
 html.has-cursor *::after { cursor: none !important; }
 html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditable="true"] { cursor: text !important; }
 
-.cur-dot { transition: opacity .2s ease, filter .25s ease; }
+.cur-dot { transition: opacity .2s ease; }
 .cur-dot.is-away, .cur-dot.is-text { opacity: 0 !important; }
 .cur-dot .cur-arrow { transform-origin: 4px 3px; transition: transform .28s cubic-bezier(.3, 1.6, .5, 1), opacity .2s ease; }
 .cur-dot.is-hot .cur-arrow { transform: scale(1.16) rotate(-10deg); }
 .cur-dot.is-down .cur-arrow { transform: scale(.84) rotate(0deg); }
-.cur-dot.is-hot { filter: drop-shadow(0 0 2px var(--red, #ff3b30)) drop-shadow(0 0 9px var(--red, #ff3b30)); }
+.cur-dot.is-hot .cur-halo-o { stroke-opacity: 0.24; stroke-width: 10; }
+.cur-dot.is-hot .cur-halo-i { stroke-opacity: 0.42; stroke-width: 5.5; }
 
 .cur-tag {
   position: absolute; left: 26px; top: 22px; padding: 6px 9px 5px; border-radius: 999px;
@@ -220,7 +221,7 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
   html:not(.is-building) .accent-dot:hover { transform: scale(1.5); box-shadow: 0 0 0 4px rgba(255, 255, 255, .14); }
 
   /* ---------- compare handle ---------- */
-  html:not(.is-building) .compare__handle { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s; }
+  html:not(.is-building) .compare__handle { transition: box-shadow .3s; }
   html:not(.is-building) .compare:hover .compare__handle { box-shadow: 0 0 0 8px rgba(255, 59, 48, .18), 0 0 26px rgba(255, 59, 48, .6); }
 }
 

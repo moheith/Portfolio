@@ -77,9 +77,20 @@ const Polish = (() => {
     const b = document.createElement('button'); b.type = 'button'; b.id = 'toTop'; b.setAttribute('aria-label', 'Back to top'); b.innerHTML = '↑';
     b.addEventListener('click', () => { if (typeof Scroll !== 'undefined' && Scroll.to) Scroll.to(0); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
     document.body.appendChild(b);
-    let tick = false;
+    let tick = false, footerNear = false, lastOn = false, lastHide = false;
     const ft = document.getElementById('footer');
-    const upd = () => { tick = false; b.classList.toggle('is-on', scrollY > innerHeight * 0.9 && !document.documentElement.classList.contains('is-building')); const r = ft && ft.getBoundingClientRect(); b.classList.toggle('is-hidden-by-footer', !!r && r.top < innerHeight - 80); };
+    const upd = () => {
+      tick = false;
+      const on = scrollY > innerHeight * 0.9 && !document.documentElement.classList.contains('is-building');
+      if (on !== lastOn) { lastOn = on; b.classList.toggle('is-on', on); }
+      if (footerNear !== lastHide) { lastHide = footerNear; b.classList.toggle('is-hidden-by-footer', footerNear); }
+    };
+    if (ft && 'IntersectionObserver' in window) {
+      new IntersectionObserver((en) => {
+        footerNear = en.some((x) => x.isIntersecting);
+        upd();
+      }, { rootMargin: '0px 0px -80px 0px' }).observe(ft);
+    }
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     if (typeof Swarm !== 'undefined' && Swarm.on) Swarm.on('state', upd);
     upd();

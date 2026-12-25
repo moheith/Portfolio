@@ -40,25 +40,23 @@
       const isStacked = vw <= 960 && !isPhoneLand;
       const targetWidth = isStacked ? (vw * 0.96) : Math.min(vw * 0.94, 1680);
 
-      // Measure intrinsic text width (unaffected by CSS max-width/container clamping)
+      // Measure intrinsic text width in 1-2 passes instead of a 14-step binary-search reflow loop
       const prevW = giant.style.width;
       const prevMW = giant.style.maxWidth;
       giant.style.width = 'max-content';
       giant.style.maxWidth = 'none';
-      let low = 32, high = 640, best = 32;
-      for (let i = 0; i < 14; i++) {
-        const mid = (low + high) / 2;
-        giant.style.fontSize = `${mid}px`;
-        const w = giant.getBoundingClientRect().width;
-        if (w <= targetWidth) {
-          best = mid;
-          low = mid;
-        } else {
-          high = mid;
-        }
-      }
+      const probe = 100;
+      giant.style.fontSize = `${probe}px`;
+      const probeW = giant.getBoundingClientRect().width;
+      let best = probeW > 0 ? (probe * targetWidth) / probeW : 32;
+      best = Math.max(32, Math.min(640, best));
       if (isPhoneLand) best = Math.min(best, 140);
       giant.style.fontSize = `${Math.floor(best)}px`;
+      const checkW = giant.getBoundingClientRect().width;
+      if (checkW > targetWidth && checkW > 0) {
+        best = Math.max(32, best * (targetWidth / checkW));
+        giant.style.fontSize = `${Math.floor(best)}px`;
+      }
       giant.style.width = prevW;
       giant.style.maxWidth = prevMW;
 
@@ -119,7 +117,7 @@
           }
         }
         if (glow) {
-          glow.style.transform = `translate(calc(-50% + ${(mouseParallaxX * 0.75).toFixed(2)}px), calc(-50% + ${(mouseParallaxY * 0.75).toFixed(2)}px))`;
+          glow.style.transform = `translate3d(calc(-50% + ${(mouseParallaxX * 0.75).toFixed(2)}px), calc(-50% + ${(mouseParallaxY * 0.75).toFixed(2)}px), 0)`;
         }
 
         const settled = Math.abs(targetParallaxX - mouseParallaxX) < 0.05 &&
@@ -175,21 +173,31 @@
       const isDecimal = baseRaw.includes('.');
       const finalStr = (isDecimal ? targetNum.toFixed(1) : String(Math.round(targetNum))) + suffix;
 
-      if (document.documentElement.getAttribute('data-motion') === 'off') {
+      if (document.documentElement.getAttribute('data-motion') === 'off' || el.textContent.trim() === finalStr) {
         el.textContent = finalStr;
         return;
       }
 
-      const duration = 1400;
+      const duration = 1200;
       const start = performance.now();
+      let lastPaint = 0;
+      let lastStr = '';
 
       function tick(now) {
         const p = Math.min(1, (now - start) / duration);
+        if (p < 1 && now - lastPaint < 55) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        lastPaint = now;
         const ease = 1 - Math.pow(1 - p, 3); // cubic ease-out
         const current = isDecimal ? (targetNum * ease).toFixed(1) : Math.round(targetNum * ease);
-        el.textContent = current + suffix;
+        const nextStr = p < 1 ? (current + suffix) : finalStr;
+        if (nextStr !== lastStr) {
+          lastStr = nextStr;
+          el.textContent = nextStr;
+        }
         if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = finalStr;
       }
       requestAnimationFrame(tick);
     },
@@ -197,16 +205,24 @@
     laurel() {
       if (document.documentElement.getAttribute('data-motion') === 'off') return;
       const laurels = document.querySelectorAll('.laurel path');
+      const lens = [];
       laurels.forEach(p => {
         try {
           const len = p.getTotalLength();
-          p.style.strokeDasharray = len;
-          p.style.strokeDashoffset = len;
-          p.getBoundingClientRect(); // force reflow
-          p.style.transition = 'stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)';
-          p.style.strokeDashoffset = '0';
+          lens.push([p, len]);
         } catch (e) {}
       });
+      lens.forEach(([p, len]) => {
+        p.style.transition = 'none';
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+      });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        lens.forEach(([p]) => {
+          p.style.transition = 'stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)';
+          p.style.strokeDashoffset = '0';
+        });
+      }));
     }
   };
 
