@@ -34,15 +34,22 @@
     fit() {
       const giant = document.getElementById('giant');
       if (!giant) return;
-      const pad = window.innerWidth <= 960 ? 40 : 0;
-      const targetWidth = window.innerWidth * 0.94 - pad;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const isPhoneLand = vw <= 960 && vh <= 520;
+      const isStacked = vw <= 960 && !isPhoneLand;
+      const targetWidth = isStacked ? (vw * 0.96) : Math.min(vw * 0.94, 1680);
 
-      // Binary search for exact font-size
-      let low = 36, high = 640, best = 140;
-      for (let i = 0; i < 12; i++) {
+      // Measure intrinsic text width (unaffected by CSS max-width/container clamping)
+      const prevW = giant.style.width;
+      const prevMW = giant.style.maxWidth;
+      giant.style.width = 'max-content';
+      giant.style.maxWidth = 'none';
+      let low = 32, high = 640, best = 32;
+      for (let i = 0; i < 14; i++) {
         const mid = (low + high) / 2;
         giant.style.fontSize = `${mid}px`;
-        const w = giant.scrollWidth;
+        const w = giant.getBoundingClientRect().width;
         if (w <= targetWidth) {
           best = mid;
           low = mid;
@@ -50,9 +57,16 @@
           high = mid;
         }
       }
-      giant.style.fontSize = `${best}px`;
+      if (isPhoneLand) best = Math.min(best, 140);
+      giant.style.fontSize = `${Math.floor(best)}px`;
+      giant.style.width = prevW;
+      giant.style.maxWidth = prevMW;
+
+      const echo = document.querySelector('.hero__giant-echo');
+      if (echo) echo.style.fontSize = `${Math.floor(best * 0.96)}px`;
       const photo = document.querySelector('.hero__photo');
-      if (photo && window.innerWidth <= 960) photo.style.transform = '';
+      if (photo && vw <= 960) photo.style.transform = '';
+      if (giant && vw <= 960) giant.style.transform = '';
     },
 
     afterIntro(how) {
@@ -92,11 +106,13 @@
         mouseParallaxY += (targetParallaxY - mouseParallaxY) * 0.08;
 
         const scrollY = window.scrollY;
+        const stacked = window.innerWidth <= 960;
         if (giant) {
-          giant.style.transform = `translate3d(${mouseParallaxX.toFixed(2)}px, ${(mouseParallaxY + scrollY * 0.15).toFixed(2)}px, 0)`;
+          if (stacked) giant.style.transform = '';
+          else giant.style.transform = `translate3d(${mouseParallaxX.toFixed(2)}px, ${(mouseParallaxY + scrollY * 0.15).toFixed(2)}px, 0)`;
         }
         if (photo) {
-          if (window.innerWidth <= 960) {
+          if (stacked) {
             photo.style.transform = '';
           } else {
             photo.style.transform = `translate3d(calc(-50% + ${(mouseParallaxX * 0.45).toFixed(2)}px), ${(scrollY * 0.05).toFixed(2)}px, 0)`;

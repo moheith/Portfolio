@@ -159,7 +159,7 @@
       const cs = getComputedStyle(el);
       el.classList.remove('is-built');
       const r = el.getBoundingClientRect();
-      if (cs.display === 'none' || (r.width < 0.5 && r.height < 0.5)) { el.classList.add('is-built'); return; }   // collapsed / hidden: never part of the show
+      if (cs.display === 'none' || (r.width <= 2 && r.height <= 2)) { el.classList.add('is-built'); return; }   // collapsed / sr-only hidden: never part of the show
       const type = el.dataset.layer;
       const L = { el, type, i: i++, claimed: false, done: false, fixed: isFixedChain(el), section: secName(el), mode: null, full: null };
       if ((type === 'text' || type === 'chip')) {
