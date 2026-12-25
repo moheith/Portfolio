@@ -1,4 +1,13 @@
 {
+  "scripts": {
+    "build": "node tools/build-site.js _site",
+    "check:sync": "node tools/check-sync.js --offline",
+    "test:css": "node tests/css-coverage.js",
+    "test:layout": "node tests/layout-check.js",
+    "test:qa": "node tests/qa.js",
+    "test:swarm": "node tests/swarm-check.js",
+    "test": "npm run check:sync && npm run test:css && npm run test:layout && npm run test:qa && npm run test:swarm"
+  },
   "devDependencies": {
     "playwright": "^1.64.1"
   }

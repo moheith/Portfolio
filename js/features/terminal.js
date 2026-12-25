@@ -59,7 +59,7 @@
     </div>
     <div class="term__group">
       <div class="term__grp-h">[ FRONTEND & 3D ]</div>
-      <div>React, Next.js, Vite, Three.js, WebGL2, GSAP Motion, PBR Shaders, Lenis Smooth Scroll</div>
+      <div>React, Next.js, Vite, Three.js, WebGL2, PBR Shaders, Lenis Smooth Scroll</div>
     </div>
     <div class="term__group">
       <div class="term__grp-h">[ CREATIVE & TOOLS ]</div>
@@ -92,12 +92,12 @@
       desc: 'Portfolio architecture breakdown',
       exec: () => `
 <div class="term__box">
-  <div class="term__title">PORTFOLIO SYSTEM ARCHITECTURE (V3 GOD-LEVEL)</div>
-  <p>• <strong>Autonomous 30-Agent Swarm:</strong> Procedural multi-agent engine that physically claims, measures, and constructs all 376 DOM layers in real time.</p>
+  <div class="term__title">PORTFOLIO SYSTEM ARCHITECTURE</div>
+  <p>• <strong>Autonomous 30-Agent Swarm:</strong> Procedural multi-agent engine that claims, measures, and constructs every visible DOM layer in real time.</p>
   <p>• <strong>Monotonic Camera Controller:</strong> Strictly forward-advancing viewport tracking prevents scroll drift or jitter.</p>
   <p>• <strong>100% Self-Hosted:</strong> Zero external CDNs. All WOFF2 typography, tech SVGs, and vendor bundles served locally from edge cache.</p>
   <p>• <strong>Deep Semantic Fallbacks:</strong> Full non-JS noscript catalog, 19 indexed deep links, and Schema.org Knowledge Graph.</p>
-  <p>• <strong>Multi-Resolution Favicon System:</strong> Binary 16/32/48 ICO + PNG standards compliant with Google Search specifications.</p>
+  <p>• <strong>Content-Hashed Bundles:</strong> Zero-dep build step outputs immutable CSS/JS bundles while HTML stays network-first.</p>
 </div>`
     },
 
@@ -152,11 +152,12 @@
     email: {
       desc: 'Copy email address to clipboard',
       exec: () => {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText('mohiethmayura@gmail.com').catch(() => {});
+        const addr = (typeof CONTENT !== 'undefined' && CONTENT.meta && CONTENT.meta.email) || 'mohiethmayura@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).catch(() => {});
         }
         if (window.Extras && Extras.toast) Extras.toast('Email copied ✓');
-        return '<span class="term__success">✓ Email address copied to clipboard: mohiethmayura@gmail.com</span>';
+        return `<span class="term__success">✓ Email address copied to clipboard: ${esc(addr)}</span>`;
       }
     },
 

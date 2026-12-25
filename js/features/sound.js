@@ -289,8 +289,7 @@
         if (document.hidden) ctx.suspend().catch(() => {}); else if (unlocked) ctx.resume().catch(() => {});
       });
       this.attach();
-      if (!wireSwarm()) { let tries = 0; const iv = setInterval(() => { if (wireSwarm() || ++tries > 40) clearInterval(iv); }, 100); }
-      window.SoundFX = this;
+      wireSwarm();
     },
     isEnabled() { return !muted; },
     isUnlocked() { return unlocked; },

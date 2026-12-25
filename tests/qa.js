@@ -1,4 +1,4 @@
-/* tools/qa.js — functional QA for V3 architecture in headless Chromium. */
+/* tests/qa.js — functional QA suite in Chromium. */
 const path = require('path');
 const { chromium } = require('playwright');
 

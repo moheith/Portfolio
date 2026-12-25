@@ -1,4 +1,4 @@
-/* css/hover.css — loaded after polish.css.
+/* css/hover.css — loaded last.
    1. Cursor system (hides the system cursor everywhere, tags, drag puck, ripple)
    2. A distinct hover "personality" for every kind of element — nothing is just "lift + turn red" any more:
         buttons   → liquid fill from the pointer entry point, arrow swap
@@ -52,7 +52,7 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
 @keyframes puckL { to { transform: translateX(-4px); } }
 @keyframes puckR { to { transform: translateX(4px); } }
 
-.cur-ripple-layer { position: fixed; inset: 0; pointer-events: none; z-index: 94; overflow: hidden; }
+.cur-ripple-layer { position: fixed; inset: 0; pointer-events: none; z-index: 2147482999 !important; overflow: hidden; }
 .cur-ripple { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 1.5px solid var(--red, #ff3b30); animation: curRipple .65s cubic-bezier(.2, .7, .2, 1) forwards; }
 @keyframes curRipple { from { transform: scale(.4); opacity: .95; } to { transform: scale(5); opacity: 0; } }
 

@@ -90,7 +90,6 @@ html.is-building body{overflow-x:hidden;user-select:none;-webkit-user-select:non
 .sw-box.is-placeholder::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:22px;margin:-11px 0 0 -13px;opacity:.7;
   background:no-repeat center/contain url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22' fill='none' stroke='white' stroke-width='1.6'><rect x='1' y='1' width='24' height='20' rx='2'/><circle cx='8' cy='7.5' r='2.4'/><path d='M1.5 18 8 12l5 4.5 4-4 7.5 6'/></svg>")}
 .sw-box.is-filled{background:rgba(240,69,58,.9)}
-.sw-box.is-fillblue{background:rgba(47,140,255,.22)}
 .sw-box .prog{position:absolute;left:0;right:0;bottom:0;height:3px;transform-origin:0 50%;transform:scaleX(0);background:var(--blue-pill,#0d99ff)}
 /* static wireframe previews of not-yet-built layers */
 .sw-pre{position:absolute;left:0;top:0;box-sizing:border-box;border:1px solid rgba(47,140,255,.55);opacity:0;transition:opacity .3s ease;will-change:transform;contain:layout style}

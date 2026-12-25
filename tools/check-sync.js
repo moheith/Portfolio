@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* tools/check-sync.js — Verifies:
-   1. Local consistency between js/content.js, portfolio.json, index.html (JSON-LD),
+   1. Local consistency between js/core/content.js, portfolio.json, index.html (JSON-LD),
       index.html.md, llms.txt, llms-full.txt, feed.xml, and sitemap.xml (all files/images exist).
    2. Live external stats for Mohieth across GitHub (repos + Yulya Studio commits),
       Hugging Face (models + downloads), and Ollama (models + pulls).
@@ -60,7 +60,7 @@ async function fetchText(url, headers = {}) {
 
 async function checkLocal() {
   console.log('=== 1. LOCAL CONTENT, SEO & AI DISCOVERY SYNC ===');
-  const CONTENT = require(path.join(ROOT, 'js', 'content.js'));
+  const CONTENT = require(path.join(ROOT, 'js', 'core', 'content.js'));
   const pj = JSON.parse(read('portfolio.json'));
   const html = read('index.html');
   const md = read('index.html.md');
@@ -69,11 +69,11 @@ async function checkLocal() {
   const sitemap = read('sitemap.xml');
   const feed = read('feed.xml');
 
-  // Project parity across js/content.js, portfolio.json, JSON-LD
+  // Project parity across js/core/content.js, portfolio.json, JSON-LD
   const slugs = CONTENT.projects.map(p => p.slug);
   const pjSlugs = pj.projects.map(p => p.slug);
   ok(JSON.stringify(slugs) === JSON.stringify(pjSlugs),
-    'portfolio.json project slugs match js/content.js', `${slugs.length} projects`);
+    'portfolio.json project slugs match js/core/content.js', `${slugs.length} projects`);
 
   const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   let ld = null;
@@ -82,10 +82,10 @@ async function checkLocal() {
   if (ld) {
     const itemList = ld['@graph'].find(g => g['@type'] === 'ItemList');
     ok(itemList && itemList.itemListElement.length === slugs.length,
-      'JSON-LD ItemList count matches js/content.js', `${itemList ? itemList.itemListElement.length : 0}/${slugs.length}`);
+      'JSON-LD ItemList count matches js/core/content.js', `${itemList ? itemList.itemListElement.length : 0}/${slugs.length}`);
   }
 
-  // Verify every project image referenced in js/content.js exists on disk
+  // Verify every project image referenced in js/core/content.js exists on disk
   const missingProjectImgs = [];
   for (const p of CONTENT.projects) {
     for (const rel of [p.img, p.preview, ...(p.shots || []).flatMap(s => [s.src, s.thumb])].filter(Boolean)) {

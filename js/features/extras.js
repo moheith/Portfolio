@@ -1,4 +1,4 @@
-/* js/extras.js — palette, sound hint, accent switcher, idle companions, live stats, clock, easter eggs, toast */
+/* js/features/extras.js — motion toggle, accent switcher, CV links, quick brief, email copy, clock, command palette, shortcuts, live stats, toast */
 (() => {
   'use strict';
 
@@ -10,9 +10,22 @@
     amber:   { red: '#f59e0b', redDeep: '#d97706', accent: '#fbbf24', btn: '#b45309', guide: '#fcd34d' }
   };
 
+  const isEditable = (el) => !!el && (['INPUT', 'TEXTAREA'].includes(el.tagName) || el.isContentEditable);
+
+  const ensureToast = () => {
+    let el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      document.body.appendChild(el);
+    }
+    return el;
+  };
+
   const Extras = {
     init() {
-      this.setupToastContainer();
+      ensureToast();
       this.setupMotionToggle();
       this.setupAccentSwitcher();
       this.setupCvLinks();
@@ -25,28 +38,13 @@
     },
 
     toast(msg) {
-      let toastEl = document.getElementById('toast');
-      if (!toastEl) {
-        toastEl = document.createElement('div');
-        toastEl.id = 'toast';
-        toastEl.className = 'toast';
-        document.body.appendChild(toastEl);
-      }
+      const toastEl = ensureToast();
       toastEl.textContent = msg;
       toastEl.classList.add('is-show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toastEl.classList.remove('is-show');
       }, 2400);
-    },
-
-    setupToastContainer() {
-      if (!document.getElementById('toast')) {
-        const t = document.createElement('div');
-        t.id = 'toast';
-        t.className = 'toast';
-        document.body.appendChild(t);
-      }
     },
 
     setupMotionToggle() {
@@ -193,7 +191,7 @@
           }).format(now);
           clockEl.textContent = `Bengaluru · ${fmt} IST`;
         } catch (e) {
-          clockEl.textContent = 'Bengaluru · 17:04 IST';
+          clockEl.textContent = 'Bengaluru · IST';
         }
       };
       update();
@@ -241,7 +239,15 @@
         { label: 'Open Instagram', sub: 'Link', run: () => window.open(CONTENT.meta.links.instagram, '_blank', 'noopener') },
         { label: 'Open LinkedIn', sub: 'Link', run: () => window.open(CONTENT.meta.links.linkedin, '_blank', 'noopener') },
         { label: 'Open X (Twitter)', sub: 'Link', run: () => window.open(CONTENT.meta.links.x, '_blank', 'noopener') },
-        { label: 'Copy Email Address', sub: 'Action', run: () => { navigator.clipboard.writeText(CONTENT.meta.email); Extras.toast('Email copied ✓'); } },
+        { label: 'Copy Email Address', sub: 'Action', run: () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(CONTENT.meta.email)
+              .then(() => Extras.toast('Email copied ✓'))
+              .catch(() => { location.href = `mailto:${CONTENT.meta.email}`; });
+          } else {
+            location.href = `mailto:${CONTENT.meta.email}`;
+          }
+        } },
         { label: 'Save Contact (.vcf)', sub: 'Action', run: () => window.Polish && Polish.vcard() },
         { label: 'Download CV', sub: 'Action', run: () => {
           const link = document.getElementById('cvLink');
@@ -368,7 +374,7 @@
           e.preventDefault(); e.stopPropagation();
           if (e.repeat) return;
           palette.classList.contains('is-open') ? close() : open();
-        } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+        } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !isEditable(document.activeElement)) {
           e.preventDefault();
           open();
         }
@@ -383,7 +389,7 @@
 
     setupKeyboardShortcuts() {
       window.addEventListener('keydown', (e) => {
-        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
+        if (isEditable(document.activeElement)) return;
         if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
           const overlayOpen = document.querySelector('#modal.is-open, #palette.is-open, #lightbox.is-open, #menu.is-open, #terminalDrawer.is-open');
           if (overlayOpen) return;
@@ -432,10 +438,9 @@
       window.addEventListener('load', sync);
     },
 
-    afterIntro(how) {
+    afterIntro() {
       this.setupRolodexHeadings();
       this.fetchLiveStats();
-      this.setupIdleCompanions();
     },
 
     fetchLiveStats() {
@@ -525,10 +530,7 @@
             saveCache();
           }
         }).catch(() => {});
-    },
-
-    /* idle companions removed on purpose: cursors standing around the pointer looked messy */
-    setupIdleCompanions() {}
+    }
   };
 
   window.Extras = Extras;
