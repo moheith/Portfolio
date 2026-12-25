@@ -4,6 +4,11 @@
 (() => {
   'use strict';
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ollamaPulls = () => {
+    const el = document.querySelector('.hl[href="https://ollama.com/moheith"] .hl__val');
+    const live = el && el.textContent.trim();
+    return esc(live || '259+');
+  };
 
   const COMMANDS = {
     help: {
@@ -34,7 +39,7 @@
   <div class="term__title">MOHIETH MAYURA S Y</div>
   <div class="term__meta">Full Stack Developer & Systems Designer — Bengaluru, India (UTC+05:30)</div>
   <p>Creative engineer specializing in production-grade AI applications, full-stack systems, WebRTC real-time voice pipelines, and interactive UI/UX.</p>
-  <p>Creator of <strong>Yulya</strong> (Discord AI Companion & Ecosystem with 259+ pulls on Ollama), <strong>Yulya Studio</strong> (in-browser AI game studio), and <strong>Learnexa 2.0</strong>.</p>
+  <p>Creator of <strong>Yulya</strong> (Discord AI Companion & Ecosystem with ${ollamaPulls()} pulls on Ollama), <strong>Yulya Studio</strong> (in-browser AI game studio), and <strong>Learnexa 2.0</strong>.</p>
   <div class="term__status">● STATUS: Open for high-impact software engineering roles & technical contracts.</div>
 </div>`
     },
@@ -122,7 +127,7 @@
     <p>• <strong>Yulya (Discord AI Companion & Ecosystem):</strong> Engineered real-time WebRTC audio voice system, multi-persona neural memory, and simulated in-server crypto economy serving thousands of community messages.</p>
     <p>• <strong>Yulya Studio:</strong> Architected browser-based game engine utilizing React, TypeScript, and FastAPI with in-browser sandboxed simulation and public remix gallery.</p>
     <p>• <strong>Learnexa 2.0:</strong> Implemented TF-IDF mathematical vector recommendation algorithms in Flask and Next.js for peer skill discovery.</p>
-    <p>• <strong>Yulya Language Models:</strong> Fine-tuned 8 conversational models across Qwen2.5 and Llama 3.x architectures published on Hugging Face and Ollama with 259+ pulls.</p>
+    <p>• <strong>Yulya Language Models:</strong> Fine-tuned 8 conversational models across Qwen2.5 and Llama 3.x architectures published on Hugging Face and Ollama with ${ollamaPulls()} pulls.</p>
   </div>
   <div class="term__resume-sec">
     <strong>EDUCATION</strong>
@@ -245,7 +250,7 @@
 <div class="term__box">
   <div class="term__title">YULYA ECOSYSTEM TELEMETRY</div>
   <p>• Status: OPERATIONAL · Live at https://discord.yulya.me</p>
-  <p>• Models: 8 conversational fine-tunes published on Hugging Face & Ollama (259+ pulls)</p>
+  <p>• Models: 8 conversational fine-tunes published on Hugging Face & Ollama (${ollamaPulls()} pulls)</p>
   <p>• Voice Pipeline: WebRTC full-duplex low-latency audio stream</p>
   <p>• Vision: Multimodal document and video processing engine</p>
 </div>`
@@ -353,7 +358,8 @@
 
       const input = document.getElementById('termInput');
       if (input) {
-        setTimeout(() => input.focus(), 80);
+        clearTimeout(this._focusT);
+        this._focusT = setTimeout(() => { if (this.isOpen) input.focus(); }, 80);
       }
 
       if (window.SoundFX) SoundFX.playModalOpen();
@@ -365,6 +371,7 @@
       if (!el) return;
       if (!this.isOpen) return;
       this.isOpen = false;
+      clearTimeout(this._focusT);
       el.classList.remove('is-open');
       el.setAttribute('aria-hidden', 'true');
       el.setAttribute('inert', '');
@@ -485,9 +492,8 @@
               this.historyIndex = this.history.length;
               input.value = '';
             }
-          } else if (e.key === 'Tab') {
-            e.preventDefault();
-            // Autocomplete commands & project slugs
+          } else if (e.key === 'Tab' && !e.shiftKey) {
+            // Autocomplete commands & project slugs; leave Tab free to cycle focus when input is empty or unmatched
             const rawVal = input.value;
             const current = rawVal.trim().toLowerCase();
             if (!current) return;
@@ -495,12 +501,13 @@
               const part = current.slice(8).trim();
               const list = (typeof CONTENT !== 'undefined' && Array.isArray(CONTENT.projects)) ? CONTENT.projects : [];
               const pm = list.find(x => x.slug.startsWith(part));
-              if (pm) input.value = 'project ' + pm.slug;
+              if (pm) { e.preventDefault(); input.value = 'project ' + pm.slug; }
               return;
             }
             const names = [...Object.keys(COMMANDS), 'project'];
             const match = names.find(c => c.startsWith(current));
             if (match) {
+              e.preventDefault();
               input.value = match + (match === 'project' ? ' ' : '');
             }
           }
@@ -534,12 +541,16 @@
           e.preventDefault();
           this.close();
         } else if (e.key === 'Tab' && this.isOpen) {
+          if (e.defaultPrevented) return;
           const f = [...drawer.querySelectorAll('button, input')].filter((x) => x.offsetParent !== null);
           if (!f.length) return;
           const first = f[0], last = f[f.length - 1];
           if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
           else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        } else if ((e.key === '`' || e.key === '~') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !document.activeElement.isContentEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        } else if ((e.key === '`' || e.key === '~') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const active = document.activeElement;
+          if (active && (['INPUT', 'TEXTAREA'].includes(active.tagName) || active.isContentEditable)) return;
+          if (!this.isOpen && (document.documentElement.classList.contains('is-building') || document.querySelector('#modal.is-open, #palette.is-open, #lightbox.is-open, #menu.is-open'))) return;
           e.preventDefault();
           this.toggle();
         }

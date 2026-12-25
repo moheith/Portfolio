@@ -11,6 +11,8 @@
   };
 
   const isEditable = (el) => !!el && (['INPUT', 'TEXTAREA'].includes(el.tagName) || el.isContentEditable);
+  const safeGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
   const ensureToast = () => {
     let el = document.getElementById('toast');
@@ -64,14 +66,14 @@
         const isOff = document.documentElement.getAttribute('data-motion') === 'off';
         if (isOff) {
           document.documentElement.setAttribute('data-motion', 'on');
-          localStorage.setItem('motion', 'on');
+          safeSet('motion', 'on');
           updateUI(false);
           if (window.SiteCursor && SiteCursor.enable) SiteCursor.enable();
           window.dispatchEvent(new CustomEvent('portfolio:motion', { detail: { off: false } }));
           this.toast('Motion on — reload to replay the intro');
         } else {
           document.documentElement.setAttribute('data-motion', 'off');
-          localStorage.setItem('motion', 'off');
+          safeSet('motion', 'off');
           updateUI(true);
           if (window.SiteCursor && SiteCursor.disable) SiteCursor.disable();
           if (window.Swarm && window.Swarm.state !== 'live' && window.Swarm.state !== 'idle' && window.Swarm.state !== 'abort') {
@@ -101,7 +103,7 @@
         root.style.setProperty('--accent', p.accent);
         root.style.setProperty('--btn', p.btn);
         root.style.setProperty('--guide', p.guide);
-        localStorage.setItem('accent', val);
+        safeSet('accent', val);
 
         dots.forEach(d => {
           const acc = d.getAttribute('data-accent');
@@ -116,7 +118,7 @@
         });
       });
 
-      const saved = localStorage.getItem('accent') || '#ff3b30';
+      const saved = safeGet('accent') || '#ff3b30';
       applyAccent(saved);
     },
 

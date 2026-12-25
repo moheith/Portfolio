@@ -156,7 +156,16 @@
         }
       };
 
-      const update = () => {
+      const syncUnderline = (id) => {
+        if (!id || !navLinksContainer) return;
+        const m = linkMetrics.get(id);
+        if (m && m.w > 0) {
+          navLinksContainer.style.setProperty('--ul-x', `${m.x}px`);
+          navLinksContainer.style.setProperty('--ul-w', `${m.w}px`);
+        }
+      };
+
+      const update = (forceUnderline = false) => {
         const scrollY = window.scrollY;
         const progress = maxDocScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxDocScroll)) : 0;
 
@@ -186,11 +195,9 @@
             navLinks.forEach(link => {
               link.classList.toggle('is-active', link.getAttribute('data-spy') === currentId);
             });
-            const m = linkMetrics.get(currentId);
-            if (m && navLinksContainer) {
-              navLinksContainer.style.setProperty('--ul-x', `${m.x}px`);
-              navLinksContainer.style.setProperty('--ul-w', `${m.w}px`);
-            }
+            syncUnderline(currentId);
+          } else if (forceUnderline) {
+            syncUnderline(currentId);
           }
         }
 
@@ -208,12 +215,12 @@
       let resizeTimer = 0;
       const scheduleMeasure = () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => { measureAll(); update(); }, 100);
+        resizeTimer = setTimeout(() => { measureAll(); update(true); }, 100);
       };
 
       window.addEventListener('scroll', scheduleUpdate, { passive: true });
       window.addEventListener('resize', scheduleMeasure, { passive: true });
-      window.addEventListener('portfolio:ready', () => { measureAll(); update(); });
+      window.addEventListener('portfolio:ready', () => { measureAll(); update(true); });
       if ('ResizeObserver' in window) {
         let roFirst = true;
         new ResizeObserver(() => {
@@ -223,10 +230,10 @@
         }).observe(document.body);
       }
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => { measureAll(); update(); });
+        document.fonts.ready.then(() => { measureAll(); update(true); });
       }
       measureAll();
-      setTimeout(() => { measureAll(); update(); }, 200);
+      setTimeout(() => { measureAll(); update(true); }, 200);
     },
 
     setupAnchors() {
@@ -274,6 +281,10 @@
       menu.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => closeMenu(false));
       });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 860 && menu.classList.contains('is-open')) closeMenu(false);
+      }, { passive: true });
 
       window.addEventListener('keydown', (e) => {
         if (!menu.classList.contains('is-open')) return;

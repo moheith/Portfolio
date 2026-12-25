@@ -44,16 +44,6 @@
         }, { passive: true });
         document.documentElement.addEventListener('mouseleave', () => { curVisible = false; });
 
-        window.addEventListener('mousedown', () => {
-          if (!enabled || !cur) return;
-          cur.classList.add('is-click');
-        }, { passive: true });
-
-        window.addEventListener('mouseup', () => {
-          if (!enabled || !cur) return;
-          cur.classList.remove('is-click');
-        }, { passive: true });
-
         this.setupMagnetics();
       }
     },
@@ -63,7 +53,7 @@
       curVisible = false;
       document.documentElement.classList.remove('has-cursor');
       const d = dot();
-      if (d) { d.classList.add('is-away'); d.classList.remove('is-click'); }
+      if (d) d.classList.add('is-away');
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       for (let i = 0; i < resetMagnetics.length; i++) resetMagnetics[i]();
     },

@@ -5,10 +5,14 @@
   let touched = false;
   let demoPlayed = false;
   let cachedRect = null;
+  let cachedW = 0;
   let cmpEl = null, lineEl = null, handleEl = null;
 
   const updateRect = () => {
-    if (cmpEl) cachedRect = cmpEl.getBoundingClientRect();
+    if (cmpEl) {
+      cachedRect = cmpEl.getBoundingClientRect();
+      cachedW = cmpEl.clientWidth;
+    }
   };
 
   const Compare = {
@@ -103,7 +107,7 @@
       if (!cmpEl) return;
       const clamped = Math.min(100, Math.max(0, pct));
       cmpEl.style.setProperty('--pos', `${clamped}%`);
-      const w = (cachedRect && cachedRect.width) || cmpEl.clientWidth;
+      const w = cachedW || cmpEl.clientWidth;
       if (w > 0) {
         const tx = ((clamped / 100) * w).toFixed(2);
         const tf = `translate3d(${tx}px, 0, 0)`;

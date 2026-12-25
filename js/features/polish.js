@@ -59,9 +59,12 @@ const Polish = (() => {
     const modal = document.getElementById('modal'); if (!modal) return;
     new MutationObserver(() => { if (modal.classList.contains('is-open')) decorateModal(modal); }).observe(modal, { childList: true, attributes: true, attributeFilter: ['class'] });
     window.addEventListener('keydown', (e) => {
-      if (!modal.classList.contains('is-open')) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      if (!modal.classList.contains('is-open') || e.defaultPrevented) return;
+      if (document.querySelector('#palette.is-open, #terminalDrawer.is-open, #lightbox.is-open')) return;
+      const active = document.activeElement;
+      const inField = !!active && (['INPUT', 'TEXTAREA'].includes(active.tagName) || active.isContentEditable);
+      if (e.key === 'ArrowRight' && !inField) { e.preventDefault(); step(1); }
+      else if (e.key === 'ArrowLeft' && !inField) { e.preventDefault(); step(-1); }
       else if (e.key === 'Tab') {
         const f = [...modal.querySelectorAll('a[href],button:not([disabled])')].filter((x) => x.offsetParent !== null);
         if (!f.length) return; const first = f[0], last = f[f.length - 1];
