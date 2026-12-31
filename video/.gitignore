@@ -1,9 +1,24 @@
-# Keep giant temporary frame caches and node_modules out of git!
-remotion/node_modules/
-remotion/build/
-blender/renders/
-blender/*.blend1
-captures/
-seq_*/
-*.wav
-*.flac
+# Video workspace ignores (keeps copyrighted refs, raw frame caches, node_modules, and giant binaries out of GitHub)
+**/node_modules/
+**/build/
+**/renders/
+**/frames/
+**/captures/
+**/seq_*/
+**/media_cache/
+**/*.blend1
+**/*.wav
+**/*.flac
+
+# V1 untracked heavy intermediates
+V1/blender/studio.blend
+V1/remotion/public/media/
+
+# V2 downloaded third-party reference reels & copyrighted music (local-only, never push to public GitHub)
+V2/SaveInta*.mp4
+V2/youtube-video.mp4
+V2/refs/
+V2/audio/*.mp3
+V2/audio/*.m4a
+V2/blender/assets_cache/
+V2/blender/pc_setup_v2.blend

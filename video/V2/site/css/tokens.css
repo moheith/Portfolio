@@ -1,0 +1,150 @@
+/* css/tokens.css — design tokens only. Every colour, font, spacing, and z-index comes from here. */
+:root {
+  /* surfaces */
+  --bg: #07070a;
+  --bg-2: #0d0d11;
+  --surface: #121216;
+  --surface-2: #18181e;
+  --line: rgba(255, 255, 255, .07);
+  --line-strong: rgba(255, 255, 255, .16);
+
+  /* text */
+  --text: #f5f5f7;
+  --text-2: rgba(245, 245, 247, .82);
+  --muted: #a1a1ae;
+  --dim: #8a8a98;
+
+  /* brand accent (default: crimson — html[data-accent] swaps the entire palette atomically) */
+  --red: #ff3b30;
+  --red-deep: #c8231f;
+  --accent: #ff4d5a;
+  --btn: #d92d20;
+  --red-rgb: 255, 59, 48;
+  --red-deep-rgb: 200, 35, 31;
+  --accent-rgb: 255, 77, 90;
+  --btn-rgb: 217, 45, 32;
+  --red-soft: #ff6b57;
+  --red-hover: #f7584e;
+  --red-dark: rgba(70, 10, 10, .85);
+  --red-surface: #2a1114;
+  --red-poster-bg: #19090b;
+  --red-aura-strong: #5a0f12;
+  --red-proof-rgb: 120, 20, 30;
+  --red-skip-top: #ef3b30;
+  --red-skip-bot: #d1251b;
+  --red-skip-top-h: #ff4a3f;
+  --red-skip-bot-h: #df2b20;
+  --red-border-soft: 255, 130, 120;
+  --red-muted-fg: #fda4af;
+
+  /* swarm / build-UI colours */
+  --blue: #2f8cff;
+  --blue-pill: #0d99ff;
+  --blue-fill: rgba(70, 95, 130, .85);
+  --guide: #ff4d2d;
+  --guide-rgb: 255, 77, 45;
+
+  /* typography */
+  --f-display: 'Anton', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --f-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-ui: 'Inter', system-ui, sans-serif;
+  --f-mono: ui-monospace, 'Cascadia Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --f-script: 'Nothing You Could Do', cursive;
+
+  /* layout & motion */
+  --nav-h: 64px;
+  --pad: clamp(20px, 4vw, 64px);
+  --maxw: 1440px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+
+  /* z-index scale */
+  --z-hero-word: 1;
+  --z-hero-photo: 2;
+  --z-hero-text: 3;
+  --z-grain: 40;
+  --z-playhead: 45;
+  --z-nav: 50;
+  --z-modal: 80;
+  --z-palette: 1100;
+  --z-swarm: 9999;
+  --z-cursor: 2147483000;
+}
+
+/* Alternate accent themes (single source of truth — zero flash-of-red on reload) */
+html[data-accent="blue"] {
+  --red: #3b82ff;
+  --red-deep: #1d4ed8;
+  --accent: #60a5fa;
+  --btn: #2563eb;
+  --guide: #38bdf8;
+  --guide-rgb: 56, 189, 248;
+  --red-rgb: 59, 130, 255;
+  --red-deep-rgb: 29, 78, 216;
+  --accent-rgb: 96, 165, 250;
+  --btn-rgb: 37, 99, 235;
+  --red-soft: #7cc4ff;
+  --red-hover: #60a5fa;
+  --red-dark: rgba(10, 28, 72, .85);
+  --red-surface: #0e1a32;
+  --red-poster-bg: #081226;
+  --red-aura-strong: #123478;
+  --red-proof-rgb: 20, 52, 120;
+  --red-skip-top: #3b82ff;
+  --red-skip-bot: #1d4ed8;
+  --red-skip-top-h: #60a5fa;
+  --red-skip-bot-h: #2563eb;
+  --red-border-soft: 147, 197, 253;
+  --red-muted-fg: #93c5fd;
+}
+
+html[data-accent="violet"] {
+  --red: #8b5cf6;
+  --red-deep: #6d28d9;
+  --accent: #a78bfa;
+  --btn: #7c3aed;
+  --guide: #c084fc;
+  --guide-rgb: 192, 132, 252;
+  --red-rgb: 139, 92, 246;
+  --red-deep-rgb: 109, 40, 217;
+  --accent-rgb: 167, 139, 250;
+  --btn-rgb: 124, 58, 237;
+  --red-soft: #c4b5fd;
+  --red-hover: #a78bfa;
+  --red-dark: rgba(34, 14, 72, .85);
+  --red-surface: #1b1132;
+  --red-poster-bg: #120922;
+  --red-aura-strong: #3e1b86;
+  --red-proof-rgb: 66, 28, 130;
+  --red-skip-top: #8b5cf6;
+  --red-skip-bot: #6d28d9;
+  --red-skip-top-h: #a78bfa;
+  --red-skip-bot-h: #7c3aed;
+  --red-border-soft: 196, 181, 253;
+  --red-muted-fg: #c4b5fd;
+}
+
+html[data-accent="amber"] {
+  --red: #f59e0b;
+  --red-deep: #b45309;
+  --accent: #fbbf24;
+  --btn: #b45309;
+  --guide: #fcd34d;
+  --guide-rgb: 252, 211, 77;
+  --red-rgb: 245, 158, 11;
+  --red-deep-rgb: 180, 83, 9;
+  --accent-rgb: 251, 191, 36;
+  --btn-rgb: 180, 83, 9;
+  --red-soft: #fde047;
+  --red-hover: #d97706;
+  --red-dark: rgba(70, 38, 6, .85);
+  --red-surface: #291c0b;
+  --red-poster-bg: #1a1106;
+  --red-aura-strong: #703e06;
+  --red-proof-rgb: 120, 68, 14;
+  --red-skip-top: #d97706;
+  --red-skip-bot: #b45309;
+  --red-skip-top-h: #f59e0b;
+  --red-skip-bot-h: #d97706;
+  --red-border-soft: 253, 224, 71;
+  --red-muted-fg: #fde68a;
+}
