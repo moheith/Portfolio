@@ -1,0 +1,9 @@
+# Keep giant temporary frame caches and node_modules out of git!
+remotion/node_modules/
+remotion/build/
+blender/renders/
+blender/*.blend1
+captures/
+seq_*/
+*.wav
+*.flac
