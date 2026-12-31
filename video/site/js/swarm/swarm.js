@@ -707,6 +707,7 @@
       if (S.camSec !== S.camIdx) { S.camSec = S.camIdx; S.camMax = -1; }
       if (target < S.camMax) target = S.camMax; else S.camMax = target;
     }
+    if (location.search.includes('heroLock')) { S.lockedY = 0; return; }
     target = clamp(target, 0, Math.max(0, _docScrollMax));
     const curY = S.lockedY != null ? S.lockedY : scrollY;
     const d = target - curY;

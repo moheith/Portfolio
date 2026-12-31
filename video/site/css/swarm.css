@@ -1,6 +1,11 @@
 /* css/swarm.css — everything for the Agent Swarm build intro.
    Colours come from tokens.css (--blue, --blue-pill, --blue-fill, --guide, --hud-bg, --a1..--a8). */
 
+/* video-branch film mode: hide bottom dock HUD, scrollbars & floating buttons for clean cinema captures */
+#sw-hud, #toTop, #toast, .grain { display: none !important; }
+::-webkit-scrollbar { display: none !important; }
+html, body { scrollbar-width: none !important; }
+
 /* ---------- 1. THE LAYER GATE (the heart of the effect) ---------- */
 html.is-building [data-layer]:not(.is-built){visibility:hidden}
 /* a built child must show even when its (card/shape) parent is still hidden */
