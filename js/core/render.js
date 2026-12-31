@@ -198,10 +198,14 @@ const Render = (() => {
 
   function cards(list = CONTENT.projects) {
     const host = $('#cards');
-    host.innerHTML = list.map((p) => `
-      <div class="card" data-layer="card" data-slug="${p.slug}" tabindex="0" role="button" aria-label="View project: ${esc(p.title)}">
+    host.innerHTML = list.map((p) => {
+      const srcset = p.img && /\/card\.webp$/.test(p.img)
+        ? ` srcset="${p.img.replace(/\/card\.webp$/, '')}/card-480.webp 480w, ${p.img.replace(/\/card\.webp$/, '')}/card-640.webp 640w, ${p.img} 960w" sizes="(max-width: 640px) 85vw, (max-width: 1024px) 46vw, 420px"`
+        : '';
+      return `
+      <div class="card" data-layer="card" data-slug="${p.slug}" tabindex="0" role="button">
         <div class="card__media" data-layer="image">
-          ${p.img ? `<img class="card__img" src="${p.img}" alt="" width="960" height="540" loading="lazy" decoding="async">` : posterHTML(p)}
+          ${p.img ? `<img class="card__img" src="${p.img}"${srcset} alt="" width="960" height="540" loading="lazy" decoding="async">` : posterHTML(p)}
           <span class="card__tag" data-layer="chip">${esc(p.tag)}</span>
         </div>
         <div class="card__row">
@@ -212,7 +216,8 @@ const Render = (() => {
           </div>
           <span class="card__arrow" data-layer="icon" aria-hidden="true">↗</span>
         </div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
     const c = $('#seeAllLabel'); if (c) c.textContent = `SEE ALL (${list.length}) •`;
   }
 

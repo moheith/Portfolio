@@ -64,7 +64,7 @@
       });
 
       const initialActive = document.querySelector('.tab.is-active') || tabs[0];
-      if (initialActive) updateUnderline(initialActive);
+      if (initialActive) requestAnimationFrame(() => updateUnderline(initialActive));
       window.addEventListener('resize', () => {
         const active = document.querySelector('.tab.is-active');
         if (active) updateUnderline(active);
@@ -355,7 +355,7 @@
       };
       this.sliderRefresh = refresh;
       if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => { if (!busy) refresh(false); }); ro.observe(slider); ro.observe(track); }
-      refresh(false);
+      requestAnimationFrame(() => refresh(false));
     },
 
     wireCardClicks() {
@@ -472,6 +472,7 @@
         : '';
 
       const stackChips = (p.stack || '').split('·').map(s => `<span>${Render.esc(s.trim())}</span>`).join('');
+      const eyebrow = [...new Map(`${p.meta || ''} · ${p.tag || ''}`.split('·').map(s => s.trim()).filter(Boolean).map(s => [s.toUpperCase(), s])).values()].join(' · ');
 
       modal.innerHTML = `
         <div class="modal__backdrop" aria-hidden="true"></div>
@@ -479,7 +480,7 @@
           <button class="modal__close" type="button" aria-label="Close modal">✕</button>
           <div class="modal__media${gallery ? ' modal__media--gal' : ''}">${mediaHtml}</div>
           <div class="modal__content">
-            <span class="modal__meta">${Render.esc(p.meta)} · ${Render.esc(p.tag || '')}</span>
+            <span class="modal__meta">${Render.esc(eyebrow)}</span>
             <h2 class="modal__title" id="modalTitle">${Render.esc(p.title)}</h2>
             <p class="modal__desc">${Render.esc(p.desc || '')}</p>
             <div class="modal__stack">${stackChips}</div>
@@ -570,9 +571,9 @@
       row.style.width = 'max-content';
 
       let pos = 0;
-      let halfWidth = row.scrollWidth / 2;
+      let halfWidth = 0;
       let isPaused = false;
-      let isVisible = true;
+      let isVisible = !('IntersectionObserver' in window);
       let rafId = 0;
       const speed = 40; // px per second
       let lastTime = 0;
@@ -581,7 +582,7 @@
         (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ||
         document.documentElement.classList.contains('is-building');
 
-      const measure = () => { halfWidth = row.scrollWidth / 2; };
+      const measure = () => { if (isVisible) halfWidth = row.scrollWidth / 2; };
       if ('ResizeObserver' in window) new ResizeObserver(measure).observe(row);
 
       const animate = (now) => {
@@ -620,9 +621,10 @@
         new IntersectionObserver((entries) => {
           isVisible = entries.some(e => e.isIntersecting);
           sync();
-        }, { threshold: 0.01 }).observe(host);
+        }, { rootMargin: '200px 0px', threshold: 0.01 }).observe(host);
+      } else {
+        requestAnimationFrame(sync);
       }
-      sync();
     }
   };
 

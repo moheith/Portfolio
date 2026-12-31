@@ -5,7 +5,7 @@
   <!-- Canonical Homepage with Complete Image Sitemap (33 verified assets) -->
   <url>
     <loc>https://moheith.tech/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
 
@@ -191,66 +191,17 @@
     </image:image>
   </url>
 
-  <!-- Direct Markdown Site Mirror (llmstxt.org v2 convention) -->
-  <url>
-    <loc>https://moheith.tech/index.html.md</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- AI & LLM Knowledge Endpoints -->
-  <url>
-    <loc>https://moheith.tech/llms.txt</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://moheith.tech/llms-full.txt</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://moheith.tech/portfolio.json</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://moheith.tech/feed.xml</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://moheith.tech/ai.txt</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Resume / CV Document -->
+  <!-- Resume / CV Document (indexable in Google Search) -->
   <url>
     <loc>https://moheith.tech/assets/Mayura-CV.pdf</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- Attribution & Security Metadata -->
-  <url>
-    <loc>https://moheith.tech/humans.txt</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://moheith.tech/.well-known/security.txt</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <!-- Machine-readable helper endpoints (llms.txt, llms-full.txt, index.html.md, portfolio.json,
+       feed.xml, ai.txt, humans.txt, .well-known/security.txt) are intentionally excluded from
+       sitemap.xml per Google Search Central guidelines so GSC only tracks indexable pages/PDFs.
+       They remain linked via <link rel="alternate">, robots.txt, ai.txt, and humans.txt. -->
 
 </urlset>

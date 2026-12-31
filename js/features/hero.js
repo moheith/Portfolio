@@ -12,7 +12,6 @@
 
   const Hero = {
     init() {
-      this.fit();
       window.addEventListener('resize', () => {
         clearTimeout(this._resizeTimer);
         this._resizeTimer = setTimeout(() => this.fit(), 100);
@@ -34,34 +33,25 @@
     fit() {
       const giant = document.getElementById('giant');
       if (!giant) return;
+      const echo = document.querySelector('.hero__giant-echo');
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const isPhoneLand = vw <= 960 && vh <= 520;
       const isStacked = vw <= 960 && !isPhoneLand;
       const targetWidth = isStacked ? (vw * 0.96) : Math.min(vw * 0.94, 1680);
 
-      // Measure intrinsic text width in 1-2 passes instead of a 14-step binary-search reflow loop
-      const prevW = giant.style.width;
-      const prevMW = giant.style.maxWidth;
-      giant.style.width = 'max-content';
-      giant.style.maxWidth = 'none';
-      const probe = 100;
-      giant.style.fontSize = `${probe}px`;
-      const probeW = giant.getBoundingClientRect().width;
-      let best = probeW > 0 ? (probe * targetWidth) / probeW : 32;
-      best = Math.max(32, Math.min(640, best));
-      if (isPhoneLand) best = Math.min(best, 140);
-      giant.style.fontSize = `${Math.floor(best)}px`;
-      const checkW = giant.getBoundingClientRect().width;
-      if (checkW > targetWidth && checkW > 0) {
-        best = Math.max(32, best * (targetWidth / checkW));
-        giant.style.fontSize = `${Math.floor(best)}px`;
+      // CSS sizes #giant & echo accurately on frame 0 (zero CLS, zero boot reflow).
+      // Only override inline font-size if rendered text ever overflows targetWidth (e.g. fallback font or zoom).
+      giant.style.fontSize = '';
+      if (echo) echo.style.fontSize = '';
+      const curW = giant.scrollWidth;
+      if (curW > targetWidth + 1 && curW > 0) {
+        const curFs = parseFloat(getComputedStyle(giant).fontSize) || 100;
+        let next = Math.max(32, Math.min(640, curFs * (targetWidth / curW)));
+        if (isPhoneLand) next = Math.min(next, 140);
+        giant.style.fontSize = `${Math.floor(next)}px`;
+        if (echo) echo.style.fontSize = `${Math.floor(next * 0.96)}px`;
       }
-      giant.style.width = prevW;
-      giant.style.maxWidth = prevMW;
-
-      const echo = document.querySelector('.hero__giant-echo');
-      if (echo) echo.style.fontSize = `${Math.floor(best * 0.96)}px`;
       const photo = document.querySelector('.hero__photo');
       if (photo && vw <= 960) photo.style.transform = '';
       if (giant && vw <= 960) giant.style.transform = '';

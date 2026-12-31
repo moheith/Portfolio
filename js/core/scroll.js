@@ -26,28 +26,31 @@
     }
   }
 
+  const ensureLenis = () => {
+    if (lenisInstance || typeof window.Lenis === 'undefined') return lenisInstance;
+    if (document.documentElement.getAttribute('data-motion') === 'off') return null;
+    try {
+      lenisInstance = new Lenis({
+        lerp: 0.09,
+        smoothWheel: true
+      });
+      const wake = () => wakeLenis(1200);
+      window.addEventListener('wheel', wake, { passive: true });
+      window.addEventListener('touchstart', wake, { passive: true });
+      window.addEventListener('touchmove', wake, { passive: true });
+      window.addEventListener('keydown', wake, { passive: true });
+      window.addEventListener('resize', () => wakeLenis(600), { passive: true });
+      window.addEventListener('scroll', () => wakeLenis(600), { passive: true });
+      wakeLenis(400);
+    } catch (e) {
+      console.warn('[Scroll] Lenis init failed, using native:', e);
+    }
+    return lenisInstance;
+  };
+
   const Scroll = {
     init() {
-      // 1. Initialize Lenis on a lazy rAF loop (stops completely when idle/stopped)
-      if (typeof window.Lenis !== 'undefined') {
-        try {
-          lenisInstance = new Lenis({
-            lerp: 0.09,
-            smoothWheel: true
-          });
-          const wake = () => wakeLenis(1200);
-          window.addEventListener('wheel', wake, { passive: true });
-          window.addEventListener('touchstart', wake, { passive: true });
-          window.addEventListener('touchmove', wake, { passive: true });
-          window.addEventListener('keydown', wake, { passive: true });
-          window.addEventListener('resize', () => wakeLenis(600), { passive: true });
-          window.addEventListener('scroll', () => wakeLenis(600), { passive: true });
-          wakeLenis(400);
-        } catch (e) {
-          console.warn('[Scroll] Lenis init failed, using native:', e);
-        }
-      }
-
+      // Lenis is instantiated lazily in start() so bots, Lighthouse, and reduced-motion never pay its boot layout cost.
       this.setupSpyAndPlayhead();
       this.setupAnchors();
       this.setupMenu();
@@ -55,8 +58,9 @@
 
     start() {
       isStopped = false;
-      if (lenisInstance) {
-        try { lenisInstance.start(); wakeLenis(600); } catch (e) {}
+      const inst = ensureLenis();
+      if (inst) {
+        try { inst.start(); wakeLenis(600); } catch (e) {}
       }
     },
 
@@ -222,7 +226,12 @@
 
       window.addEventListener('scroll', scheduleUpdate, { passive: true });
       window.addEventListener('resize', scheduleMeasure, { passive: true });
-      window.addEventListener('portfolio:ready', () => { measureAll(); update(true); });
+      let readyMeasureDone = false;
+      window.addEventListener('portfolio:ready', () => {
+        if (readyMeasureDone) return;
+        readyMeasureDone = true;
+        scheduleMeasure();
+      });
       if ('ResizeObserver' in window) {
         let roFirst = true;
         new ResizeObserver(() => {
@@ -234,9 +243,7 @@
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => { measureAll(); update(true); });
       }
-      measureAll();
-      update(true);
-      setTimeout(() => { measureAll(); update(true); }, 200);
+      requestAnimationFrame(() => { measureAll(); update(true); });
     },
 
     setupAnchors() {
@@ -261,6 +268,7 @@
       if (!burger || !menu) return;
 
       function openMenu() {
+        document.documentElement.classList.add('menu-open');
         burger.setAttribute('aria-expanded', 'true');
         burger.setAttribute('aria-label', 'Close menu');
         menu.classList.add('is-open');
@@ -269,6 +277,7 @@
         if (firstLink) firstLink.focus({ preventScroll: true });
       }
       function closeMenu(restoreFocus = false) {
+        document.documentElement.classList.remove('menu-open');
         burger.setAttribute('aria-expanded', 'false');
         burger.setAttribute('aria-label', 'Open menu');
         menu.classList.remove('is-open');
@@ -324,19 +333,35 @@
       const stepNodes = [...document.querySelectorAll('.step__node')];
       let pBox = null, jBox = null, nodeTops = [];
       let lastP = -1, lastJ = -1;
+      let pNear = !('IntersectionObserver' in window);
+      let jNear = !('IntersectionObserver' in window);
 
       this._remeasure = () => {
         const sy = window.scrollY;
-        if (processSpine && processSpine.parentElement) {
+        if (pNear && processSpine && processSpine.parentElement) {
           const r = processSpine.parentElement.getBoundingClientRect();
           pBox = { top: r.top + sy, h: Math.max(1, r.height) };
+          nodeTops = stepNodes.map(n => n.getBoundingClientRect().top + sy);
         }
-        if (journeySpine && journeySpine.parentElement) {
+        if (jNear && journeySpine && journeySpine.parentElement) {
           const r = journeySpine.parentElement.getBoundingClientRect();
           jBox = { top: r.top + sy, h: Math.max(1, r.height) };
         }
-        nodeTops = stepNodes.map(n => n.getBoundingClientRect().top + sy);
       };
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          let dirty = false;
+          for (const en of entries) {
+            if (!en.isIntersecting) continue;
+            if (en.target.id === 'about' && !pNear) { pNear = true; dirty = true; obs.unobserve(en.target); }
+            if (en.target.id === 'journey' && !jNear) { jNear = true; dirty = true; obs.unobserve(en.target); }
+          }
+          if (dirty) { this._remeasure(); this._onScroll(window.scrollY, window.innerHeight); }
+        }, { rootMargin: '400px 0px' });
+        const ab = document.getElementById('about'); if (ab) obs.observe(ab);
+        const jn = document.getElementById('journey'); if (jn) obs.observe(jn);
+      }
 
       this._onScroll = (scrollY, vpH) => {
         if (pBox && processSpine) {
@@ -357,8 +382,10 @@
         }
       };
 
-      this._remeasure();
-      this._onScroll(window.scrollY, window.innerHeight);
+      requestAnimationFrame(() => {
+        this._remeasure();
+        this._onScroll(window.scrollY, window.innerHeight);
+      });
     }
   };
 

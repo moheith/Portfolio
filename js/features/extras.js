@@ -445,7 +445,9 @@
 
     afterIntro() {
       this.setupRolodexHeadings();
-      this.fetchLiveStats();
+      const run = () => this.fetchLiveStats();
+      if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 1500 });
+      else setTimeout(run, 400);
     },
 
     fetchLiveStats() {
@@ -477,64 +479,73 @@
         if (typeof s.ollamaPulls === 'number') applyMetric('.hl[href="https://ollama.com/moheith"] .hl__val', s.ollamaPulls, '+');
       };
 
-      // 1. Same-origin live snapshot refreshed every 6h by GitHub Actions (includes Ollama pulls without CORS issues)
-      fetch('assets/live-stats.json', { cache: 'no-cache' })
-        .then(r => (r.ok ? r.json() : null))
-        .then(applyStats)
-        .catch(() => {});
-
-      // 2. Real-time browser override for CORS-enabled APIs (cached 10 min in sessionStorage to respect rate limits)
-      const CACHE_KEY = 'portfolio_live_stats_v1';
-      try {
-        const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-        if (cached && Date.now() - cached.ts < 600000) {
-          applyStats(cached.data);
-          return;
-        }
-      } catch (e) {}
-
-      const live = {};
-      const saveCache = () => {
-        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: live })); } catch (e) {}
+      // 1. Same-origin live snapshot refreshed every 6h by GitHub Actions (includes Ollama pulls, zero CORS/rate-limit 403s)
+      const STALE_MS = 12 * 60 * 60 * 1000;
+      const isFresh = (s) => {
+        if (!s || !s.updatedAt) return false;
+        const ts = Date.parse(s.updatedAt);
+        return Number.isFinite(ts) && (Date.now() - ts) < STALE_MS;
       };
 
-      // Live GitHub public_repos
-      fetch('https://api.github.com/users/moheith')
-        .then(r => (r.ok ? r.json() : null))
-        .then(data => {
-          if (data && typeof data.public_repos === 'number') {
-            live.githubRepos = data.public_repos;
-            applyStats({ githubRepos: data.public_repos });
-            saveCache();
+      const fetchCorsFallback = () => {
+        // 2. Fallback to direct CORS APIs only when live-stats.json is missing or >12h stale (cached 10 min)
+        const CACHE_KEY = 'portfolio_live_stats_v1';
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+          if (cached && Date.now() - cached.ts < 600000) {
+            applyStats(cached.data);
+            return;
           }
-        }).catch(() => {});
+        } catch (e) {}
 
-      // Live Yulya Studio total commits via GitHub Link rel="last" header
-      fetch('https://api.github.com/repos/moheith/Studio/commits?per_page=1')
-        .then(r => {
-          if (!r.ok) return null;
-          const link = r.headers.get('link') || '';
-          const m = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
-          return m ? parseInt(m[1], 10) : r.json().then(a => (Array.isArray(a) ? a.length : null));
+        const live = {};
+        const saveCache = () => {
+          try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: live })); } catch (e) {}
+        };
+
+        fetch('https://api.github.com/users/moheith')
+          .then(r => (r.ok ? r.json() : null))
+          .then(data => {
+            if (data && typeof data.public_repos === 'number') {
+              live.githubRepos = data.public_repos;
+              applyStats({ githubRepos: data.public_repos });
+              saveCache();
+            }
+          }).catch(() => {});
+
+        fetch('https://api.github.com/repos/moheith/Studio/commits?per_page=1')
+          .then(r => {
+            if (!r.ok) return null;
+            const link = r.headers.get('link') || '';
+            const m = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
+            return m ? parseInt(m[1], 10) : r.json().then(a => (Array.isArray(a) ? a.length : null));
+          })
+          .then(commits => {
+            if (typeof commits === 'number' && commits > 0) {
+              live.studioCommits = commits;
+              applyStats({ studioCommits: commits });
+              saveCache();
+            }
+          }).catch(() => {});
+
+        fetch('https://huggingface.co/api/models?author=moheith')
+          .then(r => (r.ok ? r.json() : null))
+          .then(models => {
+            if (Array.isArray(models) && models.length > 0) {
+              live.hfModels = models.length;
+              applyStats({ hfModels: models.length });
+              saveCache();
+            }
+          }).catch(() => {});
+      };
+
+      fetch('assets/live-stats.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(s => {
+          if (s) applyStats(s);
+          if (!isFresh(s)) fetchCorsFallback();
         })
-        .then(commits => {
-          if (typeof commits === 'number' && commits > 0) {
-            live.studioCommits = commits;
-            applyStats({ studioCommits: commits });
-            saveCache();
-          }
-        }).catch(() => {});
-
-      // Live Hugging Face models count
-      fetch('https://huggingface.co/api/models?author=moheith')
-        .then(r => (r.ok ? r.json() : null))
-        .then(models => {
-          if (Array.isArray(models) && models.length > 0) {
-            live.hfModels = models.length;
-            applyStats({ hfModels: models.length });
-            saveCache();
-          }
-        }).catch(() => {});
+        .catch(() => fetchCorsFallback());
     }
   };
 

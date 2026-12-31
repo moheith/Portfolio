@@ -65,7 +65,7 @@ const CONTENT = {
       ],
       url: "https://huggingface.co/moheith", repo: "https://ollama.com/moheith", video: "" },
     { slug: "desktop-ai-companion", n: "05", title: "DESKTOP AI COMPANION", meta: "AI / DESKTOP", tag: "AI · JAVASCRIPT",
-      cats: ["AI / ML", "Full-Stack"], stack: "JavaScript", desc: "A desktop mate with AI memory.",
+      cats: ["AI / ML", "Full-Stack"], stack: "JavaScript", desc: "A desktop mate with AI memory, wake-word voice input, hold-to-talk, auto-stop on silence, and selectable Live2D mascots.",
       preview: "assets/img/work/desktop-ai-companion/preview.webp",
       img: "assets/img/work/desktop-ai-companion/card.webp",
       shots: [
@@ -95,7 +95,7 @@ const CONTENT = {
       desc: "Turns any text into a unique shareable link. Single file, no backend, no database.",
       preview: "assets/img/work/textlink/preview.webp", img: "assets/img/work/textlink/card.webp", url: "", repo: "https://github.com/moheith/Treasure", video: "" },
     { slug: "yulya-api", n: "09", title: "YULYA API", meta: "AI / BACKEND", tag: "AI · PYTHON",
-      cats: ["AI / ML", "Open Source"], stack: "Python", desc: "Generates unlimited embedding files.",
+      cats: ["AI / ML", "Open Source"], stack: "Python", desc: "Asynchronous Python FastAPI microservice for generating unlimited vector embedding files.",
       preview: "assets/img/work/yulya-api/preview.webp", img: "assets/img/work/yulya-api/card.webp", url: "", repo: "https://github.com/moheith/Yulya-API", video: "" },
     { slug: "graphic-design", n: "10", title: "GRAPHIC DESIGN — SELECTED WORKS", meta: "DESIGN", tag: "DESIGN",
       cats: ["Design"], stack: "Posters · Logos · Social · Krita", placeholder: true,

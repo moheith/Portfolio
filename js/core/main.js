@@ -62,7 +62,7 @@
       call('Hero', 'init');                                          // 2. fitText + static layout (needs fonts: re-run on fonts.ready)
       call('Work', 'init'); call('Compare', 'init'); call('Journey', 'init');
       call('Scroll', 'init'); call('SiteCursor', 'init'); call('Extras', 'init');
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => call('Hero', 'fit'));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(() => call('Hero', 'fit')));
     } catch (e) { console.error('[boot]', e); }
 
     wireSwarm();

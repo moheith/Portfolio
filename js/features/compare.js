@@ -22,8 +22,7 @@
       lineEl = document.getElementById('cmpLine');
       handleEl = document.getElementById('cmpHandle');
 
-      updateRect();
-      this.set(50);
+      cmpEl.style.setProperty('--pos', '50%');
       cmpEl.setAttribute('tabindex', '0');
       cmpEl.setAttribute('role', 'slider');
       cmpEl.setAttribute('aria-valuemin', '0');
@@ -31,14 +30,36 @@
       cmpEl.setAttribute('aria-valuenow', '50');
       cmpEl.setAttribute('aria-label', 'Compare wireframe and final UI');
 
+      let active = !('IntersectionObserver' in window);
+      const activate = () => {
+        if (active) return;
+        active = true;
+        updateRect();
+        const cur = parseFloat(cmpEl.getAttribute('aria-valuenow'));
+        this.set(Number.isFinite(cur) ? cur : 50);
+      };
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some(e => e.isIntersecting)) {
+            io.disconnect();
+            activate();
+          }
+        }, { rootMargin: '250px 0px' });
+        io.observe(cmpEl);
+      } else {
+        requestAnimationFrame(() => { updateRect(); this.set(50); });
+      }
+
       if ('ResizeObserver' in window) {
         new ResizeObserver(() => {
+          if (!active) return;
           updateRect();
           const cur = parseFloat(cmpEl.getAttribute('aria-valuenow'));
           this.set(Number.isFinite(cur) ? cur : 50);
         }).observe(cmpEl);
       } else {
-        window.addEventListener('resize', updateRect, { passive: true });
+        window.addEventListener('resize', () => { if (active) updateRect(); }, { passive: true });
       }
 
       let isDown = false;

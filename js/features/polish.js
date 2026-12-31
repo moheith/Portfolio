@@ -100,7 +100,7 @@ const Polish = (() => {
     }
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     if (typeof Swarm !== 'undefined' && Swarm.on) Swarm.on('state', upd);
-    upd();
+    requestAnimationFrame(upd);
   }
 
   /* ---------------------------------------------------------------- 4. away title */

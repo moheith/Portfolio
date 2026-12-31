@@ -24,6 +24,8 @@
   ];
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const ABORT = { abort: true };
+  const BASE_SPEED = 1.5; // real playback multiplier when displayed as "1x"
+  const effSpeed = () => S.speed * BASE_SPEED;
 
   const S = window.Swarm = {
     cfg: {
@@ -81,7 +83,7 @@
     const dtReal = Math.min(100, now - (lastNow || now)); lastNow = now;
     if (S.paused) return;
     S.real += dtReal;
-    const dt = dtReal * S.speed; S.t += dt;
+    const dt = dtReal * effSpeed(); S.t += dt;
     for (const k of [...tasks]) if (k(dt)) tasks.delete(k);
     for (const f of [...followers]) f(dt);
   }
@@ -257,7 +259,7 @@
     }
     setMode(m) { this.mode = m; this.el.dataset.mode = m; }
     draw() { this.el.style.transform = `translate(${this.x.toFixed(1)}px,${this.y.toFixed(1)}px) rotate(${this.mode === 'arrow' || this.mode === 'grab' ? this.rot.toFixed(1) : 0}deg)`; }
-    click() { Sound.click(this.x); this.el.classList.add('is-click'); setTimeout(() => this.el.classList.remove('is-click'), 140 / Math.max(1, S.speed)); ripple(this.x, this.y); }
+    click() { Sound.click(this.x); this.el.classList.add('is-click'); setTimeout(() => this.el.classList.remove('is-click'), 140 / Math.max(1, effSpeed())); ripple(this.x, this.y); }
     /* curved flight (quadratic bezier); the target is a function so it can follow a scrolling page */
     async flyTo(getT, ms) {
       this.track = null; this.setMode('arrow'); this.idle = false;
@@ -347,7 +349,7 @@
   }
   function sectionDone(L) {
     const s = S.sections.get(L.section); if (!s) return; s.built++;
-    if (s.built >= s.total && !s.committed) { s.committed = true; emit('section', s.name); commitSweep(s); if (S.guideOwner === s.name) { const g = $('#sw-guide'); g.classList.add('slow'); setTimeout(() => g.classList.remove('on'), 400 / S.speed); } }
+    if (s.built >= s.total && !s.committed) { s.committed = true; emit('section', s.name); commitSweep(s); if (S.guideOwner === s.name) { const g = $('#sw-guide'); g.classList.add('slow'); setTimeout(() => g.classList.remove('on'), 400 / effSpeed()); } }
   }
   async function commitSweep(s) {
     if (!s.el || s.name === 'nav') return; const run = S.run;
@@ -769,7 +771,7 @@
     const root = $('#swarm-root'); const html = document.documentElement;
     if (!root) { console.error('[swarm] #swarm-root missing'); html.classList.remove('is-building'); return; }
     window.__swarmStarted = true; html.classList.add('is-building'); S.stop = false; S.paused = false; const run = ++S.run;
-    R = mulberry(S.cfg.seed); S.speed = S.cfg.speed || 1; document.documentElement.style.setProperty('--sw-speed', S.speed);
+    R = mulberry(S.cfg.seed); S.speed = S.cfg.speed || 1; document.documentElement.style.setProperty('--sw-speed', effSpeed());
     S.camIdx = 0; S.camSec = -1; S.camMax = -1; S.pace = 1.8; S.t = 0; S.real = 0; S.userScrolled = false; S.tourOverride = null; S.orbit = null; S.tour = true; S.lockedY = 0; S.agents = []; loops = []; S.guideOwner = null; S.lastClaim = 0;
     S.downWaiting = new Set(); S.downGateUntil = 0;
     try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]); } catch (e) { /* ignore */ }
@@ -836,7 +838,7 @@
     S.buildT0 = S.t; setState('build');
     S.agents.forEach((a) => { a.idle = true; a.setMode('arrow'); });
     S.cfg.previewSections.forEach((sec) => S.layers.filter((L) => L.section === sec).forEach((L, k) => { tween(k * 14, null).then(() => { if (S.run === run && !L.claimed) makePreview(L); }); }));
-    setTimeout(() => { if (S.run === run) $('#sw-watermark').classList.add('off'); }, 2200 / S.speed);
+    setTimeout(() => { if (S.run === run) $('#sw-watermark').classList.add('off'); }, 2200 / effSpeed());
     await sleep(S.cfg.previewMs); if (S.run !== run) return;
     loops = S.agents.map((a) => agentLoop(a));
     for (;;) { const cur = loops.slice(); await Promise.all(cur); if (S.run !== run || S.stop) return; if (loops.length === cur.length) break; }   // agents may join while we wait
@@ -879,7 +881,7 @@
       } else {
         await S.goLive();
       }
-    }, Math.max(2200, 4400 / Math.max(0.5, S.speed)));
+    }, Math.max(2200, 4400 / Math.max(0.5, effSpeed())));
   }
 
   const onResize = () => { clearTimeout(S.rz); S.rz = setTimeout(() => { remeasureFree(); buildRulers(); }, 150); };
@@ -956,7 +958,7 @@
     if (!wasLive) { await teardown(true); restoreAll(false); } else { restoreAll(false); }
     document.documentElement.classList.add('is-building'); emit('replay'); await start({});
   };
-  S.setSpeed = (v) => { S.speed = v; S.cfg.speed = v; document.documentElement.style.setProperty('--sw-speed', v); emit('speed', v); };
+  S.setSpeed = (v) => { S.speed = v; S.cfg.speed = v; document.documentElement.style.setProperty('--sw-speed', effSpeed()); emit('speed', v); };
   S.setPaused = (on) => {
     if (S.state !== 'scan' && S.state !== 'build') return;
     S.paused = !!on;
