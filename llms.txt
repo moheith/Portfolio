@@ -12,7 +12,7 @@
 - [YULYA — Discord AI Companion](https://discord.yulya.me): Live Discord AI companion with Gemini Live voice chat, WebRTC, persistent memory, image/video understanding, and an in-server simulated crypto economy ([GitHub](https://github.com/moheith/Yulya)).
 - [Yulya Studio](https://studio.yulya.me): AI-assisted browser game studio built with React, TypeScript, Vite, FastAPI, MongoDB, and Gemini with live preview and public remix arcade ([GitHub](https://github.com/moheith/Studio)).
 - [LEARNEXA 2.0](https://github.com/moheith/LEARNEXA-2.0): Student skill-exchange web platform using TF-IDF vector matching, session scheduling, and reward points (Flask, Next.js, TypeScript, SQLite/MySQL).
-- [Yulya Models](https://huggingface.co/moheith): Family of 8 fine-tuned conversational language models across Qwen2.5, Llama 3.x, and SmolLM2, plus local builds on [Ollama](https://ollama.com/moheith) (259+ pulls).
+- [Yulya Models](https://huggingface.co/moheith): Family of 8 fine-tuned conversational language models across Qwen2.5, Llama 3.x, and SmolLM2, plus local builds on [Ollama](https://ollama.com/moheith) (931+ pulls).
 - [Desktop AI Companion](https://github.com/moheith/desktop-ai-companion): JavaScript desktop mate with conversational memory, wake-word voice input, and Live2D mascots.
 - [Yulya Landing Page](https://github.com/moheith/yulya-landing-page): Showcase website and Neural Deck web dashboard for the Yulya ecosystem.
 - [Mascot Website](https://github.com/moheith/Mascot-Website): Interactive 3D mascot showcase and asset download site built with HTML and Three.js.
@@ -23,10 +23,10 @@
 
 ## Verified Profiles & Contact
 - [Portfolio Homepage](https://moheith.tech/): Interactive portfolio (automatically skips the Agent Swarm intro for AI agents, crawlers, and reduced-motion preferences).
-- [GitHub](https://github.com/moheith): 13 public repositories spanning AI systems, Discord bots, and full-stack web applications.
+- [GitHub](https://github.com/moheith): 17 public repositories spanning AI systems, Discord bots, and full-stack web applications.
 - [LinkedIn](https://linkedin.com/in/mohieth): Professional profile for Mohieth Mayura S Y.
 - [Hugging Face](https://huggingface.co/moheith): 8 published conversational fine-tunes.
-- [Ollama](https://ollama.com/moheith): Quantized local persona models (259+ pulls).
+- [Ollama](https://ollama.com/moheith): Quantized local persona models (931+ pulls).
 - [X (Twitter)](https://x.com/mohiethh): Public engineering updates.
 - [Instagram](https://instagram.com/moheith_mayura): Visual design and graphic works.
 - [Email](mailto:mohiethmayura@gmail.com): Direct contact for engineering roles, AI projects, and collaborations.

@@ -51,9 +51,9 @@
       "yearsOfEngineering": "4+",
       "projectsShipped": "10+",
       "aiModelsDeployed": 8,
-      "githubPublicRepos": 13,
-      "ollamaPulls": "259+",
-      "yulyaStudioCommits": 109
+      "githubPublicRepos": 17,
+      "ollamaPulls": "931+",
+      "yulyaStudioCommits": 161
     }
   },
   "projects": [
@@ -234,10 +234,10 @@
   "highlights": [
     { "title": "Yulya — Discord AI companion", "summary": "Live bot with voice chat, memory and an in-server economy", "metric": "LIVE", "unit": "online", "url": "https://discord.yulya.me" },
     { "title": "Hugging Face models", "summary": "Yulya family fine-tuned on Qwen2.5, Llama 3.x and SmolLM2", "metric": "8", "unit": "models", "url": "https://huggingface.co/moheith" },
-    { "title": "Yulya on Ollama", "summary": "Run the persona locally on your own PC", "metric": "259+", "unit": "pulls", "url": "https://ollama.com/moheith" },
-    { "title": "Yulya Studio", "summary": "AI-assisted browser game studio — React, FastAPI, MongoDB", "metric": "109", "unit": "commits", "url": "https://github.com/moheith/Studio" },
+    { "title": "Yulya on Ollama", "summary": "Run the persona locally on your own PC", "metric": "931+", "unit": "pulls", "url": "https://ollama.com/moheith" },
+    { "title": "Yulya Studio", "summary": "AI-assisted browser game studio — React, FastAPI, MongoDB", "metric": "161", "unit": "commits", "url": "https://github.com/moheith/Studio" },
     { "title": "LEARNEXA 2.0", "summary": "Skill-exchange platform for students — Flask + Next.js", "metric": "2.0", "unit": "version", "url": "https://github.com/moheith/LEARNEXA-2.0" },
-    { "title": "GitHub", "summary": "Public repositories, from AI to web apps", "metric": "13", "unit": "repos", "url": "https://github.com/moheith" }
+    { "title": "GitHub", "summary": "Public repositories, from AI to web apps", "metric": "17", "unit": "repos", "url": "https://github.com/moheith" }
   ],
   "education": [
     { "institution": "SFGC (Seshadripuram First Grade College)", "program": "Bachelor of Computer Applications (BCA)", "period": "2024 – 2027" },

@@ -36,12 +36,12 @@ async function fetchText(url, headers = {}) {
 
 (async () => {
   let prev = {
-    githubRepos: 16,
-    studioCommits: 125,
+    githubRepos: 17,
+    studioCommits: 161,
     hfModels: 8,
-    hfDownloads30d: 2417,
-    hfDownloadsAllTime: 15188,
-    ollamaPulls: 817
+    hfDownloads30d: 2740,
+    hfDownloadsAllTime: 15786,
+    ollamaPulls: 931
   };
   for (const p of [OUT, FALLBACK]) {
     try {

@@ -51,10 +51,10 @@ Python · TypeScript · JavaScript · React · Next.js · FastAPI · Flask · Mo
 ### Selected Highlights (2026)
 1. **Yulya — Discord AI companion** — Live bot with voice chat, memory and an in-server economy — **LIVE online** ([discord.yulya.me](https://discord.yulya.me))
 2. **Hugging Face models** — Yulya family fine-tuned on Qwen2.5, Llama 3.x and SmolLM2 — **8 models** ([huggingface.co/moheith](https://huggingface.co/moheith))
-3. **Yulya on Ollama** — Run the persona locally on your own PC — **259+ pulls** ([ollama.com/moheith](https://ollama.com/moheith))
-4. **Yulya Studio** — AI-assisted browser game studio — React, FastAPI, MongoDB — **109 commits** ([github.com/moheith/Studio](https://github.com/moheith/Studio))
+3. **Yulya on Ollama** — Run the persona locally on your own PC — **931+ pulls** ([ollama.com/moheith](https://ollama.com/moheith))
+4. **Yulya Studio** — AI-assisted browser game studio — React, FastAPI, MongoDB — **161 commits** ([github.com/moheith/Studio](https://github.com/moheith/Studio))
 5. **LEARNEXA 2.0** — Skill-exchange platform for students — Flask + Next.js — **2.0 version** ([github.com/moheith/LEARNEXA-2.0](https://github.com/moheith/LEARNEXA-2.0))
-6. **GitHub** — Public repositories, from AI to web apps — **13 repos** ([github.com/moheith](https://github.com/moheith))
+6. **GitHub** — Public repositories, from AI to web apps — **17 repos** ([github.com/moheith](https://github.com/moheith))
 
 ---
 

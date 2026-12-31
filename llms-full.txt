@@ -22,10 +22,10 @@ WhatsApp Direct Chat: https://wa.me/918660227877
 Resume / CV: https://moheith.tech/assets/Mayura-CV.pdf
 
 Verified Online Presence:
-- GitHub: https://github.com/moheith (13 public repositories)
+- GitHub: https://github.com/moheith (17 public repositories)
 - LinkedIn: https://linkedin.com/in/mohieth
 - Hugging Face: https://huggingface.co/moheith (8 fine-tuned models)
-- Ollama: https://ollama.com/moheith (259+ pulls)
+- Ollama: https://ollama.com/moheith (931+ pulls)
 - X (formerly Twitter): https://x.com/mohiethh
 - Instagram: https://instagram.com/moheith_mayura
 
@@ -33,9 +33,9 @@ Headline Metrics (as of 2026):
 - 4+ Years of Engineering
 - 10+ Projects Shipped
 - 8 AI Models Deployed on Hugging Face
-- 259+ Pulls on Ollama
-- 109 Commits on Yulya Studio
-- 13 Public GitHub Repositories
+- 931+ Pulls on Ollama
+- 161 Commits on Yulya Studio
+- 17 Public GitHub Repositories
 
 Summary Bio:
 Mohieth Mayura S Y is an independent full-stack product engineer and visual designer based in Bengaluru, India. With 4+ years of hands-on experience, Mayura operates across the entire product spectrum — from user research, wireframing, and visual design systems to frontend engineering, WebGL2 creative development, distributed backends, real-time WebRTC audio pipelines, and open-source fine-tuned conversational AI models. His motto is: "I design it, I build it, I ship it."
@@ -61,7 +61,7 @@ Project 01: YULYA — Discord AI Companion
 Project 02: Yulya Studio
 - Slug: yulya-studio | Meta: WEB APP · 2026 | Categories: Full-Stack, Web Apps, AI / ML
 - Status: Live Production (https://studio.yulya.me)
-- Code Repository: https://github.com/moheith/Studio (109 commits)
+- Code Repository: https://github.com/moheith/Studio (161 commits)
 - Technology Stack: React, TypeScript, Vite, FastAPI, MongoDB, Gemini
 - Overview: An AI-assisted browser game studio: write, preview and remix static games in the browser with a sandboxed assistant, a public gallery and one-click remixing.
 - Screenshots & Evidence:
@@ -80,7 +80,7 @@ Project 04: Yulya Models
 - Slug: yulya-models | Meta: AI / ML · 2026 | Categories: AI / ML, Open Source
 - Published At: https://huggingface.co/moheith | https://ollama.com/moheith
 - Technology Stack: Qwen2.5, Llama 3.x, SmolLM2, Ollama
-- Overview: A family of 8 fine-tuned conversational models published on Hugging Face (Llama 3.1 8B, Qwen2.5 7B, Qwen2.5 1.5B, SmolLM2), plus a quantized local-run build on Ollama with 259+ pulls.
+- Overview: A family of 8 fine-tuned conversational models published on Hugging Face (Llama 3.1 8B, Qwen2.5 7B, Qwen2.5 1.5B, SmolLM2), plus a quantized local-run build on Ollama with 931+ pulls.
 - Screenshot: https://moheith.tech/assets/img/work/yulya-models/hf.webp
 
 Project 05: Desktop AI Companion

@@ -7,7 +7,7 @@
   const ollamaPulls = () => {
     const el = document.querySelector('.hl[href="https://ollama.com/moheith"] .hl__val');
     const live = el && el.textContent.trim();
-    return esc(live || '259+');
+    return esc(live || '931+');
   };
 
   const COMMANDS = {
