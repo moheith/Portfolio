@@ -72,7 +72,7 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
   }
   html:not(.is-building) .btn--primary:hover::before,
   html:not(.is-building) .btn--primary:focus-visible::before { clip-path: circle(150% at var(--mx, 50%) var(--my, 50%)); }
-  html:not(.is-building) .btn--primary:hover { background: var(--btn); transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(255, 59, 48, .55); }
+  html:not(.is-building) .btn--primary:hover { background: var(--btn); transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(var(--red-rgb), .55); }
   html:not(.is-building) .btn--primary:hover::after { animation: none; opacity: 0; }
   html:not(.is-building) .btn--primary .btn__label { transition: color .3s ease .05s, letter-spacing .4s ease; }
   html:not(.is-building) .btn--primary:hover .btn__label, html:not(.is-building) .btn--primary:focus-visible .btn__label { color: #0a0a0e; letter-spacing: .03em; }
@@ -82,7 +82,7 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
 
   /* ---------- floating "live project" pill: pulsing halo + text slides ---------- */
   html:not(.is-building) .hero__live:hover .hero__live-ring { animation: halo 1.2s ease-out infinite; }
-  @keyframes halo { 0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, .55), 0 0 25px rgba(255, 59, 48, .6); } 100% { box-shadow: 0 0 0 16px rgba(255, 59, 48, 0), 0 0 25px rgba(255, 59, 48, .6); } }
+  @keyframes halo { 0% { box-shadow: 0 0 0 0 rgba(var(--red-rgb), .55), 0 0 25px rgba(var(--red-rgb), .6); } 100% { box-shadow: 0 0 0 16px rgba(var(--red-rgb), 0), 0 0 25px rgba(var(--red-rgb), .6); } }
   html:not(.is-building) .hero__live-txt b { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s cubic-bezier(.2, .8, .2, 1), color .2s; padding-bottom: 3px; }
   html:not(.is-building) .hero__live:hover .hero__live-txt b { background-size: 100% 1px; }
 
@@ -132,7 +132,7 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
   html:not(.is-building) .card:hover .card__title { background-size: 100% 1.5px; }
 
   /* ---------- highlight rows (.hl): spotlight follows the pointer, red line draws, ↗ appears ---------- */
-  html:not(.is-building) .hl { position: relative; background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 59, 48, .12), transparent 70%); background-repeat: no-repeat; background-size: 100% 100%; background-color: transparent; }
+  html:not(.is-building) .hl { position: relative; background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--red-rgb), .12), transparent 70%); background-repeat: no-repeat; background-size: 100% 100%; background-color: transparent; }
   html:not(.is-building) .hl { background-size: 0 0; transition: background-size 0s .3s; }
   html:not(.is-building) .hl:hover { background-size: 100% 100%; transition: none; background-color: transparent; }
   html:not(.is-building) .hl__line { position: relative; background: var(--line); }
@@ -142,7 +142,7 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
   html:not(.is-building) .hl__title::after { content: "↗"; display: inline-block; margin-left: 8px; color: var(--red); opacity: 0; transform: translate(-8px, 8px); transition: opacity .25s, transform .4s cubic-bezier(.3, 1.5, .5, 1); }
   html:not(.is-building) .hl:hover .hl__title::after { opacity: 1; transform: none; }
   html:not(.is-building) .hl .hl__val { transition: transform .4s cubic-bezier(.3, 1.5, .5, 1), color .2s; transform-origin: 100% 100%; }
-  html:not(.is-building) .hl:hover .hl__val { transform: scale(1.12); color: #fff; text-shadow: 0 0 22px rgba(255, 59, 48, .7); }
+  html:not(.is-building) .hl:hover .hl__val { transform: scale(1.12); color: #fff; text-shadow: 0 0 22px rgba(var(--red-rgb), .7); }
 
   /* ---------- tech chips: a red light chases around the border ---------- */
   html:not(.is-building) .chip { position: relative; isolation: isolate; }
@@ -152,7 +152,7 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
   }
   html:not(.is-building) .chip:hover::before { opacity: 1; animation: spinA 1.3s linear infinite; }
-  html:not(.is-building) .chip:hover { transform: translateY(-2px); box-shadow: 0 8px 22px -8px rgba(255, 59, 48, .5); border-color: rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .05); }
+  html:not(.is-building) .chip:hover { transform: translateY(-2px); box-shadow: 0 8px 22px -8px rgba(var(--red-rgb), .5); border-color: rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .05); }
   @keyframes spinA { to { --a: 360deg; } }
 
   /* ---------- toolkit tiles: coin flip + tooltip ---------- */
@@ -174,7 +174,7 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
 
   /* ---------- contact rows: colour wipe, icon spins, arrow shoots out ---------- */
   html:not(.is-building) .crow { position: relative; isolation: isolate; border-radius: 4px; }
-  html:not(.is-building) a.crow::before { content: ""; position: absolute; inset: -6px -10px; z-index: -1; border-radius: 6px; background: linear-gradient(90deg, rgba(255, 59, 48, .14), rgba(255, 59, 48, .02)); clip-path: inset(0 100% 0 0); transition: clip-path .5s cubic-bezier(.2, .8, .2, 1); }
+  html:not(.is-building) a.crow::before { content: ""; position: absolute; inset: -6px -10px; z-index: -1; border-radius: 6px; background: linear-gradient(90deg, rgba(var(--red-rgb), .14), rgba(var(--red-rgb), .02)); clip-path: inset(0 100% 0 0); transition: clip-path .5s cubic-bezier(.2, .8, .2, 1); }
   html:not(.is-building) a.crow:hover::before { clip-path: inset(0); }
   html:not(.is-building) .crow__ico { transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), background .25s, color .25s, border-color .25s; }
   html:not(.is-building) a.crow:hover .crow__ico { transform: rotate(360deg) scale(1.1); background: var(--red); color: #fff; border-color: var(--red); }
@@ -190,14 +190,14 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
   html:not(.is-building) .footer__social a:hover::before { transform: none; }
 
   /* ---------- timeline rows: accent bar grows, role slides, spotlight ---------- */
-  html:not(.is-building) .tl__item { position: relative; background-image: radial-gradient(320px circle at var(--mx, 0) var(--my, 50%), rgba(255, 59, 48, .09), transparent 70%); background-repeat: no-repeat; background-size: 0 0; }
+  html:not(.is-building) .tl__item { position: relative; background-image: radial-gradient(320px circle at var(--mx, 0) var(--my, 50%), rgba(var(--red-rgb), .09), transparent 70%); background-repeat: no-repeat; background-size: 0 0; }
   html:not(.is-building) .tl__item:hover { background-size: 100% 100%; background-color: transparent; }
   html:not(.is-building) .tl__item::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 2px; background: var(--red); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2, .8, .2, 1); border-radius: 2px; }
   html:not(.is-building) .tl__item:hover::before { transform: scaleY(1); }
 
   /* ---------- process steps ---------- */
   html:not(.is-building) .step__node { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s; }
-  html:not(.is-building) .step:hover .step__node { transform: scale(1.35); box-shadow: 0 0 0 6px rgba(255, 59, 48, .18), 0 0 18px rgba(255, 59, 48, .7); }
+  html:not(.is-building) .step:hover .step__node { transform: scale(1.35); box-shadow: 0 0 0 6px rgba(var(--red-rgb), .18), 0 0 18px rgba(var(--red-rgb), .7); }
 
   /* ---------- poster + quote: moving light ---------- */
   html:not(.is-building) .poster::before, html:not(.is-building) .quote::before {
@@ -222,7 +222,7 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
 
   /* ---------- compare handle ---------- */
   html:not(.is-building) .compare__handle { transition: box-shadow .3s; }
-  html:not(.is-building) .compare:hover .compare__handle { box-shadow: 0 0 0 8px rgba(255, 59, 48, .18), 0 0 26px rgba(255, 59, 48, .6); }
+  html:not(.is-building) .compare:hover .compare__handle { box-shadow: 0 0 0 8px rgba(var(--red-rgb), .18), 0 0 26px rgba(var(--red-rgb), .6); }
 }
 
 /* keyboard focus gets the same feedback as hover for the important controls */

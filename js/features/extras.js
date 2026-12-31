@@ -3,12 +3,7 @@
   'use strict';
 
   let toastTimer = null;
-  const ACCENT_PRESETS = {
-    crimson: { red: '#ff3b30', redDeep: '#c8231f', accent: '#ff4d5a', btn: '#d92d20', guide: '#ff4d2d' },
-    blue:    { red: '#3b82ff', redDeep: '#2563eb', accent: '#60a5fa', btn: '#2563eb', guide: '#38bdf8' },
-    violet:  { red: '#8b5cf6', redDeep: '#7c3aed', accent: '#a78bfa', btn: '#7c3aed', guide: '#c084fc' },
-    amber:   { red: '#f59e0b', redDeep: '#d97706', accent: '#fbbf24', btn: '#b45309', guide: '#fcd34d' }
-  };
+  const ACCENT_KEYS = ['crimson', 'blue', 'violet', 'amber'];
 
   const isEditable = (el) => !!el && (['INPUT', 'TEXTAREA'].includes(el.tagName) || el.isContentEditable);
   const safeGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -94,16 +89,13 @@
         '#ffb020': 'amber'
       };
 
-      const applyAccent = (val) => {
-        const key = hexMap[val] || val || 'crimson';
-        const p = ACCENT_PRESETS[key] || ACCENT_PRESETS.crimson;
+      const applyAccent = (val, persist = true) => {
+        const key = hexMap[val] || (ACCENT_KEYS.includes(val) ? val : 'crimson');
         const root = document.documentElement;
-        root.style.setProperty('--red', p.red);
-        root.style.setProperty('--red-deep', p.redDeep);
-        root.style.setProperty('--accent', p.accent);
-        root.style.setProperty('--btn', p.btn);
-        root.style.setProperty('--guide', p.guide);
-        safeSet('accent', val);
+        root.setAttribute('data-accent', key);
+        // Clear any legacy inline overrides so CSS tokens in tokens.css remain single source of truth
+        ['--red', '--red-deep', '--accent', '--btn', '--guide', '--guide-rgb'].forEach(p => root.style.removeProperty(p));
+        if (persist) safeSet('accent', val);
 
         dots.forEach(d => {
           const acc = d.getAttribute('data-accent');
@@ -114,12 +106,12 @@
       dots.forEach(d => {
         d.addEventListener('click', () => {
           const acc = d.getAttribute('data-accent');
-          applyAccent(acc);
+          applyAccent(acc, true);
         });
       });
 
       const saved = safeGet('accent') || '#ff3b30';
-      applyAccent(saved);
+      applyAccent(saved, false);
     },
 
     setupCvLinks() {
@@ -387,7 +379,7 @@
     },
 
     switchAccent(name) {
-      const i = Object.keys(ACCENT_PRESETS).indexOf(name);
+      const i = ACCENT_KEYS.indexOf(name);
       const dots = document.querySelectorAll('.accent-dot');
       if (i >= 0 && dots[i]) dots[i].click();
     },

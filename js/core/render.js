@@ -100,7 +100,7 @@ const Render = (() => {
       return `<div class="card__poster card__poster--yulya-models" aria-hidden="true">
         <div class="poster__head"><span class="poster__dot"></span><span class="poster__title">huggingface.co/moheith</span><span class="poster__badge">8 MODELS</span></div>
         <div class="poster__models">
-          <div class="poster__chart"><svg viewBox="0 0 100 40" class="poster__svg" aria-hidden="true"><path d="M5,35 Q 30,30 45,15 T 95,8" fill="none" stroke="#ff3b30" stroke-width="2.5"/><path d="M5,35 Q 30,30 45,15 T 95,8 L 95,40 L 5,40 Z" fill="rgba(255,59,48,0.1)"/></svg></div>
+          <div class="poster__chart"><svg viewBox="0 0 100 40" class="poster__svg" aria-hidden="true"><path d="M5,35 Q 30,30 45,15 T 95,8" fill="none" stroke="var(--red)" stroke-width="2.5"/><path d="M5,35 Q 30,30 45,15 T 95,8 L 95,40 L 5,40 Z" fill="rgba(var(--red-rgb), 0.1)"/></svg></div>
           <div class="poster__cmd"><code>$ ollama run yulya:latest</code></div>
         </div>
         <div class="poster__chips"><span class="poster__chip">Qwen2.5</span><span class="poster__chip">SmolLM2</span><span class="poster__chip">Q4_K_M</span></div>

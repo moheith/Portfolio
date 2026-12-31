@@ -376,6 +376,9 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('motion') === 'off') {
       h.classList.remove('is-building'); h.setAttribute('data-motion', 'off');
     }
+    var accMap = { '#ff3b30': 'crimson', '#3b82ff': 'blue', '#8b5cf6': 'violet', '#ffb020': 'amber', crimson: 'crimson', blue: 'blue', violet: 'violet', amber: 'amber' };
+    var savedAcc = localStorage.getItem('accent');
+    if (savedAcc && accMap[savedAcc]) h.setAttribute('data-accent', accMap[savedAcc]);
   } catch (e) {}
   setTimeout(function () { if (!window.__swarmStarted) h.classList.remove('is-building'); }, 4000);
 })();
@@ -427,7 +430,7 @@
       <source type="image/webp" srcset="assets/img/hero-cutout-400.webp 400w, assets/img/hero-cutout-640.webp 640w, assets/img/hero-cutout.webp 1086w" sizes="(max-width: 640px) 220px, (max-width: 960px) 320px, (max-width: 1440px) 580px, 840px">
       <img id="heroImg" src="assets/img/hero-cutout.png" alt="Portrait of Mohieth Mayura S Y" width="1086" height="1448" fetchpriority="high" decoding="sync">
     </picture>
-    <svg class="hero__fallback" viewBox="0 0 400 500" aria-hidden="true"><defs><radialGradient id="hg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#5a0f12"/><stop offset="1" stop-color="#07070a"/></radialGradient></defs><rect width="400" height="500" fill="url(#hg)"/><circle cx="200" cy="170" r="82" fill="#000"/><path d="M40 500 C40 360 110 300 200 300 C290 300 360 360 360 500Z" fill="#000"/></svg>
+    <svg class="hero__fallback" viewBox="0 0 400 500" aria-hidden="true"><defs><radialGradient id="hg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="var(--red-aura-strong)"/><stop offset="1" stop-color="#07070a"/></radialGradient></defs><rect width="400" height="500" fill="url(#hg)"/><circle cx="200" cy="170" r="82" fill="#000"/><path d="M40 500 C40 360 110 300 200 300 C290 300 360 360 360 500Z" fill="#000"/></svg>
   </div>
 
   <div class="hero__left">
@@ -531,9 +534,9 @@
     <p class="eyebrow eyebrow--red" data-layer="text">PROOF OF WORK</p>
     <h2 class="h-display"><span class="line" data-layer="text">THE CODE.</span> <span class="line accent" data-layer="text">THE PROOF.</span></h2>
     <div class="proof__big">
-      <svg class="laurel laurel--l" data-layer="icon" viewBox="0 0 60 120" aria-hidden="true"><path d="M50 8 C20 30 12 70 30 112" fill="none" stroke="#ff3b30" stroke-width="3" stroke-linecap="round"/><path d="M40 22 q-16 2 -22 16 M34 40 q-16 2 -22 16 M30 60 q-16 2 -20 16 M30 80 q-14 2 -18 14" fill="none" stroke="#ff3b30" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg class="laurel laurel--l" data-layer="icon" viewBox="0 0 60 120" aria-hidden="true"><path d="M50 8 C20 30 12 70 30 112" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/><path d="M40 22 q-16 2 -22 16 M34 40 q-16 2 -22 16 M30 60 q-16 2 -20 16 M30 80 q-14 2 -18 14" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg>
       <b class="proof__num" data-layer="text" data-count="10" data-suffix="+">10+</b>
-      <svg class="laurel laurel--r" data-layer="icon" viewBox="0 0 60 120" aria-hidden="true"><path d="M50 8 C20 30 12 70 30 112" fill="none" stroke="#ff3b30" stroke-width="3" stroke-linecap="round"/><path d="M40 22 q-16 2 -22 16 M34 40 q-16 2 -22 16 M30 60 q-16 2 -20 16 M30 80 q-14 2 -18 14" fill="none" stroke="#ff3b30" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg class="laurel laurel--r" data-layer="icon" viewBox="0 0 60 120" aria-hidden="true"><path d="M50 8 C20 30 12 70 30 112" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/><path d="M40 22 q-16 2 -22 16 M34 40 q-16 2 -22 16 M30 60 q-16 2 -20 16 M30 80 q-14 2 -18 14" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg>
     </div>
     <p class="proof__cap" data-layer="text">PROJECTS SHIPPED</p>
     <p class="proof__text" data-layer="text">No trophies yet — just real products, live bots and open-source code you can click, run and read.</p>

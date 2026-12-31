@@ -228,7 +228,7 @@ ul, ol {
   min-width: 190px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(255, 59, 48, 0.25);
+  box-shadow: 0 4px 14px rgba(var(--red-rgb), 0.25);
   transition: background .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
 }
 .btn--primary::after {
@@ -245,9 +245,9 @@ ul, ol {
   transition: opacity 0.2s ease;
 }
 .btn--primary:hover {
-  background: #f7584e;
+  background: var(--red-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 59, 48, 0.45);
+  box-shadow: 0 8px 24px rgba(var(--red-rgb), 0.45);
 }
 .btn--primary:hover::after {
   opacity: 1;
@@ -434,7 +434,7 @@ ul, ol {
   display: block;
 }
 .cur-glass {
-  fill: rgba(15, 5, 8, 0.75);
+  fill: rgba(10, 10, 14, 0.75);
 }
 .cur-tint {
   fill: var(--red, #ff3b30);
