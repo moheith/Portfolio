@@ -6,6 +6,9 @@
   let isStopped = false;
   let lenisRaf = 0;
   let lenisWakeUntil = 0;
+  let activeAnchor = null;
+
+  const clearAnchor = () => { activeAnchor = null; };
 
   function wakeLenis(ms = 1400) {
     if (!lenisInstance || isStopped) return;
@@ -35,10 +38,11 @@
         smoothWheel: true
       });
       const wake = () => wakeLenis(1200);
-      window.addEventListener('wheel', wake, { passive: true });
-      window.addEventListener('touchstart', wake, { passive: true });
-      window.addEventListener('touchmove', wake, { passive: true });
-      window.addEventListener('keydown', wake, { passive: true });
+      const cancelAnchorAndWake = () => { clearAnchor(); wake(); };
+      window.addEventListener('wheel', cancelAnchorAndWake, { passive: true });
+      window.addEventListener('touchstart', cancelAnchorAndWake, { passive: true });
+      window.addEventListener('touchmove', cancelAnchorAndWake, { passive: true });
+      window.addEventListener('keydown', cancelAnchorAndWake, { passive: true });
       window.addEventListener('resize', () => wakeLenis(600), { passive: true });
       window.addEventListener('scroll', () => wakeLenis(600), { passive: true });
       wakeLenis(400);
@@ -99,9 +103,25 @@
       }
 
       if (lenisInstance && !isStopped) {
-        lenisInstance.scrollTo(el, { offset });
-        wakeLenis(1800);
+        const hardCap = performance.now() + 4500;
+        const onArrived = () => {
+          if (!activeAnchor || activeAnchor.el !== el || !lenisInstance || isStopped) return;
+          if (typeof lenisInstance.resize === 'function') lenisInstance.resize();
+          const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const wantY = Math.min(maxY, Math.max(0, el.getBoundingClientRect().top + window.scrollY + offset));
+          if (Math.abs(wantY - window.scrollY) > 6 && performance.now() < hardCap) {
+            lenisInstance.scrollTo(wantY, { onComplete: onArrived });
+            wakeLenis(1200);
+          } else {
+            clearAnchor();
+          }
+        };
+        activeAnchor = { el, offset, until: performance.now() + 2600, hardCap, onArrived };
+        lenisInstance.scrollTo(el, { offset, onComplete: onArrived });
+        wakeLenis(2600);
       } else {
+        const hardCap = performance.now() + 4500;
+        activeAnchor = { el, offset, until: performance.now() + 2600, hardCap, onArrived: null };
         const top = el.getBoundingClientRect().top + window.scrollY + offset;
         window.scrollTo({ top, behavior: 'smooth' });
       }
@@ -226,6 +246,9 @@
 
       window.addEventListener('scroll', scheduleUpdate, { passive: true });
       window.addEventListener('resize', scheduleMeasure, { passive: true });
+      window.addEventListener('wheel', clearAnchor, { passive: true });
+      window.addEventListener('touchstart', clearAnchor, { passive: true });
+      window.addEventListener('keydown', clearAnchor, { passive: true });
       let readyMeasureDone = false;
       window.addEventListener('portfolio:ready', () => {
         if (readyMeasureDone) return;
@@ -237,6 +260,23 @@
         new ResizeObserver(() => {
           if (roFirst) { roFirst = false; return; }
           if (document.documentElement.classList.contains('is-building')) return;
+          if (activeAnchor && performance.now() < activeAnchor.hardCap) {
+            const { el, offset, onArrived } = activeAnchor;
+            if (lenisInstance && !isStopped) {
+              if (typeof lenisInstance.resize === 'function') lenisInstance.resize();
+              activeAnchor.until = Math.min(activeAnchor.hardCap, performance.now() + 1800);
+              lenisInstance.scrollTo(el, { offset, onComplete: onArrived });
+              wakeLenis(1800);
+            } else {
+              const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+              const wantY = Math.min(maxY, Math.max(0, el.getBoundingClientRect().top + window.scrollY + offset));
+              if (Math.abs(wantY - window.scrollY) > 6) {
+                window.scrollTo({ top: wantY, behavior: 'smooth' });
+              } else {
+                clearAnchor();
+              }
+            }
+          }
           scheduleMeasure();
         }).observe(document.body);
       }

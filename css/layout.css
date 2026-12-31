@@ -171,6 +171,12 @@ html.menu-open .nav {
   -webkit-backdrop-filter: none;
   border-bottom-color: transparent;
 }
+html.menu-open .nav__term,
+html.menu-open .nav__motion,
+html.menu-open .nav__talk {
+  visibility: hidden;
+  pointer-events: none;
+}
 .nav__burger[aria-expanded="true"] i:first-child {
   transform: translateY(4.5px) rotate(45deg);
 }
@@ -3009,12 +3015,35 @@ html[data-motion="off"] .link-all span:first-child[data-text]::after {
    LAYOUT HARDENING, COMPARE OVERRIDES, EMPTY STATE, AURA & RESPONSIVE
    ======================================================================= */
 /* Defer style/layout/paint for far below-the-fold sections to slash initial mobile TBT */
-#proof { content-visibility: auto; contain-intrinsic-size: auto 620px; }
-#raw { content-visibility: auto; contain-intrinsic-size: auto 900px; }
-#about { content-visibility: auto; contain-intrinsic-size: auto 900px; }
-#journey { content-visibility: auto; contain-intrinsic-size: auto 700px; }
-#contact { content-visibility: auto; contain-intrinsic-size: auto 680px; }
-#footer { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+/* Content-box heights exclude section padding, matched per breakpoint to keep anchor scroll accurate */
+#proof { content-visibility: auto; contain-intrinsic-size: auto 653px; }
+#raw { content-visibility: auto; contain-intrinsic-size: auto 518px; }
+#about { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+#journey { content-visibility: auto; contain-intrinsic-size: auto 612px; }
+#contact { content-visibility: auto; contain-intrinsic-size: auto 577px; }
+#footer { content-visibility: auto; contain-intrinsic-size: auto 121px; }
+@media (max-width: 1360px) {
+  #raw { contain-intrinsic-size: auto 461px; }
+  #about { contain-intrinsic-size: auto 958px; }
+  #journey { contain-intrinsic-size: auto 624px; }
+  #contact { contain-intrinsic-size: auto 878px; }
+}
+@media (max-width: 860px) {
+  #proof { contain-intrinsic-size: auto 1167px; }
+  #raw { contain-intrinsic-size: auto 769px; }
+  #about { contain-intrinsic-size: auto 1101px; }
+  #journey { contain-intrinsic-size: auto 928px; }
+  #contact { contain-intrinsic-size: auto 1150px; }
+  #footer { contain-intrinsic-size: auto 291px; }
+}
+@media (max-width: 640px) {
+  #proof { contain-intrinsic-size: auto 1136px; }
+  #raw { contain-intrinsic-size: auto 542px; }
+  #about { contain-intrinsic-size: auto 1630px; }
+  #journey { contain-intrinsic-size: auto 1286px; }
+  #contact { contain-intrinsic-size: auto 1107px; }
+  #footer { contain-intrinsic-size: auto 291px; }
+}
 
 .proof > *, .raw > *, .contact > *, .journey__grid > *, .about__cols > *, .work > * { min-width: 0; }
 .hero__photo img { image-rendering: auto; }
