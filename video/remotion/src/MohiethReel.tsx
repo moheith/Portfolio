@@ -291,7 +291,7 @@ const SceneOpen: React.FC<{ hasBlender: boolean }> = ({ hasBlender }) => {
         </AbsoluteFill>
       )}
 
-      {f >= 18 && f < 228 && (
+      {f >= 14 && f < 130 && (
         <div
           style={{
             position: 'absolute',
@@ -299,8 +299,8 @@ const SceneOpen: React.FC<{ hasBlender: boolean }> = ({ hasBlender }) => {
             left: SAFE.left,
             right: W - SAFE.right,
             textAlign: 'center',
-            opacity: Math.min(easeOutExpo(prog(f, 18, 42)), 1 - easeInExpo(prog(f, 206, 226))),
-            transform: `translateY(${lerp(18, 0, easeOutExpo(prog(f, 18, 42)))}px)`,
+            opacity: Math.min(easeOutExpo(prog(f, 14, 34)), 1 - easeInExpo(prog(f, 108, 128))),
+            transform: `translateY(${lerp(18, 0, easeOutExpo(prog(f, 14, 34)))}px)`,
           }}
         >
           <span
@@ -440,7 +440,7 @@ const SceneProducts: React.FC = () => {
         glowRgb="255,59,48"
         kick={kick}
       >
-        <OffthreadVideo src={staticFile('media/clip_work.mp4')} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <OffthreadVideo src={staticFile('media/clip_work.mp4')} muted playbackRate={0.5} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       </StageGlass>
 
       <EditorialTitle
@@ -823,6 +823,51 @@ const SceneWorldMontage: React.FC = () => {
           >
             <Img src={staticFile('media/poster_card.png')} style={{ width: '100%', display: 'block' }} />
           </div>
+          {/* URL + Handle arrives cleanly underneath poster at 26.6s -> hands off seamlessly into SceneOutro! */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 948,
+              left: SAFE.left,
+              right: W - SAFE.right,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 14,
+              opacity: easeOutExpo(prog(f, 156, 176)),
+              transform: `translateY(${lerp(18, 0, easeOutExpo(prog(f, 156, 176)))}px) scale(${1 + kick * 0.012})`,
+            }}
+          >
+            <div
+              style={{
+                padding: '18px 46px',
+                borderRadius: 999,
+                background: 'rgba(8,8,12,0.86)',
+                border: '1.5px solid rgba(255,59,48,0.58)',
+                boxShadow: '0 0 54px rgba(255,59,48,0.32), 0 22px 54px rgba(0,0,0,0.72)',
+                backdropFilter: 'blur(16px)',
+                fontFamily: "'Anton', sans-serif",
+                fontSize: 58,
+                letterSpacing: '0.03em',
+                color: '#f5f5f7',
+                lineHeight: 1.0,
+              }}
+            >
+              moheith<span style={{ color: '#ff3b30' }}>.tech</span>
+            </div>
+            <div
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 25,
+                fontWeight: 600,
+                letterSpacing: '0.18em',
+                color: 'rgba(245,245,247,0.90)',
+                textShadow: '0 4px 20px rgba(0,0,0,0.9)',
+              }}
+            >
+              @moheith_mayura
+            </div>
+          </div>
         </AbsoluteFill>
       )}
     </AbsoluteFill>
@@ -836,9 +881,10 @@ const SceneOutro: React.FC<{ hasBlender: boolean }> = ({ hasBlender }) => {
   const f = useCurrentFrame();
   const gf = CUE.bar7 + f;
   const kick = kickAt(gf);
-  const pullStart = 60;
+  const pullStart = 68;
   const pullMix = hasBlender ? easeInOutCubic(prog(f, pullStart, pullStart + 26)) : 0;
-  const ctaOp = Math.min(easeOutExpo(prog(f, 12, 34)), 1 - easeInExpo(prog(f, 206, 232)));
+  // Already visible entering from SceneWorldMontage! Fade cleanly at f=52..66 before 3D zoom-out covers DESIGN IT. SHIP IT.
+  const ctaOp = 1 - easeInExpo(prog(f, 52, 66));
   const bFrame = Math.max(0, f - pullStart);
 
   return (
@@ -918,11 +964,11 @@ const SceneOutro: React.FC<{ hasBlender: boolean }> = ({ hasBlender }) => {
         </div>
       </div>
 
-      {bFrame >= 166 && (
+      {bFrame >= 166 && !hasBlender && (
         <AbsoluteFill
           style={{
             background: '#040406',
-            opacity: easeInOutCubic(prog(bFrame, 166, 179)) * (hasBlender ? 0.08 : 0.90),
+            opacity: easeInOutCubic(prog(bFrame, 166, 179)) * 0.90,
             pointerEvents: 'none',
           }}
         />

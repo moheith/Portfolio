@@ -1,0 +1,57 @@
+{
+  "FULL": {
+    "file": "mohieth-reel-full-1080x1920-60fps.mp4",
+    "size_mb": 23.63,
+    "width": 1080,
+    "height": 1920,
+    "fps": "60/1",
+    "nb_frames": "1920",
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "codec": "h264",
+    "profile": "High",
+    "duration_s": 32.0,
+    "audio_codec": "aac",
+    "audio_sr": "48000",
+    "audio_channels": 2,
+    "loudness": [
+      "I:         -14.1 LUFS",
+      "LRA:         2.4 LU",
+      "Peak:       -1.2 dBFS"
+    ]
+  },
+  "SFX_ONLY": {
+    "file": "mohieth-reel-sfx-only-1080x1920-60fps.mp4",
+    "size_mb": 22.63,
+    "width": 1080,
+    "height": 1920,
+    "fps": "60/1",
+    "nb_frames": "1920",
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "codec": "h264",
+    "profile": "High",
+    "duration_s": 32.0,
+    "audio_codec": "aac",
+    "audio_sr": "48000",
+    "audio_channels": 2,
+    "loudness": [
+      "I:         -31.6 LUFS",
+      "LRA:        15.7 LU",
+      "Peak:      -14.9 dBFS"
+    ]
+  },
+  "loop_check": {
+    "frame0_mean_luma": 9.31,
+    "last_mean_luma": 9.28,
+    "mae_rgb_0_255": 0.67
+  },
+  "cover": {
+    "file": "mohieth-reel-cover-1080x1920.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "kb": 2274.0
+  }
+}
