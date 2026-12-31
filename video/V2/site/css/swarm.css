@@ -9,6 +9,19 @@ html.is-building{--sw-speed:1;scrollbar-width:none;-ms-overflow-style:none}
 html.is-building::-webkit-scrollbar{display:none}
 html.is-building body{overflow-x:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 
+/* ---------- V2 VIDEO MODE (clean OLED monitor capture, no HUD/grain/scrollbars) ---------- */
+html.video-mode #sw-hud,
+html.video-mode #playhead,
+html.video-mode #toTop,
+html.video-mode #toast,
+html.video-mode .grain,
+html.video-mode #cursorDot,
+html.video-mode .nav__motion,
+html.video-mode .nav__term { display: none !important; opacity: 0 !important; visibility: hidden !important; }
+html.video-mode, html.video-mode body { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+html.video-mode::-webkit-scrollbar, html.video-mode body::-webkit-scrollbar { display: none !important; }
+html.video-mode .hero__glow { opacity: 1 !important; filter: blur(90px) saturate(1.25); }
+
 /* ---------- 2. OVERLAY ROOT (absorbs all page pointer/touch input while building; only #sw-hud above is interactive) ---------- */
 #swarm-root{position:fixed;inset:0;pointer-events:none;z-index:var(--z-swarm,9999);overflow:hidden;display:none}
 #swarm-root.on{display:block;pointer-events:auto;touch-action:none;cursor:default}

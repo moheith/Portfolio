@@ -81,7 +81,6 @@ const CONTENT = {
         { src: "assets/img/work/yulya-landing/hero.webp", thumb: "assets/img/work/yulya-landing/hero-t.webp", w: 1533, h: 725, cap: "discord.yulya.me — the living neural network landing page." },
         { src: "assets/img/work/yulya-landing/add.webp", thumb: "assets/img/work/yulya-landing/add-t.webp", w: 1535, h: 728, cap: "Add Yulya to your server: one click, secured by Discord OAuth2." },
         { src: "assets/img/work/yulya-landing/command.webp", thumb: "assets/img/work/yulya-landing/command-t.webp", w: 1535, h: 734, cap: "The Neural Deck command center: tokens, XP, economy and companions." },
-        { src: "assets/img/work/yulya-landing/economy.webp", thumb: "assets/img/work/yulya-landing/economy-t.webp", w: 1535, h: 724, cap: "Economy portfolio: live market activity and price history per server." },
         { src: "assets/img/work/yulya-landing/analytics.webp", thumb: "assets/img/work/yulya-landing/analytics-t.webp", w: 1531, h: 720, cap: "Server analytics: wealth, share price, population and AI usage." },
         { src: "assets/img/work/yulya-landing/network.webp", thumb: "assets/img/work/yulya-landing/network-t.webp", w: 1533, h: 727, cap: "Global network leaderboards across every server Yulya is in." },
         { src: "assets/img/work/yulya-landing/topup.webp", thumb: "assets/img/work/yulya-landing/topup-t.webp", w: 1180, h: 727, cap: "Top-up page: three tiers, instant delivery, secure checkout." }

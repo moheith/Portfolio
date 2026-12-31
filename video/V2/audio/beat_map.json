@@ -1,0 +1,145 @@
+{
+  "track": {
+    "title": "bxkq - LUZ ROJA - Slowed",
+    "source_file": "video/V2/youtube-video.mp4",
+    "full_duration_s": 123.019,
+    "measured_bpm": 112.15,
+    "beat_period_s": 0.535,
+    "bar_period_s": 2.14,
+    "slice_start_s": 8.55,
+    "slice_end_s": 34.30,
+    "reel_duration_s": 25.75,
+    "fps": 30,
+    "total_frames": 773
+  },
+  "key_events_video_s": {
+    "intro_start": 0.00,
+    "pre_drop_breath_start": 7.45,
+    "drop_1a_impact": 8.95,
+    "work_section_whip": 11.13,
+    "proof_section_orbit": 13.27,
+    "tower_macro_flurry": 15.99,
+    "turnaround_vocal": 17.01,
+    "drop_1b_blue_flip": 17.54,
+    "crimson_slam_back": 19.68,
+    "finale_wide_whip": 21.87,
+    "outro_breath": 24.45,
+    "end": 25.75
+  },
+  "kicks_video_s": [
+    8.99, 9.50, 10.04, 10.58, 11.13, 11.65, 12.18, 12.72,
+    13.27, 13.77, 14.31, 14.84, 15.45, 15.99, 16.47, 17.01,
+    17.54, 18.07, 18.61, 19.14, 19.68, 20.19, 20.72, 21.27,
+    21.87, 22.34, 22.87, 23.42, 23.94
+  ],
+  "shots": [
+    {
+      "id": "CAM_01",
+      "name": "Front Monitor Hook (Build-Up)",
+      "start_s": 0.00,
+      "end_s": 7.45,
+      "start_frame": 1,
+      "end_frame": 223,
+      "lens_mm": 34,
+      "accent": "crimson",
+      "portfolio_focus": "Hero swarm scan -> MOHIETH title, portrait cutout, role, 4+/10+/8 stats",
+      "movement": "Rock-steady centered front dolly-in (2% creep, matching Porsche 0-4.6s buildup)"
+    },
+    {
+      "id": "CAM_02",
+      "name": "Pre-Drop Inhale Pull-Back",
+      "start_s": 7.45,
+      "end_s": 8.95,
+      "start_frame": 224,
+      "end_frame": 268,
+      "lens_mm": 28,
+      "accent": "crimson",
+      "portfolio_focus": "Hero complete + section sweep flash",
+      "movement": "Smooth tension pull-back during SUB=0.002 vocal breath; room dims then LEDs charge"
+    },
+    {
+      "id": "CAM_03",
+      "name": "Drop 1A Hero 3/4 Desk Sweep (L->R)",
+      "start_s": 8.95,
+      "end_s": 11.13,
+      "start_frame": 269,
+      "end_frame": 334,
+      "lens_mm": 22,
+      "accent": "crimson",
+      "portfolio_focus": "01 / SELECTED WORK cards assembling (Yulya, Yulya Studio, Learnexa 2.0)",
+      "movement": "Impact flash + velocity whip-out to wide 3/4 L->R sweep showing monitor + glass tower + lamp + wall"
+    },
+    {
+      "id": "CAM_04",
+      "name": "Low Keyboard Glide -> Monitor",
+      "start_s": 11.13,
+      "end_s": 13.27,
+      "start_frame": 335,
+      "end_frame": 398,
+      "lens_mm": 21,
+      "accent": "crimson",
+      "portfolio_focus": "Work cards finishing + tech stack strip",
+      "movement": "3-frame motion-blur whip into low desk-level slider past backlit mechanical keyboard looking up at monitor & tower"
+    },
+    {
+      "id": "CAM_05",
+      "name": "Right 3/4 Past Tower -> Monitor",
+      "start_s": 13.27,
+      "end_s": 15.99,
+      "start_frame": 399,
+      "end_frame": 480,
+      "lens_mm": 21,
+      "accent": "crimson",
+      "portfolio_focus": "PROOF OF WORK (THE CODE. THE PROOF. + crimson laurel + live metrics)",
+      "movement": "Fast right orbit whip framing spinning crimson GPU tower in foreground-right with full monitor crisp in left-center"
+    },
+    {
+      "id": "CAM_06",
+      "name": "Glass Tower Internals Macro Flex",
+      "start_s": 15.99,
+      "end_s": 17.54,
+      "start_frame": 481,
+      "end_frame": 526,
+      "lens_mm": 34,
+      "accent": "crimson",
+      "portfolio_focus": "Curved AIO LCD inside glass case mirrors MOHEITH.TECH / 30 AGENTS LIVE",
+      "movement": "Porsche brake-caliper style macro whip into glass interior (triple GPU fans, Strimer cables, AIO LCD, RGB RAM)"
+    },
+    {
+      "id": "CAM_07A",
+      "name": "Drop 1B Electric Blue Wide Sweep",
+      "start_s": 17.54,
+      "end_s": 19.68,
+      "start_frame": 527,
+      "end_frame": 590,
+      "lens_mm": 21,
+      "accent": "blue",
+      "portfolio_focus": "FROM SKETCH. TO SHIPPED. (#compare dual-canvas 3D engine in data-accent=blue)",
+      "movement": "Drop 1B impact flash -> full room + portfolio flip to snow.techzone Ice Blue (#3b82ff) wide sweeping orbit"
+    },
+    {
+      "id": "CAM_07B",
+      "name": "Crimson Slam-Back Monitor Push",
+      "start_s": 19.68,
+      "end_s": 21.87,
+      "start_frame": 591,
+      "end_frame": 656,
+      "lens_mm": 26,
+      "accent": "crimson",
+      "portfolio_focus": "#compare wireframe-to-final shader wipe slamming back to crimson",
+      "movement": "High-velocity whip + dutch tilt snapping dead level as room & site slam back to signature LUZ ROJA crimson"
+    },
+    {
+      "id": "CAM_08",
+      "name": "Symmetrical Wide Setup Finale",
+      "start_s": 21.87,
+      "end_s": 25.75,
+      "start_frame": 657,
+      "end_frame": 773,
+      "lens_mm": 22,
+      "accent": "crimson",
+      "portfolio_focus": "Completed Hero Poster (PORTFOLIO / MOHIETH) with 30-agent finale orbit",
+      "movement": "Whip-out to symmetrical master wide shot -> smooth hero pull-back & settle on 24.45s vocal breath"
+    }
+  ]
+}

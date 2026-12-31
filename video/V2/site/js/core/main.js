@@ -3,6 +3,16 @@
   'use strict';
   const html = document.documentElement;
   const q = new URLSearchParams(location.search);
+  if (q.get('videoMode') === '1') html.classList.add('video-mode');
+  const qAcc = q.get('accent');
+  if (qAcc && ['crimson', 'blue', 'violet', 'amber'].includes(qAcc)) {
+    if (qAcc === 'crimson') html.removeAttribute('data-accent');
+    else html.setAttribute('data-accent', qAcc);
+  }
+  window.__setV2Accent = (acc) => {
+    if (!acc || acc === 'crimson') html.removeAttribute('data-accent');
+    else html.setAttribute('data-accent', acc);
+  };
   const call = (obj, fn, ...args) => { try { const o = window[obj]; if (o && typeof o[fn] === 'function') return o[fn](...args); } catch (e) { console.error(`[${obj}.${fn}]`, e); } };
   const small = () => matchMedia('(max-width: 640px)').matches;
   /* deep links (#proof, #work/yulya, ?work=yulya, ?section=about …), AI/search crawlers, and headless browsers skip the intro so visitors and AIs land straight on full content; ?swarm=off also skips; ?swarmForce or ?swarmSpeed forces it */
