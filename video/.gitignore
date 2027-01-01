@@ -1,5 +1,7 @@
 # Video workspace ignores (keeps copyrighted refs, raw frame caches, node_modules, and giant binaries out of GitHub)
 **/node_modules/
+**/__pycache__/
+*.pyc
 **/build/
 **/renders/
 **/frames/
@@ -22,3 +24,7 @@ V2/audio/*.mp3
 V2/audio/*.m4a
 V2/blender/assets_cache/
 V2/blender/pc_setup_v2.blend
+V2/blender/textures/live_aio_*/
+V2/blender/textures/live_minibar_*/
+V2/blender/textures/*_raw.png
+V2/previews/motion_frames/

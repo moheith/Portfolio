@@ -620,6 +620,59 @@ html[data-motion="off"] * {
   #toTop { right: 14px; bottom: 76px; }
 }
 
+/* =======================================================================
+   V2 VIDEO SHOWCASE OLED MODE (?videoMode=1 — strictly isolated in video/V2/site/)
+   Optimizes contrast, true #000000 OLED black depth & billboard legibility
+   for 9:16 mobile reel viewing on the 32" 1000R curved 4K QD-OLED monitor.
+   ======================================================================= */
+html.video-mode {
+  --bg: #000000;
+  --bg-2: #020205;
+  --surface: #0b0b10;
+  --surface-2: #13131b;
+  --text-2: rgba(248, 248, 252, .90);
+  --muted: #c2c2d0;
+}
+html.video-mode body { background: #000000 !important; }
+html.video-mode #playhead,
+html.video-mode #toTop,
+html.video-mode .hero__flanks,
+html.video-mode .nav__term,
+html.video-mode .nav__motion { display: none !important; }
+
+html.video-mode .nav { background: rgba(0, 0, 0, .72); }
+html.video-mode .nav__word { font-size: 26px; }
+html.video-mode .nav__links a { font-size: 15px; font-weight: 600; color: rgba(248, 248, 252, .88); }
+
+html.video-mode .hero__left { width: 380px; top: clamp(120px, 16vh, 185px); gap: 12px; }
+html.video-mode .hero__hello { font-size: 50px; }
+html.video-mode .hero__name { font-size: clamp(78px, 9.2vw, 152px); }
+html.video-mode .hero__full { font-size: 13px; color: #d4d4e0; }
+html.video-mode .hero__role { font-size: 28px; letter-spacing: .01em; }
+html.video-mode .hero__intro { font-size: 17px; line-height: 1.5; max-width: 350px; color: rgba(248, 248, 252, .92); }
+html.video-mode .hero__cta .btn { font-size: 16px; padding: 14px 26px; font-weight: 700; }
+
+html.video-mode .hero__right { width: 365px; top: clamp(145px, 21vh, 225px); gap: 18px; }
+html.video-mode .hero__statement { font-size: 19px; line-height: 1.28; }
+html.video-mode .hero__subdesc { font-size: 14.5px; line-height: 1.48; color: rgba(240, 242, 250, .86); }
+html.video-mode .stat { grid-template-columns: 92px 1fr; row-gap: 10px; }
+html.video-mode .stat__n,
+html.video-mode .stat b,
+html.video-mode .stat strong { font-size: 54px !important; line-height: 0.92; }
+html.video-mode .stat__t,
+html.video-mode .stat span { font-size: 13.5px !important; font-weight: 700; color: #ececf4 !important; }
+
+/* Bold 9:16 billboard legibility for Selected Work, Proof & Sketch-to-Shipped */
+html.video-mode .sec-title,
+html.video-mode .work__title,
+html.video-mode .raw__title { letter-spacing: .01em; }
+html.video-mode .card__title { font-size: 22px !important; }
+html.video-mode .card__meta { font-size: 13.5px !important; color: #c8c8d6 !important; }
+html.video-mode .proof__num { font-size: 112px !important; }
+html.video-mode .hl__name { font-size: 22px !important; }
+html.video-mode .hl__val { font-size: 38px !important; }
+
+
 /* Print stylesheet: clean one-page résumé-style output */
 @media print {
   #sw-hud, #sw-watermark, #playhead, #playheadReadout, .nav, .cursor, .toast, #palette, #modal, #lightbox, #toTop { display: none !important; }
