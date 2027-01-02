@@ -28,3 +28,18 @@ V2/blender/textures/live_aio_*/
 V2/blender/textures/live_minibar_*/
 V2/blender/textures/*_raw.png
 V2/previews/motion_frames/
+
+# V6 heavy intermediates, raw 4K PNG caches, local Drive IDs, and copyrighted audio-muxed MP4s
+V2/v6/pc_setup_v6*.blend
+V2/v6/v6_bundle.tar
+V2/v6/v6_bundle.tar.gz
+V2/v6/animatic_frames/
+V2/v6/animatic_out/*.mp4
+V2/v6/renders_4k/
+V2/v6/bench_4k/
+V2/v6/a100_spotcheck/
+V2/v6/verify_anim/
+V2/v6/final_masters/*.mp4
+V2/v6/final_masters/_qa_decoded/
+V2/v6/render_telemetry_live.csv
+V2/v6/drive_folder_ids.json
