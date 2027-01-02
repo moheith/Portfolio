@@ -41,5 +41,8 @@ V2/v6/a100_spotcheck/
 V2/v6/verify_anim/
 V2/v6/final_masters/*.mp4
 V2/v6/final_masters/_qa_decoded/
+V2/v6/final_masters/_skin_proof/
+V2/v6/final_masters/_face_options/
+V2/v6/skin_grade_v6.cube
 V2/v6/render_telemetry_live.csv
 V2/v6/drive_folder_ids.json

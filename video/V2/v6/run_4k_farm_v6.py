@@ -25,7 +25,10 @@ RENDERS_DIR = os.path.join(V6_DIR, "renders_4k")
 BUNDLE_GZ = os.path.join(V6_DIR, "v6_bundle.tar.gz")
 WORKER_PY = os.path.join(V6_DIR, "colab_worker_v6.py")
 SYNC_PY = os.path.join(V6_DIR, "colab_sync_v6.py")
-COLAB_VENV_PY = r"C:\Users\adith\AppData\Roaming\uv\tools\google-colab-cli\Scripts\python.exe"
+COLAB_VENV_PY = os.environ.get(
+    "COLAB_VENV_PY",
+    os.path.join(os.environ.get("APPDATA", ""), "uv", "tools", "google-colab-cli", "Scripts", "python.exe"),
+)
 
 BETTER_GPUS = [
     (["--gpu", "G4"], "G4"),
