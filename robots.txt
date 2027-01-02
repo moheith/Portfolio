@@ -86,6 +86,9 @@ Allow: /assets/icons/
 User-agent: Googlebot-Mobile
 Allow: /
 
+User-agent: Googlebot-News
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
@@ -144,6 +147,12 @@ User-agent: DeepSeekBot
 Allow: /
 
 User-agent: Amazonbot
+Allow: /
+
+User-agent: Amzn-SearchBot
+Allow: /
+
+User-agent: Amzn-User
 Allow: /
 
 User-agent: NovaAct

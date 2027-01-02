@@ -114,7 +114,11 @@ ul, ol {
   outline-offset: 3px;
   border-radius: 2px;
 }
+html:not(.is-building) .btn--primary:focus-visible {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--red);
+}
 .card:focus-visible { outline-offset: 4px; }
+.card:focus-visible .card__media { outline: 2px solid var(--red); outline-offset: 3px; }
 
 /* utility classes */
 .accent { color: var(--accent); }

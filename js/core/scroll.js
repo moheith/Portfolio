@@ -62,6 +62,14 @@
 
     start() {
       isStopped = false;
+      if (typeof window.Lenis === 'undefined' && document.documentElement.getAttribute('data-motion') !== 'off' && window.AppLoader && AppLoader.has('lenis')) {
+        AppLoader.load('lenis').then(() => {
+          if (isStopped) return;
+          const inst = ensureLenis();
+          if (inst) { try { inst.start(); wakeLenis(600); } catch (e) {} }
+        });
+        return;
+      }
       const inst = ensureLenis();
       if (inst) {
         try { inst.start(); wakeLenis(600); } catch (e) {}
@@ -150,7 +158,7 @@
       const playheadReadout = document.getElementById('playheadReadout');
 
       // Cache geometry so scroll frames perform ZERO getBoundingClientRect() / layout reads
-      let vpH = window.innerHeight;
+      let vpH = 0;
       let maxDocScroll = 0;
       let secBoxes = [];
       const linkMetrics = new Map();
@@ -192,6 +200,7 @@
       };
 
       const update = (forceUnderline = false) => {
+        if (!secBoxes.length) measureAll();
         const scrollY = window.scrollY;
         const progress = maxDocScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxDocScroll)) : 0;
 
@@ -240,6 +249,7 @@
 
       let resizeTimer = 0;
       const scheduleMeasure = () => {
+        if (!secBoxes.length) return;
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => { measureAll(); update(true); }, 100);
       };
@@ -253,7 +263,7 @@
       window.addEventListener('portfolio:ready', () => {
         if (readyMeasureDone) return;
         readyMeasureDone = true;
-        scheduleMeasure();
+        if (secBoxes.length) scheduleMeasure();
       });
       if ('ResizeObserver' in window) {
         let roFirst = true;
@@ -277,13 +287,17 @@
               }
             }
           }
-          scheduleMeasure();
+          if (secBoxes.length) scheduleMeasure();
         }).observe(document.body);
       }
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => { measureAll(); update(true); });
+        document.fonts.ready.then(() => {
+          if (secBoxes.length) scheduleMeasure();
+        });
       }
-      requestAnimationFrame(() => { measureAll(); update(true); });
+      if (location.hash && location.hash !== '#' && location.hash !== '#home') {
+        requestAnimationFrame(() => { measureAll(); update(true); });
+      }
     },
 
     setupAnchors() {
@@ -422,10 +436,12 @@
         }
       };
 
-      requestAnimationFrame(() => {
-        this._remeasure();
-        this._onScroll(window.scrollY, window.innerHeight);
-      });
+      if (pNear || jNear) {
+        requestAnimationFrame(() => {
+          this._remeasure();
+          this._onScroll(window.scrollY, window.innerHeight);
+        });
+      }
     }
   };
 

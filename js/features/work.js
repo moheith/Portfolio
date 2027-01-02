@@ -64,7 +64,21 @@
       });
 
       const initialActive = document.querySelector('.tab.is-active') || tabs[0];
-      if (initialActive) requestAnimationFrame(() => updateUnderline(initialActive));
+      if (initialActive) {
+        const workSec = document.getElementById('work');
+        if (workSec && 'IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) {
+              io.disconnect();
+              const cur = document.querySelector('.tab.is-active') || initialActive;
+              updateUnderline(cur);
+            }
+          }, { rootMargin: '350px 0px' });
+          io.observe(workSec);
+        } else {
+          requestAnimationFrame(() => updateUnderline(initialActive));
+        }
+      }
       window.addEventListener('resize', () => {
         const active = document.querySelector('.tab.is-active');
         if (active) updateUnderline(active);
@@ -354,8 +368,20 @@
         progress();
       };
       this.sliderRefresh = refresh;
-      if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => { if (!busy) refresh(false); }); ro.observe(slider); ro.observe(track); }
-      requestAnimationFrame(() => refresh(false));
+      let sliderActive = !('IntersectionObserver' in window);
+      if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => { if (sliderActive && !busy) refresh(false); }); ro.observe(slider); ro.observe(track); }
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some(e => e.isIntersecting)) {
+            io.disconnect();
+            sliderActive = true;
+            refresh(false);
+          }
+        }, { rootMargin: '350px 0px' });
+        io.observe(slider);
+      } else {
+        requestAnimationFrame(() => refresh(false));
+      }
     },
 
     wireCardClicks() {
@@ -445,19 +471,25 @@
       }
     },
 
-    open(slug) {
+    open(slug, _skipGalLoad) {
       const p = CONTENT.projects.find(item => item.slug === slug);
       if (!p) return;
 
       const modal = document.getElementById('modal');
       if (!modal) return;
 
+      if (!_skipGalLoad && p.shots && p.shots.length && !window.Gallery && typeof Gallery === 'undefined' && window.AppLoader && AppLoader.has('gallery')) {
+        AppLoader.load('gallery').finally(() => this.open(slug, true));
+        return;
+      }
+
       const wasOpen = modal.classList.contains('is-open');
       if (!wasOpen) {
         lastFocusedEl = document.activeElement && !modal.contains(document.activeElement) ? document.activeElement : null;
       }
 
-      const gallery = (typeof Gallery !== 'undefined' && p.shots && p.shots.length) ? Gallery.html(p) : '';
+      const galMod = window.Gallery || (typeof Gallery !== 'undefined' ? Gallery : null);
+      const gallery = (galMod && p.shots && p.shots.length) ? galMod.html(p) : '';
       const mediaHtml = gallery || (p.video
         ? `<video src="${Render.esc(p.video)}" controls playsinline autoplay loop></video>`
         : p.img
@@ -465,10 +497,10 @@
           : `<div class="modal__poster card__media--inline">${Render.posterHTML(p)}</div>`);
 
       const liveBtn = p.url
-        ? `<a class="btn btn--primary" href="${Render.esc(p.url)}" target="_blank" rel="noopener"><span>Live Project ↗</span></a>`
+        ? `<a class="btn btn--primary" href="${Render.esc(p.url)}" target="_blank" rel="noopener noreferrer"><span>Live Project ↗</span></a>`
         : '';
       const codeBtn = p.repo
-        ? `<a class="btn" style="border:1px solid var(--line-strong)" href="${Render.esc(p.repo)}" target="_blank" rel="noopener"><span>Code Repo ↗</span></a>`
+        ? `<a class="btn" style="border:1px solid var(--line-strong)" href="${Render.esc(p.repo)}" target="_blank" rel="noopener noreferrer"><span>Code Repo ↗</span></a>`
         : '';
 
       const stackChips = (p.stack || '').split('·').map(s => `<span>${Render.esc(s.trim())}</span>`).join('');

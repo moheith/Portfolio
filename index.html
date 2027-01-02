@@ -10,12 +10,15 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#07070a">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://moheith.tech/">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Mohieth Mayura S Y (Mohieth) — Full Stack Developer &amp; Designer">
 <meta property="og:description" content="Mohieth Mayura S Y (Mohieth / Mayura) — Full Stack Developer, Systems &amp; UI/UX Designer based in Bengaluru. Creator of Yulya, Yulya Studio, and Learnexa 2.0.">
 <meta property="og:image" content="https://moheith.tech/assets/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Portfolio preview card for Mohieth Mayura S Y — Full Stack Developer &amp; Designer">
@@ -81,14 +84,15 @@
       ],
       "description": "Official portfolio of Mohieth Mayura S Y (Mohieth / Mohit / Mayura), Full Stack Developer, Systems & UI/UX Designer based in Bengaluru, India.",
       "inLanguage": "en",
-      "dateModified": "2026-12-31"
+      "dateModified": "2027-01-02"
     },
     {
       "@type": "ProfilePage",
       "@id": "https://moheith.tech/#profilepage",
       "url": "https://moheith.tech/",
       "name": "Mohieth Mayura S Y (Mohieth) — Full Stack Developer & Designer Portfolio",
-      "dateModified": "2026-12-31",
+      "dateCreated": "2024-01-01",
+      "dateModified": "2027-01-02",
       "isPartOf": { "@id": "https://moheith.tech/#website" },
       "about": { "@id": "https://moheith.tech/#person" },
       "mainEntity": { "@id": "https://moheith.tech/#person" }
@@ -96,6 +100,7 @@
     {
       "@type": "Person",
       "@id": "https://moheith.tech/#person",
+      "identifier": "moheith",
       "name": "Mohieth Mayura S Y",
       "alternateName": [
         "Mohieth",
@@ -244,6 +249,7 @@
           "name": "Yulya Models",
           "description": "Family of 8 fine-tuned conversational language models published on Hugging Face, with local-run packaging on Ollama.",
           "applicationCategory": "AI/ML Models",
+          "operatingSystem": "Cross-platform (Windows, macOS, Linux)",
           "image": "https://moheith.tech/assets/img/work/yulya-models/card.webp",
           "url": "https://huggingface.co/moheith",
           "author": { "@id": "https://moheith.tech/#person" }
@@ -254,6 +260,7 @@
           "name": "Desktop AI Companion",
           "description": "Desktop mate with conversational memory, voice wake word, and selectable Live2D mascots.",
           "applicationCategory": "UtilityApplication",
+          "operatingSystem": "Windows, macOS, Linux",
           "image": "https://moheith.tech/assets/img/work/desktop-ai-companion/card.webp",
           "url": "https://github.com/moheith/desktop-ai-companion",
           "codeRepository": "https://github.com/moheith/desktop-ai-companion",
@@ -266,6 +273,7 @@
           "name": "Textlink",
           "description": "Turns any text into a unique shareable link. Single file, no backend, zero database.",
           "applicationCategory": "UtilityApplication",
+          "operatingSystem": "Web Browser",
           "image": "https://moheith.tech/assets/img/work/textlink/card.webp",
           "url": "https://github.com/moheith/Treasure",
           "codeRepository": "https://github.com/moheith/Treasure",
@@ -278,6 +286,7 @@
           "name": "Yulya API",
           "description": "High-throughput asynchronous FastAPI microservice for generating vector embedding files.",
           "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Cross-platform (Python / Linux / Docker)",
           "image": "https://moheith.tech/assets/img/work/yulya-api/card.webp",
           "url": "https://github.com/moheith/Yulya-API",
           "codeRepository": "https://github.com/moheith/Yulya-API",
@@ -379,6 +388,13 @@
     var accMap = { '#ff3b30': 'crimson', '#3b82ff': 'blue', '#8b5cf6': 'violet', '#ffb020': 'amber', crimson: 'crimson', blue: 'blue', violet: 'violet', amber: 'amber' };
     var savedAcc = localStorage.getItem('accent');
     if (savedAcc && accMap[savedAcc]) h.setAttribute('data-accent', accMap[savedAcc]);
+    var rc = document.getElementById('restCss');
+    if (rc) {
+      var sw = function () { rc.media = 'all'; };
+      if ((location.hash && location.hash !== '#' && location.hash !== '#home') || /[?&](section|work|project)=/i.test(qs)) sw();
+      else if (rc.sheet) sw();
+      else { rc.addEventListener('load', sw, { once: true }); setTimeout(sw, 3000); }
+    }
   } catch (e) {}
   setTimeout(function () { if (!window.__swarmStarted) h.classList.remove('is-building'); }, 4000);
 })();
@@ -444,7 +460,7 @@
     <i class="hero__bar" data-layer="shape"></i>
   </div>
 
-  <a class="hero__live" href="https://discord.yulya.me" target="_blank" rel="noopener">
+  <a class="hero__live" href="https://discord.yulya.me" target="_blank" rel="noopener noreferrer">
     <span class="hero__live-ring" data-layer="icon" aria-hidden="true">↗</span>
     <span class="hero__live-txt"><b data-layer="text">VIEW LIVE PROJECT</b><span data-layer="text">YULYA · WEB / AI</span></span>
   </a>
@@ -473,7 +489,7 @@
       <p class="eyebrow" data-layer="text">01 / SELECTED WORK</p>
       <h2 class="h-bold" data-layer="text">WORK THAT SPEAKS.</h2>
     </div>
-    <a class="link-all" href="https://github.com/moheith?tab=repositories" target="_blank" rel="noopener"><span data-layer="text">ALL WORK</span><span data-layer="icon" aria-hidden="true">→</span></a>
+    <a class="link-all" href="https://github.com/moheith?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-layer="text">ALL WORK</span><span data-layer="icon" aria-hidden="true">→</span></a>
   </div>
 
   <div class="work__bar">
@@ -540,7 +556,7 @@
     </div>
     <p class="proof__cap" data-layer="text">PROJECTS SHIPPED</p>
     <p class="proof__text" data-layer="text">No trophies yet — just real products, live bots and open-source code you can click, run and read.</p>
-    <a class="link-red" href="https://github.com/moheith" target="_blank" rel="noopener"><span data-layer="text">SEE GITHUB</span><span data-layer="icon" aria-hidden="true">↗</span></a>
+    <a class="link-red" href="https://github.com/moheith" target="_blank" rel="noopener noreferrer"><span data-layer="text">SEE GITHUB</span><span data-layer="icon" aria-hidden="true">↗</span></a>
   </div>
   <div class="proof__list">
     <div class="proof__listhead"><p class="eyebrow" data-layer="text">SELECTED HIGHLIGHTS</p><p class="eyebrow" data-layer="text">2026</p></div>
@@ -801,12 +817,12 @@
     <p class="eyebrow" data-layer="text">04 / LET'S BUILD</p>
     <h2 class="h-display h-display--xl"><span class="line" data-layer="text">LET'S WORK</span> <span class="line line--period"><span data-layer="text">TOGETHER</span><i class="contact__period" aria-hidden="true"></i></span></h2>
     <p class="contact__text" data-layer="text">Got an idea you want to bring to life? Let's design it, build it and ship it.</p>
-    <a class="cta" id="waCta" href="https://wa.me/918660227877" target="_blank" rel="noopener"><span class="cta__ring" data-layer="icon" aria-hidden="true">↗</span><span class="cta__txt" data-layer="text">START A CONVERSATION</span></a>
+    <a class="cta" id="waCta" href="https://wa.me/918660227877" target="_blank" rel="noopener noreferrer"><span class="cta__ring" data-layer="icon" aria-hidden="true">↗</span><span class="cta__txt" data-layer="text">START A CONVERSATION</span></a>
   </div>
   <ul class="contact__rows">
     <li><a class="crow" id="emailRow" href="mailto:mohiethmayura@gmail.com"><span class="crow__ico" data-layer="icon" aria-hidden="true">✉</span><span class="crow__txt"><small data-layer="text">EMAIL</small><b data-layer="text">mohiethmayura@gmail.com</b></span><span class="crow__a" data-layer="icon" aria-hidden="true">↗</span><i class="crow__line" data-layer="line"></i></a></li>
-    <li><a class="crow" href="https://instagram.com/moheith_mayura" target="_blank" rel="noopener"><span class="crow__ico" data-layer="icon" aria-hidden="true">◎</span><span class="crow__txt"><small data-layer="text">INSTAGRAM</small><b data-layer="text">@moheith_mayura</b></span><span class="crow__a" data-layer="icon" aria-hidden="true">↗</span><i class="crow__line" data-layer="line"></i></a></li>
-    <li><a class="crow" href="https://wa.me/918660227877" target="_blank" rel="noopener"><span class="crow__ico" data-layer="icon" aria-hidden="true">✆</span><span class="crow__txt"><small data-layer="text">PHONE / WHATSAPP</small><b data-layer="text">+91 86602 27877</b></span><span class="crow__a" data-layer="icon" aria-hidden="true">↗</span><i class="crow__line" data-layer="line"></i></a></li>
+    <li><a class="crow" href="https://instagram.com/moheith_mayura" target="_blank" rel="noopener noreferrer"><span class="crow__ico" data-layer="icon" aria-hidden="true">◎</span><span class="crow__txt"><small data-layer="text">INSTAGRAM</small><b data-layer="text">@moheith_mayura</b></span><span class="crow__a" data-layer="icon" aria-hidden="true">↗</span><i class="crow__line" data-layer="line"></i></a></li>
+    <li><a class="crow" href="https://wa.me/918660227877" target="_blank" rel="noopener noreferrer"><span class="crow__ico" data-layer="icon" aria-hidden="true">✆</span><span class="crow__txt"><small data-layer="text">PHONE / WHATSAPP</small><b data-layer="text">+91 86602 27877</b></span><span class="crow__a" data-layer="icon" aria-hidden="true">↗</span><i class="crow__line" data-layer="line"></i></a></li>
     <li><div class="crow crow--static"><span class="crow__ico" data-layer="icon" aria-hidden="true">⌖</span><span class="crow__txt"><small data-layer="text">BASED IN</small><b data-layer="text">Bengaluru, India</b></span><i class="crow__line" data-layer="line"></i></div></li>
   </ul>
   <div class="poster" id="poster" data-layer="card">
@@ -851,12 +867,12 @@
       <p id="clock" data-layer="text">Bengaluru · 00:00 IST</p>
     </div>
     <nav class="footer__social" aria-label="Social links">
-      <a href="https://github.com/moheith" target="_blank" rel="noopener" data-layer="icon"><span aria-hidden="true">GH</span><span class="sr-only">GitHub</span></a>
-      <a href="https://linkedin.com/in/mohieth" target="_blank" rel="noopener" data-layer="icon"><span aria-hidden="true">IN</span><span class="sr-only">LinkedIn</span></a>
-      <a href="https://huggingface.co/moheith" target="_blank" rel="noopener" data-layer="icon"><span aria-hidden="true">HF</span><span class="sr-only">Hugging Face</span></a>
-      <a href="https://ollama.com/moheith" target="_blank" rel="noopener" data-layer="icon"><span aria-hidden="true">OL</span><span class="sr-only">Ollama</span></a>
-      <a href="https://x.com/mohiethh" target="_blank" rel="noopener" data-layer="icon"><span aria-hidden="true">X</span><span class="sr-only">X</span></a>
-      <a href="https://instagram.com/moheith_mayura" target="_blank" rel="noopener" data-layer="icon"><span aria-hidden="true">IG</span><span class="sr-only">Instagram</span></a>
+      <a href="https://github.com/moheith" target="_blank" rel="noopener noreferrer" data-layer="icon"><span aria-hidden="true">GH</span><span class="sr-only">GitHub</span></a>
+      <a href="https://linkedin.com/in/mohieth" target="_blank" rel="noopener noreferrer" data-layer="icon"><span aria-hidden="true">IN</span><span class="sr-only">LinkedIn</span></a>
+      <a href="https://huggingface.co/moheith" target="_blank" rel="noopener noreferrer" data-layer="icon"><span aria-hidden="true">HF</span><span class="sr-only">Hugging Face</span></a>
+      <a href="https://ollama.com/moheith" target="_blank" rel="noopener noreferrer" data-layer="icon"><span aria-hidden="true">OL</span><span class="sr-only">Ollama</span></a>
+      <a href="https://x.com/mohiethh" target="_blank" rel="noopener noreferrer" data-layer="icon"><span aria-hidden="true">X</span><span class="sr-only">X</span></a>
+      <a href="https://instagram.com/moheith_mayura" target="_blank" rel="noopener noreferrer" data-layer="icon"><span aria-hidden="true">IG</span><span class="sr-only">Instagram</span></a>
       <a href="mailto:mohiethmayura@gmail.com" data-layer="icon"><span aria-hidden="true">@</span><span class="sr-only">Email</span></a>
     </nav>
   </div>

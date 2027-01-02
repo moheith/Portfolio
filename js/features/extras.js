@@ -131,7 +131,7 @@
           : CONTENT.meta.waMessage.replace(/:\s*$/, '.');
         const msg = encodeURIComponent(text);
         const url = `https://wa.me/${CONTENT.meta.whatsapp}?text=${msg}`;
-        window.open(url, '_blank', 'noopener');
+        window.open(url, '_blank', 'noopener,noreferrer');
       };
 
       if (form) {
@@ -197,13 +197,32 @@
       if (!palette) return;
 
       palette.setAttribute('inert', '');
-      palette.innerHTML = `
+
+      const openTerm = (cmd) => {
+        const go = () => {
+          if (!window.Terminal) return;
+          Terminal.open();
+          if (cmd) setTimeout(() => Terminal.execute(cmd), 120);
+        };
+        if (window.Terminal) { go(); return; }
+        if (window.AppLoader && AppLoader.has('terminal')) AppLoader.load('terminal').then(go);
+      };
+
+      let built = false, input = null, list = null, actions = null;
+      let selectedIndex = 0;
+      let filteredActions = [];
+      let prevFocus = null;
+
+      const ensureBuilt = () => {
+        if (built) return;
+        built = true;
+        palette.innerHTML = `
         <div class="palette__box" role="dialog" aria-modal="true" aria-label="Command palette">
           <div class="palette__header">
-            <span class="palette__prompt">&gt;</span>
-            <input class="palette__input" type="text" placeholder="Type a command or jump to…" autocomplete="off" aria-label="Search commands">
+            <span class="palette__prompt" aria-hidden="true">&gt;</span>
+            <input class="palette__input" type="text" placeholder="Type a command or jump to…" autocomplete="off" role="combobox" aria-label="Search commands" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
           </div>
-          <ul class="palette__list" data-lenis-prevent role="listbox"></ul>
+          <ul class="palette__list" id="paletteList" data-lenis-prevent role="listbox" aria-label="Commands" tabindex="0"></ul>
           <div class="palette__footer">
             <span>↑↓ to navigate</span>
             <span>↵ to select</span>
@@ -211,77 +230,113 @@
           </div>
         </div>
       `;
+        input = palette.querySelector('.palette__input');
+        list = palette.querySelector('.palette__list');
 
-      const input = palette.querySelector('.palette__input');
-      const list = palette.querySelector('.palette__list');
+        actions = [
+          { label: 'Open Developer Terminal (~)', sub: 'Shell', run: () => openTerm() },
+          { label: 'Terminal: cat resume', sub: 'Shell', run: () => openTerm('cat resume') },
+          { label: 'Terminal: skills matrix', sub: 'Shell', run: () => openTerm('skills') },
+          { label: 'Terminal: projects directory', sub: 'Shell', run: () => openTerm('projects') },
+          { label: 'Jump to Hero', sub: 'Section', run: () => window.Scroll && Scroll.to('#home') },
+          { label: 'Jump to Selected Work', sub: 'Section', run: () => window.Scroll && Scroll.to('#work') },
+          { label: 'Jump to Proof of Work', sub: 'Section', run: () => window.Scroll && Scroll.to('#proof') },
+          { label: 'Jump to From Sketch to Shipped', sub: 'Section', run: () => window.Scroll && Scroll.to('#raw') },
+          { label: 'Jump to Behind the Code', sub: 'Section', run: () => window.Scroll && Scroll.to('#about') },
+          { label: 'Jump to The Journey', sub: 'Section', run: () => window.Scroll && Scroll.to('#journey') },
+          { label: 'Jump to Contact', sub: 'Section', run: () => window.Scroll && Scroll.to('#contact') },
+          { label: 'Open GitHub Profile', sub: 'Link', run: () => window.open(CONTENT.meta.links.github, '_blank', 'noopener,noreferrer') },
+          { label: 'Open Hugging Face', sub: 'Link', run: () => window.open(CONTENT.meta.links.huggingface, '_blank', 'noopener,noreferrer') },
+          { label: 'Open Ollama Library', sub: 'Link', run: () => window.open(CONTENT.meta.links.ollama, '_blank', 'noopener,noreferrer') },
+          { label: 'Open Instagram', sub: 'Link', run: () => window.open(CONTENT.meta.links.instagram, '_blank', 'noopener,noreferrer') },
+          { label: 'Open LinkedIn', sub: 'Link', run: () => window.open(CONTENT.meta.links.linkedin, '_blank', 'noopener,noreferrer') },
+          { label: 'Open X (Twitter)', sub: 'Link', run: () => window.open(CONTENT.meta.links.x, '_blank', 'noopener,noreferrer') },
+          { label: 'Copy Email Address', sub: 'Action', run: () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(CONTENT.meta.email)
+                .then(() => Extras.toast('Email copied ✓'))
+                .catch(() => { location.href = `mailto:${CONTENT.meta.email}`; });
+            } else {
+              location.href = `mailto:${CONTENT.meta.email}`;
+            }
+          } },
+          { label: 'Save Contact (.vcf)', sub: 'Action', run: () => window.Polish && Polish.vcard() },
+          { label: 'Download CV', sub: 'Action', run: () => {
+            const link = document.getElementById('cvLink');
+            if (link) { link.click(); Extras.toast('Downloading CV…'); return; }
+            const a = document.createElement('a');
+            a.href = CONTENT.meta.cv || 'assets/Mayura-CV.pdf';
+            a.download = 'Mohieth-Mayura-S-Y-CV.pdf';
+            document.body.appendChild(a); a.click(); a.remove();
+            Extras.toast('Downloading CV…');
+          } },
+          { label: 'Replay Agent Swarm Rebuild', sub: 'Action', run: () => window.PortfolioBoot && PortfolioBoot.replay() },
+          { label: 'Switch Accent: Crimson', sub: 'Theme', run: () => this.switchAccent('crimson') },
+          { label: 'Switch Accent: Electric Blue', sub: 'Theme', run: () => this.switchAccent('blue') },
+          { label: 'Switch Accent: Violet', sub: 'Theme', run: () => this.switchAccent('violet') },
+          { label: 'Switch Accent: Amber', sub: 'Theme', run: () => this.switchAccent('amber') }
+        ];
 
-      const actions = [
-        { label: 'Open Developer Terminal (~)', sub: 'Shell', run: () => window.Terminal && Terminal.open() },
-        { label: 'Terminal: cat resume', sub: 'Shell', run: () => { window.Terminal && Terminal.open(); setTimeout(() => Terminal.execute('cat resume'), 120); } },
-        { label: 'Terminal: skills matrix', sub: 'Shell', run: () => { window.Terminal && Terminal.open(); setTimeout(() => Terminal.execute('skills'), 120); } },
-        { label: 'Terminal: projects directory', sub: 'Shell', run: () => { window.Terminal && Terminal.open(); setTimeout(() => Terminal.execute('projects'), 120); } },
-        { label: 'Jump to Hero', sub: 'Section', run: () => window.Scroll && Scroll.to('#home') },
-        { label: 'Jump to Selected Work', sub: 'Section', run: () => window.Scroll && Scroll.to('#work') },
-        { label: 'Jump to Proof of Work', sub: 'Section', run: () => window.Scroll && Scroll.to('#proof') },
-        { label: 'Jump to From Sketch to Shipped', sub: 'Section', run: () => window.Scroll && Scroll.to('#raw') },
-        { label: 'Jump to Behind the Code', sub: 'Section', run: () => window.Scroll && Scroll.to('#about') },
-        { label: 'Jump to The Journey', sub: 'Section', run: () => window.Scroll && Scroll.to('#journey') },
-        { label: 'Jump to Contact', sub: 'Section', run: () => window.Scroll && Scroll.to('#contact') },
-        { label: 'Open GitHub Profile', sub: 'Link', run: () => window.open(CONTENT.meta.links.github, '_blank', 'noopener') },
-        { label: 'Open Hugging Face', sub: 'Link', run: () => window.open(CONTENT.meta.links.huggingface, '_blank', 'noopener') },
-        { label: 'Open Ollama Library', sub: 'Link', run: () => window.open(CONTENT.meta.links.ollama, '_blank', 'noopener') },
-        { label: 'Open Instagram', sub: 'Link', run: () => window.open(CONTENT.meta.links.instagram, '_blank', 'noopener') },
-        { label: 'Open LinkedIn', sub: 'Link', run: () => window.open(CONTENT.meta.links.linkedin, '_blank', 'noopener') },
-        { label: 'Open X (Twitter)', sub: 'Link', run: () => window.open(CONTENT.meta.links.x, '_blank', 'noopener') },
-        { label: 'Copy Email Address', sub: 'Action', run: () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(CONTENT.meta.email)
-              .then(() => Extras.toast('Email copied ✓'))
-              .catch(() => { location.href = `mailto:${CONTENT.meta.email}`; });
-          } else {
-            location.href = `mailto:${CONTENT.meta.email}`;
-          }
-        } },
-        { label: 'Save Contact (.vcf)', sub: 'Action', run: () => window.Polish && Polish.vcard() },
-        { label: 'Download CV', sub: 'Action', run: () => {
-          const link = document.getElementById('cvLink');
-          if (link) { link.click(); Extras.toast('Downloading CV…'); return; }
-          const a = document.createElement('a');
-          a.href = CONTENT.meta.cv || 'assets/Mayura-CV.pdf';
-          a.download = 'Mohieth-Mayura-S-Y-CV.pdf';
-          document.body.appendChild(a); a.click(); a.remove();
-          Extras.toast('Downloading CV…');
-        } },
-        { label: 'Replay Agent Swarm Rebuild', sub: 'Action', run: () => window.PortfolioBoot && PortfolioBoot.replay() },
-        { label: 'Switch Accent: Crimson', sub: 'Theme', run: () => this.switchAccent('crimson') },
-        { label: 'Switch Accent: Electric Blue', sub: 'Theme', run: () => this.switchAccent('blue') },
-        { label: 'Switch Accent: Violet', sub: 'Theme', run: () => this.switchAccent('violet') },
-        { label: 'Switch Accent: Amber', sub: 'Theme', run: () => this.switchAccent('amber') }
-      ];
+        CONTENT.projects.forEach(p => {
+          actions.push({
+            label: `Project: ${p.title}`,
+            sub: p.stack,
+            run: () => {
+              if (window.Terminal && Terminal.isOpen) Terminal.close();
+              window.Scroll && Scroll.to('#work');
+              setTimeout(() => window.Work && Work.open(p.slug), 100);
+            }
+          });
+        });
 
-      // Add projects
-      CONTENT.projects.forEach(p => {
-        actions.push({
-          label: `Project: ${p.title}`,
-          sub: p.stack,
-          run: () => {
-            if (window.Terminal && Terminal.isOpen) Terminal.close();
-            window.Scroll && Scroll.to('#work');
-            setTimeout(() => window.Work && Work.open(p.slug), 100);
+        input.addEventListener('input', () => {
+          const q = input.value.trim().toLowerCase();
+          filteredActions = actions.filter(a =>
+            a.label.toLowerCase().includes(q) || a.sub.toLowerCase().includes(q)
+          );
+          selectedIndex = 0;
+          renderList();
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            selectedIndex = (selectedIndex + 1) % Math.max(1, filteredActions.length);
+            renderList();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            selectedIndex = (selectedIndex - 1 + filteredActions.length) % Math.max(1, filteredActions.length);
+            renderList();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (filteredActions[selectedIndex]) {
+              const act = filteredActions[selectedIndex];
+              close();
+              setTimeout(() => act.run(), 0);
+            }
+          } else if (e.key === 'Escape') {
+            e.preventDefault(); e.stopPropagation();
+            close();
+          } else if (e.key === 'Tab') {
+            e.preventDefault();
           }
         });
-      });
 
-      let selectedIndex = 0;
-      let filteredActions = [...actions];
+        palette.addEventListener('click', (e) => {
+          if (e.target === palette) close();
+        });
+      };
 
       const renderList = () => {
         list.innerHTML = filteredActions.map((a, i) => `
-          <li class="palette__item${i === selectedIndex ? ' is-active' : ''}" data-idx="${i}">
+          <li class="palette__item${i === selectedIndex ? ' is-active' : ''}" id="pal-opt-${i}" role="option" aria-selected="${i === selectedIndex ? 'true' : 'false'}" data-idx="${i}">
             <span>${Render.esc(a.label)}</span>
             <span class="palette__item-sub">${Render.esc(a.sub)}</span>
           </li>
         `).join('');
+
+        if (filteredActions.length) input.setAttribute('aria-activedescendant', `pal-opt-${selectedIndex}`);
+        else input.removeAttribute('aria-activedescendant');
 
         const act = list.querySelector('.is-active'); if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest' });
         list.querySelectorAll('.palette__item').forEach(item => {
@@ -289,7 +344,12 @@
             const idx = +item.getAttribute('data-idx');
             if (idx === selectedIndex) return;
             selectedIndex = idx;
-            list.querySelectorAll('.palette__item').forEach((n) => n.classList.toggle('is-active', n === item));
+            list.querySelectorAll('.palette__item').forEach((n) => {
+              const on = n === item;
+              n.classList.toggle('is-active', on);
+              n.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            input.setAttribute('aria-activedescendant', `pal-opt-${selectedIndex}`);
           });
           item.addEventListener('click', () => {
             const idx = +item.getAttribute('data-idx');
@@ -302,8 +362,8 @@
         });
       };
 
-      let prevFocus = null;
       const open = () => {
+        ensureBuilt();
         prevFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
         palette.removeAttribute('inert');
         palette.classList.add('is-open');
@@ -320,49 +380,12 @@
         palette.classList.remove('is-open');
         palette.setAttribute('aria-hidden', 'true');
         palette.setAttribute('inert', '');
-        input.blur();
+        if (input) input.blur();
         const termIn = document.getElementById('termInput');
         const back = (window.Terminal && Terminal.isOpen && termIn) ? termIn : prevFocus;
         if (back && back.focus && document.contains(back)) back.focus({ preventScroll: true });
         prevFocus = null;
       };
-
-      input.addEventListener('input', () => {
-        const q = input.value.trim().toLowerCase();
-        filteredActions = actions.filter(a =>
-          a.label.toLowerCase().includes(q) || a.sub.toLowerCase().includes(q)
-        );
-        selectedIndex = 0;
-        renderList();
-      });
-
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          selectedIndex = (selectedIndex + 1) % Math.max(1, filteredActions.length);
-          renderList();
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          selectedIndex = (selectedIndex - 1 + filteredActions.length) % Math.max(1, filteredActions.length);
-          renderList();
-        } else if (e.key === 'Enter') {
-          e.preventDefault();
-          if (filteredActions[selectedIndex]) {
-            const act = filteredActions[selectedIndex];
-            close();
-            setTimeout(() => act.run(), 0);
-          }
-        } else if (e.key === 'Escape') {
-          e.preventDefault(); e.stopPropagation();
-          close();
-        } else if (e.key === 'Tab') {
-          e.preventDefault();
-        }
-      });
-
-      palette.addEventListener('click', (e) => {
-        if (e.target === palette) close();
-      });
 
       window.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
@@ -435,14 +458,15 @@
       window.addEventListener('load', sync);
     },
 
-    afterIntro() {
+    afterIntro(how) {
       this.setupRolodexHeadings();
-      const run = () => this.fetchLiveStats();
+      const allowExternal = how !== 'bot';
+      const run = () => this.fetchLiveStats(allowExternal);
       if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 1500 });
       else setTimeout(run, 400);
     },
 
-    fetchLiveStats() {
+    fetchLiveStats(allowExternal = true) {
       if (this._statsFetched) return;
       this._statsFetched = true;
 
@@ -472,7 +496,7 @@
       };
 
       // 1. Same-origin live snapshot refreshed every 6h by GitHub Actions (includes Ollama pulls, zero CORS/rate-limit 403s)
-      const STALE_MS = 12 * 60 * 60 * 1000;
+      const STALE_MS = 7 * 24 * 60 * 60 * 1000;
       const isFresh = (s) => {
         if (!s || !s.updatedAt) return false;
         const ts = Date.parse(s.updatedAt);
@@ -535,9 +559,9 @@
         .then(r => (r.ok ? r.json() : null))
         .then(s => {
           if (s) applyStats(s);
-          if (!isFresh(s)) fetchCorsFallback();
+          if (allowExternal && !isFresh(s)) fetchCorsFallback();
         })
-        .catch(() => fetchCorsFallback());
+        .catch(() => { if (allowExternal) fetchCorsFallback(); });
     }
   };
 

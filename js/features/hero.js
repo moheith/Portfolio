@@ -42,8 +42,8 @@
 
       // CSS sizes #giant & echo accurately on frame 0 (zero CLS, zero boot reflow).
       // Only override inline font-size if rendered text ever overflows targetWidth (e.g. fallback font or zoom).
-      giant.style.fontSize = '';
-      if (echo) echo.style.fontSize = '';
+      if (giant.style.fontSize) giant.style.fontSize = '';
+      if (echo && echo.style.fontSize) echo.style.fontSize = '';
       const curW = giant.scrollWidth;
       if (curW > targetWidth + 1 && curW > 0) {
         const curFs = parseFloat(getComputedStyle(giant).fontSize) || 100;

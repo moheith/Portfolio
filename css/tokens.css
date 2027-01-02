@@ -45,11 +45,11 @@
   --guide-rgb: 255, 77, 45;
 
   /* typography */
-  --f-display: 'Anton', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
-  --f-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-ui: 'Inter', system-ui, sans-serif;
+  --f-display: 'Anton', 'Anton Fallback', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --f-body: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-ui: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --f-mono: ui-monospace, 'Cascadia Mono', SFMono-Regular, Menlo, Consolas, monospace;
-  --f-script: 'Nothing You Could Do', cursive;
+  --f-script: 'Nothing You Could Do', 'Nothing You Could Do Fallback', cursive;
 
   /* layout & motion */
   --nav-h: 64px;

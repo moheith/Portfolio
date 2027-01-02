@@ -10,9 +10,9 @@ const Gallery = (() => {
     const s = p.shots; if (!s || !s.length) return '';
     const src = p.preview || p.img || s[0].src;
     return `<div class="gal" data-gal>
-      <button class="gal__preview" type="button" data-act="zoom" aria-label="Open the ${esc(p.title)} gallery, ${s.length} screenshot${s.length > 1 ? 's' : ''}">
-        <img class="gal__pimg" src="${esc(src)}" width="1600" height="900" alt="Preview of ${esc(p.title)}" decoding="async">
-        <span class="gal__pill" aria-hidden="true"><i>▦</i><span>View gallery</span><b>${s.length}</b></span>
+      <button class="gal__preview" type="button" data-act="zoom" aria-label="View gallery ${s.length} — ${esc(p.title)} screenshot${s.length > 1 ? 's' : ''}">
+        <img class="gal__pimg" src="${esc(src)}" width="1600" height="900" alt="" decoding="async">
+        <span class="gal__pill" aria-hidden="true"><i>▦</i><span>View gallery</span> <b>${s.length}</b></span>
       </button>
     </div>`;
   }
@@ -108,4 +108,5 @@ const Gallery = (() => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   return { html };
 })();
+window.Gallery = Gallery;
 if (typeof module !== 'undefined') module.exports = Gallery;

@@ -225,10 +225,6 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor [contenteditabl
   html:not(.is-building) .compare:hover .compare__handle { box-shadow: 0 0 0 8px rgba(var(--red-rgb), .18), 0 0 26px rgba(var(--red-rgb), .6); }
 }
 
-/* keyboard focus gets the same feedback as hover for the important controls */
-html:not(.is-building) .btn--primary:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--red); }
-.card:focus-visible .card__media { outline: 2px solid var(--red); outline-offset: 3px; }
-
 /* ---------- reduced motion: keep colour feedback, drop movement ---------- */
 @media (prefers-reduced-motion: reduce) {
   .cur-ripple, .cur-puck i { animation: none !important; }

@@ -1,5 +1,9 @@
-/* css/fonts.css — self-hosted fonts (no Google Fonts request, works offline, no layout flash). */
+/* css/fonts.css — self-hosted fonts + metric-calibrated fallbacks (zero CDN requests, zero CLS on font swap). */
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/anton-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Anton Fallback';src:local('Arial');size-adjust:69.33%;ascent-override:169.67%;descent-override:47.47%;line-gap-override:0%}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans Fallback';src:local('Arial');size-adjust:105.76%;ascent-override:98.14%;descent-override:20.99%;line-gap-override:0%}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:99.81%;ascent-override:97.06%;descent-override:24.17%;line-gap-override:0%}
 @font-face{font-family:'Nothing You Could Do';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/nothing-you-could-do-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Nothing You Could Do Fallback';src:local('Arial');size-adjust:109.19%;ascent-override:85.77%;descent-override:36.40%;line-gap-override:0%}

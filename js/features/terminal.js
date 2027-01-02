@@ -146,10 +146,10 @@
 <div class="term__box">
   <div class="term__title">GET IN TOUCH</div>
   <p>• <strong>Email:</strong> <a href="mailto:mohiethmayura@gmail.com" class="term__link">mohiethmayura@gmail.com</a></p>
-  <p>• <strong>WhatsApp:</strong> <a href="https://wa.me/918660227877" target="_blank" rel="noopener" class="term__link">+91 86602 27877</a></p>
-  <p>• <strong>GitHub:</strong> <a href="https://github.com/moheith" target="_blank" rel="noopener" class="term__link">github.com/moheith</a></p>
-  <p>• <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/mohieth" target="_blank" rel="noopener" class="term__link">linkedin.com/in/mohieth</a></p>
-  <p>• <strong>X (Twitter):</strong> <a href="https://x.com/mohiethh" target="_blank" rel="noopener" class="term__link">x.com/mohiethh</a></p>
+  <p>• <strong>WhatsApp:</strong> <a href="https://wa.me/918660227877" target="_blank" rel="noopener noreferrer" class="term__link">+91 86602 27877</a></p>
+  <p>• <strong>GitHub:</strong> <a href="https://github.com/moheith" target="_blank" rel="noopener noreferrer" class="term__link">github.com/moheith</a></p>
+  <p>• <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/mohieth" target="_blank" rel="noopener noreferrer" class="term__link">linkedin.com/in/mohieth</a></p>
+  <p>• <strong>X (Twitter):</strong> <a href="https://x.com/mohiethh" target="_blank" rel="noopener noreferrer" class="term__link">x.com/mohiethh</a></p>
   <div class="term__tip">Type 'email' to copy address or 'vcard' to save full contact card.</div>
 </div>`
     },
@@ -180,7 +180,10 @@
     sound: {
       desc: 'Mute or unmute all site sound (sound off / sound on)',
       exec: (args) => {
-        if (!window.SoundFX) return 'Sound module loading...';
+        if (!window.SoundFX) {
+          if (window.AppLoader && AppLoader.has('sound')) AppLoader.load('sound');
+          return 'Sound module loading...';
+        }
         const arg = (args[0] || '').toLowerCase();
         if (arg === 'on') {
           SoundFX.enable();
@@ -276,22 +279,29 @@
   <p><strong>Stack:</strong> ${esc(p.stack || '')}</p>
   <p><strong>Overview:</strong> ${esc(p.desc || '')}</p>
   ${(liveHref || repoHref) ? `<div class="term__links">
-    ${liveHref ? `<a href="${esc(liveHref)}" target="_blank" rel="noopener" class="term__link">Live URL ↗</a>` : ''}
+    ${liveHref ? `<a href="${esc(liveHref)}" target="_blank" rel="noopener noreferrer" class="term__link">Live URL ↗</a>` : ''}
     ${liveHref && repoHref ? ' &middot; ' : ''}
-    ${repoHref ? `<a href="${esc(repoHref)}" target="_blank" rel="noopener" class="term__link">GitHub Repo ↗</a>` : ''}
+    ${repoHref ? `<a href="${esc(repoHref)}" target="_blank" rel="noopener noreferrer" class="term__link">GitHub Repo ↗</a>` : ''}
   </div>` : ''}
 </div>`;
   }
 
   const Terminal = {
     isOpen: false,
+    mounted: false,
     history: [],
     historyIndex: -1,
 
     init() {
-      this.injectTerminalDOM();
-      this.bindEvents();
       window.Terminal = this;
+      this.bindGlobalTriggers();
+    },
+
+    ensureMounted() {
+      if (this.mounted) return;
+      this.injectTerminalDOM();
+      this.bindDrawerEvents();
+      this.mounted = true;
     },
 
     injectTerminalDOM() {
@@ -343,9 +353,11 @@
     },
 
     open() {
-      const el = document.getElementById('terminalDrawer');
-      if (!el || this.isOpen) return;
+      if (this.isOpen) return;
       if (document.documentElement.classList.contains('is-building')) return;   // never over the swarm intro
+      this.ensureMounted();
+      const el = document.getElementById('terminalDrawer');
+      if (!el) return;
       this.lastFocus = document.activeElement;
       this.isOpen = true;
       if (window.Scroll && Scroll.stop) Scroll.stop();
@@ -454,7 +466,26 @@
       this.scrollToBottom();
     },
 
-    bindEvents() {
+    bindGlobalTriggers() {
+      if (window.__termTriggersBound) return;
+      window.__termTriggersBound = true;
+
+      const termToggle = document.getElementById('termToggle');
+      if (termToggle) termToggle.addEventListener('click', () => this.toggle());
+
+      // Global shortcut: Backtick / Tilde toggles terminal when not typing
+      window.addEventListener('keydown', (e) => {
+        if ((e.key === '`' || e.key === '~') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const active = document.activeElement;
+          if (active && (['INPUT', 'TEXTAREA'].includes(active.tagName) || active.isContentEditable)) return;
+          if (!this.isOpen && (document.documentElement.classList.contains('is-building') || document.querySelector('#modal.is-open, #palette.is-open, #lightbox.is-open, #menu.is-open'))) return;
+          e.preventDefault();
+          this.toggle();
+        }
+      });
+    },
+
+    bindDrawerEvents() {
       const form = document.getElementById('termForm');
       const input = document.getElementById('termInput');
       const closeBtn = document.getElementById('termCloseBtn');
@@ -515,8 +546,6 @@
         });
       }
 
-      const termToggle = document.getElementById('termToggle');
-      if (termToggle) termToggle.addEventListener('click', () => this.toggle());
       if (closeBtn) closeBtn.addEventListener('click', () => this.close());
       if (closeDot) closeDot.addEventListener('click', () => this.close());
       const minDot = document.querySelector('.term__dot--min'), maxDot = document.querySelector('.term__dot--max');
@@ -534,27 +563,22 @@
         });
       }
 
-      // Global shortcut: Backtick / Tilde opens terminal when not typing
+      // Drawer modal keyboard navigation (Escape close + Tab focus trap)
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && this.isOpen) {
+        if (!this.isOpen) return;
+        if (e.key === 'Escape') {
           const pal = document.getElementById('palette');
           if (e.defaultPrevented || (pal && pal.classList.contains('is-open'))) return;
           e.preventDefault();
           e.stopPropagation();
           this.close();
-        } else if (e.key === 'Tab' && this.isOpen) {
+        } else if (e.key === 'Tab') {
           if (e.defaultPrevented) return;
           const f = [...drawer.querySelectorAll('button, input')].filter((x) => x.offsetParent !== null);
           if (!f.length) return;
           const first = f[0], last = f[f.length - 1];
           if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
           else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        } else if ((e.key === '`' || e.key === '~') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-          const active = document.activeElement;
-          if (active && (['INPUT', 'TEXTAREA'].includes(active.tagName) || active.isContentEditable)) return;
-          if (!this.isOpen && (document.documentElement.classList.contains('is-building') || document.querySelector('#modal.is-open, #palette.is-open, #lightbox.is-open, #menu.is-open'))) return;
-          e.preventDefault();
-          this.toggle();
         }
       });
     }

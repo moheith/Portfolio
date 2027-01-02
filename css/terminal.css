@@ -56,19 +56,32 @@
 .term__dots {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 0;
+  margin-left: -6px;
 }
 .term__dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.term__dot::before {
+  content: '';
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  border: 0;
-  cursor: pointer;
-  padding: 0;
+  display: block;
 }
-.term__dot--close { background: #ff5f56; }
-.term__dot--min { background: #ffbd2e; }
-.term__dot--max { background: #27c93f; }
+.term__dot--close::before { background: #ff5f56; }
+.term__dot--min::before { background: #ffbd2e; }
+.term__dot--max::before { background: #27c93f; }
 .term__title-bar {
   display: flex;
   align-items: center;

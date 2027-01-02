@@ -294,6 +294,7 @@
     isEnabled() { return !muted; },
     isUnlocked() { return unlocked; },
     unlock,
+    wireSwarm,
     /* mute / unmute (HUD speaker, terminal `sound on|off`, Ctrl+K). The choice is remembered on this device. */
     enable() {
       muted = false; remember(false);

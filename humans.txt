@@ -26,7 +26,7 @@ Resume PDF: https://moheith.tech/assets/Mayura-CV.pdf
 Security: https://moheith.tech/.well-known/security.txt
 
 /* SITE */
-Last update: 2026/12/31
+Last update: 2027/01/02
 Standards: HTML5, CSS3, JavaScript ESNext, WebGL2, PWA, Service Worker, Schema.org JSON-LD, RFC 9309, RFC 9116, Atom 1.0, llmstxt.org v2
 Architecture: V3 30-Agent Autonomous Swarm (auto-bypassed for AI crawlers, search bots, reduced motion, and non-JS agents)
 Components: Self-hosted local WOFF2 typography, self-hosted tech icons, zero third-party CDN dependencies

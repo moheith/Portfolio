@@ -228,7 +228,7 @@ const Render = (() => {
 
   function highlights() {
     $('#highlights').innerHTML = CONTENT.highlights.map(([t, s, m, u, link], i) => `
-      <li><a class="hl" href="${link}" target="_blank" rel="noopener">
+      <li><a class="hl" href="${link}" target="_blank" rel="noopener noreferrer">
         <i class="hl__line" data-layer="line"></i>
         <span class="hl__n" data-layer="text">${pad(i + 1)}</span>
         <span class="hl__body"><b class="hl__title" data-layer="text">${esc(t)}</b><span class="hl__sub" data-layer="text">${esc(s)}</span></span>
@@ -277,7 +277,7 @@ const Render = (() => {
 
   function milestones() {
     $('#milestones').innerHTML = CONTENT.milestones.map(([t, y, link], i) => `
-      <li><a class="ms" href="${link}" target="_blank" rel="noopener">
+      <li><a class="ms" href="${link}" target="_blank" rel="noopener noreferrer">
         <span class="ms__n" data-layer="text">${pad(i + 1)}</span>
         <span class="ms__t" data-layer="text">${esc(t)}</span>
         <span class="ms__y" data-layer="text">${esc(y)}</span>

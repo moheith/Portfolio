@@ -92,15 +92,16 @@ const Polish = (() => {
       if (on !== lastOn) { lastOn = on; b.classList.toggle('is-on', on); }
       if (footerNear !== lastHide) { lastHide = footerNear; b.classList.toggle('is-hidden-by-footer', footerNear); }
     };
+    const schedule = () => { if (!tick) { tick = true; requestAnimationFrame(upd); } };
     if (ft && 'IntersectionObserver' in window) {
       new IntersectionObserver((en) => {
-        footerNear = en.some((x) => x.isIntersecting);
-        upd();
+        const next = en.some((x) => x.isIntersecting);
+        if (next !== footerNear) { footerNear = next; schedule(); }
       }, { rootMargin: '0px 0px -80px 0px' }).observe(ft);
     }
-    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    if (typeof Swarm !== 'undefined' && Swarm.on) Swarm.on('state', upd);
-    requestAnimationFrame(upd);
+    addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('portfolio:ready', () => { setTimeout(schedule, 0); });
+    if (typeof Swarm !== 'undefined' && Swarm.on) Swarm.on('state', schedule);
   }
 
   /* ---------------------------------------------------------------- 4. away title */
